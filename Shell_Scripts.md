@@ -20,4 +20,4 @@ The following scripts are *shell scripts* included in this repository:
  - [`installer.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/installer.sh)
  - [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh)
  - [`read_couts.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/read_counts.sh)
- - `read_mapping_start.sh`
+ - [`read_mapping_start.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping_start.sh)

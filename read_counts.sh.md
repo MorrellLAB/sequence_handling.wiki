@@ -8,7 +8,7 @@ The `read_counts.sh` script counts read numbers for each sample within a list of
 ./read_counts.sh
 ```
 
-This would display a usage message describing the arguments for `read_counts.sh`
+This will display a usage message describing the arguments for `read_counts.sh`
 
 ### Arguments
 
