@@ -11,3 +11,5 @@ git clone https://github.com/MorrellLab/sequence_handling.git
 ```
 
 or go to [the repository on GitHub](https://github.com/MorrellLab/sequence_handling) and select `Download ZIP` on the right-hand side. No GitHub account is required for downloading through either method.
+
+#### Next: [Useful Information](https://github.com/MorrellLAB/sequence_handling/wiki/Useful-Information)
