@@ -20,3 +20,13 @@ The following are the arguments and functions of each argument for `sample_list_
 | `Reads Directory` | The directory or root directory where the samples or subdirectories containing samples are |
 | `Outdirectory` | The directory where the list should be placed, this should **NOT** be the same as the reads directory |
 | `Outfile Name` | The full name of the list (ex. 'sample_list.txt') |
+
+All arguments must be passed in this order for `sample_list_generator.sh` to work. For example, say the file extension is 'fastq.gz' the samples are located within a directory at `~/sample_directory`, the list should go into our `home` directory, and it should be called 'sample_list.txt'; we would call `sample_list_genertor.sh` by typing:
+
+```shell
+./sample_list_generator.sh .fastq.gz ~/sample_directory ~ sample_list.txt
+```
+
+### Dependencies
+
+`sample_list_generator` has no external dependencies. This script relies on the `find` and `sort` commands built into Unix-like operating systems.
