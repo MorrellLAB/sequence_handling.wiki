@@ -19,5 +19,5 @@ For example, say our file extension is 'fastq.gz', our reads are in the `~/sampl
 The following scripts are *shell scripts* included in this repository:
  - [`installer.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/installer.sh)
  - [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh)
- - `read_couts.sh`
+ - [`read_couts.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/read_counts.sh)
  - `read_mapping_start.sh`
