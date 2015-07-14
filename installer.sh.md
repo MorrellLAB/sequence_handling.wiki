@@ -17,9 +17,11 @@ To run `installer.sh`, you would type:
 ./installer.sh
 ```
 
-This will display a usage message describing the arguments for `installer.sh`.
+This will display a usage message describing the arguments for `installer.sh`
 
 ### Arguments
+
+The following are the arguments and functions of each argument for `installer.sh`:
 
 | Argument | Function |
 | -------- | -------- |
