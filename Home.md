@@ -1,6 +1,6 @@
-# Welcome to `sequence_handling`
-
-## A series of scripts to automate DNA sequence aligning and quality control
+# Welcome to `sequence_handling`!
+___
+___
 
 This series of scripts can automate the process of taking raw FastQ files through a series of trimming, read mapping, and deduplication steps to create BAM files.
 
