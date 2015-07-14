@@ -1,6 +1,4 @@
 # Shell Scripts
-___
-___
 
 The *shell scripts* in this repository are run directly from the command line and optimized for the [Bourne](https://en.wikipedia.org/wiki/Bourne_shell) and [Bourne-Again](https://en.wikipedia.org/wiki/Bash_%28Unix_shell%29) shells. There is no guarantee that these scripts will run in any other shell.
 
