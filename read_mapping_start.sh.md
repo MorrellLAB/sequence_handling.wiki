@@ -2,7 +2,7 @@
 
 ### Basic Usage
 
-The `read_mapping_start.sh` script's main function is to start a series of QSub job submissions to the [_Portable Batch System_](http://www.pbsworks.com/) job scheduler for read mapping using the [_Burrows Wheeler Aligner_](http://bio-bwa.sourceforge.net/) (BWA). It can also index a Fasta file using BWA. To run `read_mapping_start.sh`, you would type:
+The `read_mapping_start.sh` script's main function is to start a series of QSub job submissions to the [_Portable Batch System_](http://www.pbsworks.com/) job scheduler for read mapping using the [_Burrows Wheeler Aligner_](http://bio-bwa.sourceforge.net/) (BWA). Despite being classified as a [*shell script*](https://github.com/MorrellLab/sequence_handling/wiki/Shell_Scripts), `read_mapping_start.sh` requires a list of samples to run. It can also index a Fasta file using BWA. To run `read_mapping_start.sh`, you would type:
 
 ```shell
 ./read_mapping_start.sh
