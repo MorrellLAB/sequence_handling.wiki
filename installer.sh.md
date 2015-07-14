@@ -21,4 +21,4 @@ This will display a usage message describing the arguments for `installer.sh`. T
 | `install` | Installs _Seqqs_, _Sickle_, and _Scythe_ from GitHub |
 | `bioawk` | Installs _Bioawk_ from GitHub |
 | `samtools` | Installs _SAMTools_ and _htslib_ from GitHub |
-| `R` | Installs _R_ from [CRAN](http://cran.r-project.org/) |
+| `R` | Installs _R_ from CRAN |
