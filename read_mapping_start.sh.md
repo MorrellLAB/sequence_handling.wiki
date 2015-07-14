@@ -28,3 +28,21 @@ There are two subroutines for `read_mapping_start.sh`: `map` and `index`. As suc
 | `Index` | Start the indexing process using BWA |
 | `Reference Genome` | The genome to be indexed, must be in Fasta format |
 | `Email` | An email address for the QSub scheduler to notify you of starts, ends, and abortions for indexing |
+
+All arguments must be passed in the correct order (top to bottom for each list) for `read_mapping_start.sh` to work. For example, say this script is in the directory `~/sequence_handling`; to index a genome called 'reference_genome.fasta' in the directory `~/genomes` and have the QSub scheduler notify `user@github.com`, we would type:
+
+```shell
+./read_mapping_start.sh index ~/genomes/reference_genome.fasta user@github.com
+```
+
+To map a list of samples in the file 'trimmed_samples.txt', stored in the directory `~/trimmed_samples`, have the SAM files go to the directory `~/mapped_SAM`, use the reference genome 'reference_genome.fasta' stored in the directory `~/genomes`, and email `user@github.com` any notifications for the QSub scheduler, we would type:
+
+```shell
+./read_mapping_start.sh map ~/mapped_SAM ~/genome/refernce_genome.fasta ~/trimmed_samples/trimmed_samples.txt user@github.com
+```
+
+> **Please note: the script is set up to read forward reads as having the extension '\_R1\_trimmed.fq.gz' an reverse reads as having the extension '\_R2\_trimmed.fq.gz', if your files do NOT have this extension, please edit the script on lines 82 and 83 for forward and reverse naming extensions using your favorite text editor**
+
+### Dependencies
+
+`read_mapping_start.sh` depends on BWA and the _Portable Batch System_ to run. If you want to use a differnt job scheduler or read mapper, you will need to modify this script extensively.
