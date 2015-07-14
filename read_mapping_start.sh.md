@@ -25,7 +25,7 @@ There are two subroutines for `read_mapping_start.sh`: `map` and `index`. As suc
 
 | Indexing Argument | Function |
 | ----------------- | -------- |
-| `Index` | Start the indexing process using BWA |
+| `index` | Start the indexing process using BWA |
 | `Reference Genome` | The genome to be indexed, must be in Fasta format |
 | `Email` | An email address for the QSub scheduler to notify you of starts, ends, and abortions for indexing |
 
