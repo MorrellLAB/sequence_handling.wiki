@@ -46,3 +46,5 @@ MSI's resources make extensive use of a module system, in which software is inst
 The [`installer.sh`](https://github.com/MorrellLab/sequence_handling/wiki/installer.sh) script can download and install of these dependencies automatically.
 
 If you are using these scripts somewhere other than MSI's resources, please check with your system to see which software is made available by your system, how software packages are called by your system, and what other software you need to install separately.
+
+#### Next: [_Shell Scripts_](https://github.com/MorrellLab/sequence_handling/wiki/Shell-Scripts)
