@@ -41,3 +41,5 @@ Only one argument may be passed at a time. For example, to use `installer.sh` to
 ### Dependencies
 
 `installer.sh` depends on [_Git_](http://www.git-scm.com/) to download _Seqqs_, _Sickle_, _Scythe_, _Bioawk, and _SAMTools_. No GitHub account is required, as each of these is a public repository. [_Wget_](http://www.gnu.org/software/wget/) is used to download _R_. `installer.sh` requires the [_GNU Compiler Collection_](https://gcc.gnu.org/) (GCC), and [_GNU Make_](http://www.gnu.org/software/make/) to build and install each of these programs. Mac users will need to install _Wget_ separately and both Mac and Linux users will need to install Git.
+
+#### Next [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh)
