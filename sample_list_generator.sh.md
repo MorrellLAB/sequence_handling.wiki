@@ -31,4 +31,4 @@ All arguments must be passed in this order for `sample_list_generator.sh` to wor
 
 `sample_list_generator` has no external dependencies. This script relies on the `find` and `sort` commands built into Unix-like operating systems.
 
-#### Next: [`read_couts.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/read_counts.sh)
+#### Next: [`read_counts.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/read_counts.sh)
