@@ -41,9 +41,7 @@ The usage information is a large chunk of text with each line beginning with a '
 #           SAMPLE_INFO=${HOME}/Directory/list.txt
 ```
 
-This tells the user how the `SAMPLE_INFO` variable should be defined and that the definition is on line 35.
-
-To tell the script where the list of samples is, you would define it on line 35.
+This tells the user how the `SAMPLE_INFO` variable should be defined and that the definition is on line 35. To tell the script where the list of samples is, you would define it on line 35.
 
 The following scripts in this repository are *batch submission scripts*:
  - `Assess_Quality.sh`
