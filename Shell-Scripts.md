@@ -1,6 +1,6 @@
 # Shell Scripts
 
-The *shell scripts* in this repository are run directly from the command line and optimized for the [Bourne](https://en.wikipedia.org/wiki/Bourne_shell) and [Bourne-Again](https://en.wikipedia.org/wiki/Bash_%28Unix_shell%29) shells. There is no guarantee that these scripts will run in any other shell.
+The *shell scripts* in this repository are run directly from the command line and optimized for the [Bourne](https://en.wikipedia.org/wiki/Bourne_shell), [Bourne-Again](https://en.wikipedia.org/wiki/Bash_%28Unix_shell%29), and [Z](https://en.wikipedia.org/wiki/Z_shell) shells. There is no guarantee that these scripts will run in any other shell.
 
 Running these scripts is as simple as typing out the name of the script and any arguments that you are passing it. Each *shell script* will display a useage message describing the arguments that they take if you run them without any arguments. Using the `sample_list_generator.sh` script as an example, to display a usage message for a *shell script*, you would type:
 
