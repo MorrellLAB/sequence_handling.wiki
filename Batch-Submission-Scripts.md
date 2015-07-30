@@ -44,10 +44,10 @@ The usage information is a large chunk of text with each line beginning with a '
 This tells the user how the `SAMPLE_INFO` variable should be defined and that the definition is on line 35. To tell the script where the list of samples is, you would define it on line 35, which is which the other variable definitions. The code is located at the bottom of the script and generally does not need to be modified.
 
 The following scripts in this repository are *batch submission scripts*:
- - `Assess_Quality.sh`
- - `Read_Depts.sh`
- - `Quality_Trimming.sh`
- - `SAM_Processing_SAMTools.sh`
- - `SAM_Processing_Picard.sh`
- - `Coverage_Map.sh`
- - `Plot_Coverage.sh`
+ - [`Assess_Quality.sh`](https://github.com/MorrellLab/sequence_handling/wiki/Assess_Quality.sh)
+ - [`Read_Depts.sh`](https://github.com/MorrellLab/sequence_handling/wiki/Read_Depths.sh)
+ - [`Quality_Trimming.sh`](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Trimming.sh)
+ - [`SAM_Processing_SAMTools.sh`](https://github.com/MorrellLab/sequence_handling/wiki/SAM_Processing.md)
+ - [`SAM_Processing_Picard.sh`](https://github.com/MorrellLab/sequence_handling/wiki/SAM_Processing.md)
+ - [`Coverage_Map.sh`](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Map.sh)
+ - [`Plot_Coverage.sh`](https://github.com/MorrellLab/sequence_handling/wiki/Plot_Coverage.sh)
