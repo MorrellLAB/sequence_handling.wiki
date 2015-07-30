@@ -16,8 +16,10 @@ For example, say our file extension is 'fastq.gz', our reads are in the `~/sampl
 ./sample_list_generator.sh .fastq.gz ~/sample_directory ~ sample_list.txt
 ```
 
-The following scripts are *shell scripts* included in this repository:
+The following scripts in this repository are *shell scripts*:
  - [`installer.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/installer.sh)
  - [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh)
  - [`read_counts.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/read_counts.sh)
  - [`read_mapping_start.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping_start.sh)
+
+#### Next: [_Batch Submission Scripts_](https://github.com/MorrellLab/sequence_handling/wiki/Batch-Submission-Scripts)
