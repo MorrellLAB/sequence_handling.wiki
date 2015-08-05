@@ -1,2 +1,2 @@
 
-![Workflow](https://github.com/MorrellLAB/sequence_handling/raw/master/Sequence_Handling_Workflow.svg)
+![Workflow](https://raw.githubusercontent.com/MorrellLAB/sequence_handling/master/Sequence_Handling_Workflow.jpg)
