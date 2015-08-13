@@ -31,6 +31,6 @@ fasterqc.pl
 
 ### Dependencies
 
-`Assess_Quality.sh` depends on [_FastQC_](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/), the [_Portable Batch System_](http://www.pbsworks.com/), and [_GNU Parallel_](http://www.gnu.org/software/parallel/) to run. All of these are available through MSI; for those not on MSI, please download and install these separately or modify the script to work with your tools.
+`Assess_Quality.sh` depends on [_FastQC_](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/), [PBS](http://www.pbsworks.com/), and [_GNU Parallel_](http://www.gnu.org/software/parallel/) to run. All of these are available through MSI; for those not on MSI, please download and install these separately or modify the script to work with your tools.
 
 #### Next: [`Read_Depths.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Depths.sh)
