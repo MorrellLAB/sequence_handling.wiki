@@ -1,8 +1,8 @@
-# Assess\_Quality.sh
+# `Assess_Quality.sh`
 
 ### Basic Usage
 
-The `Assess_Quality.sh` script runs [_FastQC_](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) on a list of samples. To run `Assess_Quality.sh`, all variables must be defined within the file itself. To do so, open `Assess_Quality.sh` in your favorite text editor and follow the usage informaiton. Once the variables have been defined, `Asses_Quality.sh` needs to be submitted to a job scheduler. The script is set up for [PBS](http://www.pbsworks.com/) and submitting `Assess_Quality.sh` is done with the following command:
+The `Assess_Quality.sh` script runs [_FastQC_](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) on a list of samples. To run `Assess_Quality.sh`, all variables must be defined within the file itself. This is accomplished by opening `Assess_Quality.sh` in your favorite text editor and following instructions in the usage information section. Once the variables have been defined, `Asses_Quality.sh` needs to be submitted to a job scheduler. The script is set up for [PBS](http://www.pbsworks.com/) and submitting `Assess_Quality.sh` is done with the following command:
 
 ```shell
 qsub Assess_Quality.sh

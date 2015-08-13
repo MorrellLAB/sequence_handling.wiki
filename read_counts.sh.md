@@ -27,6 +27,10 @@ All arguments must be passed in this order for `read_counts.sh` to work. For exa
 
 This script will understand that the '.' means 'current directory'
 
+### Output
+
+`read_counts.sh` will output the read counts for each sample in a single text file.
+
 ### Dependencies
 
 `read_counts.sh` depends on _Bioawk_ to run. _Bioawk_ is available for free from GitHub. Using [`installer.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/installer.sh) with the `bioawk` argument will download and install _Bioawk_.

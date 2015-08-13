@@ -27,6 +27,10 @@ All arguments must be passed in this order for `sample_list_generator.sh` to wor
 ./sample_list_generator.sh .fastq.gz ~/sample_directory ~ sample_list.txt
 ```
 
+### Output
+
+`sample_list_generator.sh` will output a text file with the full path to a batch of samples given a certain extension.
+
 ### Dependencies
 
 `sample_list_generator` has no external dependencies. This script relies on the `find` and `sort` commands built into Unix-like operating systems.
