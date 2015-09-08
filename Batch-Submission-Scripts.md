@@ -52,4 +52,4 @@ The following scripts in this repository are *batch submission scripts*:
  - [`Coverage_Map.sh`](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Map.sh)
  - [`Plot_Coverage.sh`](https://github.com/MorrellLab/sequence_handling/wiki/Plot_Coverage.sh)
 
-#### Next: [Recommended Workflow](https://github.com/MorrellLAB/sequence_handling/wiki/Recommended_Workflow)
+#### Next: [Helper Scripts](https://github.com/MorrellLAB/sequence_handling/wiki/Helper-Scripts)

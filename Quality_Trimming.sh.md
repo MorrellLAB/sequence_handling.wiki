@@ -17,12 +17,17 @@ The following are a list of variables that need to be defined within `Quality_Tr
 | Variable | Line | Function |
 | -------- | ---- | -------- |
 | Email | 5 | Sets an email address for notifications of job status |
-| SEQQS_DIR | 51 | The full path to the directory in which _Seqqs_ is stored |
-| SAMPLE_INFO | 56 | A list of samples to trim |
-| FORWARD_NAMING | 62 | Extension for forward files |
-| REVERSE_NAMING | 63 | Extension for reverse files |
-| PROJECT | 66 | A name that describes the project you are working on |
-| SCRATCH | 69 | A directory that will hold results |
+| SEQUENCE_HANLDING | 66 | The full path to the directory in which `sequence_handling` is stored |
+| SAMPLE_INFO | 69 | A list of samples to trim |
+| FORWARD_NAMING | 75 | Extension for forward files |
+| REVERSE_NAMING | 76 | Extension for reverse files |
+| PROJECT | 79 | A name that describes the project you are working on |
+| SCRATCH | 82 | A directory that will hold results |
+| ADAPTERS | 85 | A plain text or fasta file with the adapter sequences |
+| PRIOR | 89 | A prior value for _Scythe_ |
+| THRESHOLD | 94 | The threshold for quality trimming in _Sickle_ |
+| PLATFORM | 97 | The platform used for sequencing. This can be found in the output files from [`Assess_Quality.sh`](https://github.com/MorrellLab/sequence_handling/wiki/Assess_Quality.sh) |
+| R Definition | 100-102 | Define the path to an R installation or load it from a cluster |
 
 ### Output
 
@@ -31,5 +36,9 @@ The following are a list of variables that need to be defined within `Quality_Tr
 ### Dependencies
 
 `Quality_Trimming.sh` depends on [_Sickle_](https://github.com/vsbuffalo/sickle), [_Scythe_](https://github.com/vsbuffalo/scythe), and [_Seqqs_](https://github.com/morrelllab.seqqs) to perform the trimming. These are not installed on MSI and must be installed separately. The [`installer.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/installer.sh) script has the ability to download and install these three programs from GitHub by passing the `install` argument. Furthermore, [PBS](http://www.pbsworks.com/) and [_GNU Parallel_](http://www.gnu.org/software/parallel/) are required for basic running. Finally, [R](http://cran.r-project.org/) is required for plotting trimming statistcs.
+
+### Helper Scripts: `fix_quality.sh` and `plot_seqqs.R`
+
+`Quality_Trimming.sh` uses two helper scripts in the trimming process. `fix_quality.sh` adjusts the quality scores given by sequencing centers to a more realistic value using `Awk`. `plot_seqqs.R` creates quality comparison plots for each sample. These plots are stored in PDF documents.
 
 #### Next: [`read_mapping_start.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping_start.sh)

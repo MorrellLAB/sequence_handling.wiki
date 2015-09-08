@@ -15,11 +15,11 @@ The following are a list of variables that need to be defined within `Plot_Cover
 | Variable | Line | Function |
 | -------- | ---- | -------- |
 | Email | 5 | Sets an email address for notifications of job status |
-| SAMPLE_INFO | 36 | A list of coverage maps files to plot |
-| PROJECT | 39 | A name that describes the project you are working on |
-| SCRATCH | 42 | A directory that will hold results |
-| SEQ\_HANDLING\_DIR | | 45 | The path to the `sequence_handling` repository so the helper Rscript can be found |
-| R Definition | 50-52 | Define the path to an R installation or load it from a cluster |
+| SAMPLE_INFO | 42 | A list of coverage maps files to plot |
+| PROJECT | 45 | A name that describes the project you are working on |
+| SCRATCH | 48 | A directory that will hold results |
+| SEQ\_HANDLING\_DIR | | 51 | The path to the `sequence_handling` repository so the helper Rscript can be found |
+| R Definition | 56-58 | Define the path to an R installation or load it from a cluster |
 
 ### Output
 
@@ -29,6 +29,6 @@ The following are a list of variables that need to be defined within `Plot_Cover
 
 `Plot_Coverage.sh` depends on [_R_](http://cran.r-project.org/) for use with the helper Rscript. In addition, [PBS](http://www.pbsworks.com/) and [_GNU Parallel_](http://www.gnu.org/software/parallel/) are required for basic running.
 
-### Helper Rscript: `plot_cov.R`
+### Helper Script: `plot_cov.R`
 
 `Plot_Coverage.sh` depends on a helper Rscript to do the plotting. This script, called `plot_cov.R`, does not need to be opened; it's used entirely behind-the-scenes leaving the `Plot_Coverage.sh` script the only one that needs to be edited for plotting coverage maps. `plot_cov.R` generates three plots, each in PDF format, per coverage map.
