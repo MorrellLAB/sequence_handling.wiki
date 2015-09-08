@@ -18,4 +18,4 @@
  - [`Coverage_Map.sh`](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Map.sh)
  - [`Plot_Coverage.sh`](https://github.com/MorrellLab/sequence_handling/wiki/Plot_Coverage.sh)
 
-## [_Helper Scripts](https://github.com/MorrellLab/sequence_handling/wiki/Helper-Scripts)
+## [_Helper Scripts_](https://github.com/MorrellLab/sequence_handling/wiki/Helper-Scripts)
