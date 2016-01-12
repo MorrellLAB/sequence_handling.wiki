@@ -11,7 +11,7 @@
 
 ## [_Batch Submission Scripts_](https://github.com/MorrellLab/sequence_handling/wiki/Batch-Submission-Scripts)
  - [`2_Assess_Quality.sh`](https://github.com/MorrellLab/sequence_handling/wiki/Assess_Quality.sh)
- - [`Read_Depths.sh`](https://github.com/MorrellLab/sequence_handling/wiki/Read_Depths.sh)
+ - [`3_Read_Depths.sh`](https://github.com/MorrellLab/sequence_handling/wiki/Read_Depths.sh)
  - [`4_Quality_Trimming.sh`](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Trimming.sh)
  - [`6_SAM_Processing_SAMTools.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing)
  - [`6_SAM_Processing_Picard.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing)
