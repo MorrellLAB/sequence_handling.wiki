@@ -1,5 +1,3 @@
-# SAM\_Processing
-
 ### Note
 
 There are two scripts for processing SAM files: `SAM_Processing_SAMTools.sh` and `SAM_Processing_Picard.sh`. Currently, only `SAM_Processing_SAMTools.sh` is operational, so that will be the only one demonstrated now.

@@ -1,5 +1,3 @@
-# Useful Information
-
 ### List-based Batch Submission
 
 Most of the scripts in this repository depend on the user providing lists of samples that they would like to work with rather than addressing the files directly. This allows for selective batch submission for all jobs. We use batch submission because piping one sample through this workflow can take over 12 hours of runtime. Most sequence handling jobs are not dealing with one sample. Running one sample at a time will drastically increase the amount of time to runtime for this workflow. Traditionally, we get around this by having one workflow per sample. However, this drastically increases the chance for mistakes due to mistyping. Batch submission should reduce the number of simple mistakes made.
@@ -45,6 +43,6 @@ MSI's resources make extensive use of a module system, in which software is inst
 
 The [`installer.sh`](https://github.com/MorrellLab/sequence_handling/wiki/installer.sh) script can download and install these dependencies automatically.
 
-If you are running this scripts on system other than an MSI cluster, check your system for the presence of the above depedencies. 
+If you are running this scripts on system other than an MSI cluster, check your system for the presence of the above depedencies.
 
 #### Next: [_Shell Scripts_](https://github.com/MorrellLab/sequence_handling/wiki/Shell-Scripts)

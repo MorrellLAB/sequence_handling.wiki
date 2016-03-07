@@ -1,5 +1,3 @@
-# `sample_list_generator.sh`
-
 ### Basic Usage
 
 The `sample_list_generator.sh` script creates a list of files with the same file extension to be submitted to another script within this repository. It will search through a directory and all of its subdirectories and find all files with a given extension. To run `sample_list_generator.sh`, you would type:

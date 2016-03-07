@@ -1,5 +1,3 @@
-<!--# `Coverage\_Map`-->
-
 ### Basic Usage
 
 The `Coverage_Map.sh` script generates text-based histograms, or maps, from [_BEDTools_](http://bedtools.readthedocs.org/en/latest/)' `coverage` tool. This script accepts a list of BAM files as its input and will generate a coverage map for each BAM file specified. This script will **not** plot the coverage maps, it will only generate them. To run `Coverage_Map.sh`, all variables must be defined within the file itself. This is accomplished by opening `Coverage_Map.sh` in your favorite text editor and following instructions in the usage information section. Once the variables have been defined, `Coverage_Map.sh` needs to be submitted to a job scheduler. The script is set up for [PBS](http://www.pbsworks.com/) and submitting `Coverage_Map.sh` is done with the following command:

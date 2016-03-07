@@ -1,6 +1,3 @@
-# `installer.sh`
-
-
 ### Basic Usage
 
 The `installer.sh` installs some of the dependencies for the other scripts. Specifically, `installer.sh` can install:

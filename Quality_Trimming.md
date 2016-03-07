@@ -1,5 +1,3 @@
-# `Quality_Trimming.sh`
-
 ### Basic Usage
 
 The `Quality_Trimming.sh` script trims samples based on quality to remove low-quality regions. This script utilizes [_Sickle_](https://github.com/vsbuffalo/sickle), [_Scythe_](https://github.com/vsbuffalo/scythe), and [_Seqqs_](https://github.com/morrelllab.seqqs) to perform the trimming. Currently, it only works on paired-end data. To run `Quality_Trimming.sh`, all variables must be defined within the file itself. This is accomplished by opening `Quality_Trimming.sh` in your favorite text editor and following instructions in the usage information section. Once the variables have been defined, `Quality_Trimming.sh` needs to be submitted to a job scheduler. The script is set up for [PBS](http://www.pbsworks.com/) and submitting `Quality_Trimming.sh` is done with the following command:

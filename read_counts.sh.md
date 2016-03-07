@@ -1,5 +1,3 @@
-# `read_counts.sh`
-
 ### Basic Usage
 
 The `read_counts.sh` script counts read numbers for each sample within a list of samples. It uses [_Bioawk_](https://github.com/lh3/bioawk), an extension of [_AWK_](https://en.wikipedia.org/wiki/AWK), to achieve this task. To run `read_counts.sh`, you would type:

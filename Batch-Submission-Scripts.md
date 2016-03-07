@@ -1,5 +1,3 @@
-# *Batch Submission Scripts*
-
 The *batch submission scripts* in this repository are designed to be submitted to a job scheduler, such as the [_Portable Batch System_](http://www.pbsworks.com/) (PBS). That means that rather than running these scripts and passing arguments on the command line, like the [*shell scripts*](https://github.com/MorrellLab/sequence_handling/wiki/Shell-Scripts), they have their arguments hard-coded into them and are run differently. Using the `Assess_Quality.sh` script as an example, submitting this script using PBS would use the following command:
 
 ```shell
