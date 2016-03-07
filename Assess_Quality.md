@@ -1,4 +1,4 @@
-# `Assess_Quality.sh`
+# `Assess_Quality`
 
 ### Basic Usage
 

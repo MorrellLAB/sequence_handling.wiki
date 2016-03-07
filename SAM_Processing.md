@@ -1,4 +1,4 @@
-# SAM\_Processing\_SAMTools.sh and SAM\_Processing\_Picard.sh
+# SAM\_Processing
 
 ### Note
 

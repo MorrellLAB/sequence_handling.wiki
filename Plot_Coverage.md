@@ -1,4 +1,4 @@
-# Plot\_Coverage.sh
+# Plot\_Coverage
 
 ### Basic Usage
 

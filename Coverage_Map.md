@@ -1,4 +1,4 @@
-# Coverage\_Map.sh
+<!--# `Coverage\_Map`-->
 
 ### Basic Usage
 
