@@ -37,7 +37,7 @@ This repository has a heavy dependency on [_GNU Parallel_](http://www.gnu.org/so
 MSI's resources make extensive use of a module system, in which software is installed and maintained by MSI and users can call upon modules as they need. These handlers are designed to call upon modules whenever possible, however some dependencies are not available through MSI. Please check each handler to see which are needed. <!--These dependencies are:
 
  - [_Seqqs_](https://github.com/morrelllab.seqqs)
- - [_Sickle_](https://github.com/vsbuffalo/sickle)
+ - [_Sickle_](https://github.com/najoshi/sickle.git)
  - [_Scythe_](https://github.com/vsbuffalo/scythe)
  - and [_Bioawk_](https://github.com/lh3/bioawk)
 
