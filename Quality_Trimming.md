@@ -33,7 +33,7 @@ The following are a list of variables that need to be defined within `Quality_Tr
 
 ### Dependencies
 
-`Quality_Trimming.sh` depends on [_Sickle_](https://github.com/vsbuffalo/sickle), [_Scythe_](https://github.com/vsbuffalo/scythe), and [_Seqqs_](https://github.com/morrelllab.seqqs) to perform the trimming. These are not installed on MSI and must be installed separately. The [`installer.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/installer.sh) script has the ability to download and install these three programs from GitHub by passing the `install` argument. Furthermore, [PBS](http://www.pbsworks.com/) and [_GNU Parallel_](http://www.gnu.org/software/parallel/) are required for basic running. Finally, [R](http://cran.r-project.org/) is required for plotting trimming statistcs.
+`Quality_Trimming.sh` depends on [_Sickle_](https://github.com/najoshi/sickle.git), [_Scythe_](https://github.com/vsbuffalo/scythe), and [_Seqqs_](https://github.com/morrelllab.seqqs) to perform the trimming. These are not installed on MSI and must be installed separately. The [`installer.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/installer.sh) script has the ability to download and install these three programs from GitHub by passing the `install` argument. Furthermore, [PBS](http://www.pbsworks.com/) and [_GNU Parallel_](http://www.gnu.org/software/parallel/) are required for basic running. Finally, [R](http://cran.r-project.org/) is required for plotting trimming statistcs.
 
 ### Helper Scripts: `fix_quality.sh` and `plot_seqqs.R`
 
