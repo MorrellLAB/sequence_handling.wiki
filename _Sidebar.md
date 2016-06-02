@@ -27,5 +27,5 @@
  - [`Assess_Quality`](https://github.com/MorrellLab/sequence_handling/wiki/Assess_Quality)
  - [`Read_Depths`](https://github.com/MorrellLab/sequence_handling/wiki/Read_Depths)
  - [`Quality_Trimming`](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Trimming)
- - [`SAM_Processing_SAMTools`](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing)
+ - [`SAM_Processing`](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing)
  - [`Coverage_Map`](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Map)
