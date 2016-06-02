@@ -3,6 +3,7 @@
  - [Dependencies](https://github.com/MorrellLab/sequence_handling/wiki/dependencies)
  - [Useful Information](https://github.com/MorrellLAB/sequence_handling/wiki/Useful-Information)
  - [Recommended Workflow](https://github.com/MorrellLAB/sequence_handling/wiki/Recommended_Workflow)
+ - [sample_list_generator.sh](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh)
 
 ## Handlers
  - [Quality Assessment](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Assesment)
