@@ -28,4 +28,4 @@ Read_Depths will output a text file containing the read depths for all samples. 
 
 Read_Depths has no external dependencies.
 
-#### Next: [Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)
+#### Next: [Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)
