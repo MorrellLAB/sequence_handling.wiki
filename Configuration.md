@@ -1,9 +1,9 @@
 ### The Configuration File
 All of the handlers in sequence handling rely on the information stored in the config file. To edit the config file, open it in your favorite text editor such as [vim](http://www.vim.org/) or [Sublime Text](https://www.sublimetext.com/). Follow the instructions in the config file to insert all the relevant information. 
 
-### Common Parameters
+### Common Variables
 
-| Parameter | Meaning | Handlers |
+| Variable | Meaning | Handlers |
 | -------------- | ------- | ---------- |
 | RAW_SAMPLES | The list of raw samples to be processed. This should be a plain text file with one file path per line. | Adapter Trimming |
 | OUT_DIR | The output directory for all results and intermediate files. Final directory structure will look like ${OUT_DIR}/Handler. | All |
