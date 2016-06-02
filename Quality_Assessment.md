@@ -8,7 +8,7 @@ sequence_handling Quality_Assessment Config
 
 Where `Config` is the full file path to the configuration file.
 
-After the job has run, a list of FastQC Zip files will be generated for use with the [Read Depths Handler](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Depths). Please view the output file from the job submission to obtain the full file path to this list.
+After the job has run, a list of FastQC Zip files will be generated for use with the [Read_Depths](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Depths) handler. Please view the output file from the job submission to obtain the full file path to this list.
 
 ### Handler-Specific Variables
 
