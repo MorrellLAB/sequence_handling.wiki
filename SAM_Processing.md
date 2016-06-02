@@ -1,22 +1,18 @@
 ### Basic Usage
 
-The `SAM_Processing.sh` script sorts, de-duplicates, adds read groups to, and merges the SAM files produced from [`Read_Mapping.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping.sh) into one finished BAM file. This script utilizes [Picard](http://broadinstitute.github.io/picard/) to carry out all processing of the SAM files. In addition, it creates before and after statistics using the `flagstat` function of [SAMTools](http://www.htslib.org/). To run `SAM_Processing.sh`, all common variables and handler-specific variables must be defined within the [config](https://github.com/MorrellLAB/sequence_handling/wiki/config) file. Once the variables have been defined, `SAM_Processing.sh` can be run with the following command:
+The SAM_Processing handler sorts, de-duplicates, adds read groups to, and merges the SAM files produced from [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping.sh) into one finished BAM file. This script utilizes [Picard](http://broadinstitute.github.io/picard/) to carry out all processing of the SAM files. In addition, it creates before and after statistics using the `flagstat` function of [SAMTools](http://www.htslib.org/). To run SAM_Processing, all common variables and handler-specific variables must be defined within the [config](https://github.com/MorrellLAB/sequence_handling/wiki/config) file. Once the variables have been defined, SAM_Processing can be run with the following command:
 
-```shell
-sequence_handling 9 Config
-```
-or 
 ```shell
 sequence_handling SAM_Processing Config
 ```
 Where Config is the full file path to the [config](https://github.com/MorrellLAB/sequence_handling/wiki/config) file.
 
-To do:
+Future features:
 After the job has run, a list of sorted, deduplicated, and read grouped BAM files will be generated in addition to the merged BAM file.
 
-### Variables
+### Handler-Specific Variables
 
-The following are a list of variables that need to be defined within `Config`, read the output file generated from the job submission to get the path to the list.
+The following are a list of variables that need to be defined within [`Config`](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). In addition to the handler-specific variables, all common variables must be defined.
 
 | Variable | Line | Function |
 | -------- | ---- | -------- |
@@ -29,10 +25,10 @@ The following are a list of variables that need to be defined within `Config`, r
 
 ### Output
 
-`SAM_Procesing_SAMTools.sh` creates sorted, deduplicated BAM files that have read groups marked. In addition, it also generates a merged BAM file for other tasks such as variant calling. Alignment statistics for all input SAM files and the finished, but unmerged, BAM files. Finally, a list of all finished, but unmerged, BAM files is generated
+SAM_Processing creates sorted, deduplicated BAM files that have read groups marked. In addition, it also generates a merged BAM file for other tasks such as variant calling, alignment statistics for all input SAM files, and the finished  unmerged BAM files. Finally, a list of all finished unmerged BAM files is generated.
 
 ### Dependencies
 
-`SAM_Procesing_SAMTools.sh` depends on [_SAMTools_](http://www.htslib.org/) for all processing needs as well as generating the alignment statistics. In addition, [PBS](http://www.pbsworks.com/) and [_GNU Parallel_](http://www.gnu.org/software/parallel/) are required for basic running.
+SAM_Processing depends on [Picard](http://broadinstitute.github.io/picard/) for all processing needs as well as [_SAMTools_](http://www.htslib.org/) for generating the alignment statistics. In addition, [PBS](http://www.pbsworks.com/) and [_GNU Parallel_](http://www.gnu.org/software/parallel/) are required for basic running.
 
-#### Next: [`Coverage_Map.sh`](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Map.sh)
+#### Next: [Coverage_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping)
