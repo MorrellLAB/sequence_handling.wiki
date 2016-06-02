@@ -1,9 +1,9 @@
 ### Basic Usage
 
-The Assess Quality handler runs [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) on a list of samples. To run Assess_Quality, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Assess Quality can be submitted to a job scheduler with the following command:
+The Quality_Assessment handler runs [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) on a list of samples. To run Assess_Quality, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Quality_Assessment can be submitted to a job scheduler with the following command:
 
 ```shell
-sequence_handling Assess_Quality Config
+sequence_handling Quality_Assessment Config
 ```
 
 Where `Config` is the full file path to the configuration file.
@@ -20,7 +20,7 @@ The following are a list of variables that need to be defined within [`Config`](
 
 ### Output
 
-Assess Quality will output a series of HTML and Zip files from _FastQC_. To view the HTML files, open them using your favorite web browser. The Zip files are used for the Read Depths handler. For [MSI](http://www.msi.umn.edu) users, using Fasterqc will combine all FastQC reports into a single image. To do this, change into the output directory and run the following commands while logged in to the Lab node:
+Quality_Assessment will output a series of HTML and Zip files from _FastQC_. To view the HTML files, open them using your favorite web browser. The Zip files are used for the Read Depths handler. For [MSI](http://www.msi.umn.edu) users, using Fasterqc will combine all FastQC reports into a single image. To do this, change into the output directory and run the following commands while logged in to the Lab node:
 
 ```shell
 module load riss_util
@@ -29,6 +29,6 @@ fasterqc.pl
 
 ### Dependencies
 
-The Assess Quality handler depends on [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/), [PBS](http://www.pbsworks.com/), and [GNU Parallel](http://www.gnu.org/software/parallel/) to run. All of these are available through MSI; for those not on MSI, please download and install these separately or modify the script to work with your tools.
+Quality_Assessment depends on [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/), [PBS](http://www.pbsworks.com/), and [GNU Parallel](http://www.gnu.org/software/parallel/) to run. All of these are available through MSI; for those not on MSI, please download and install these separately or modify the script to work with your tools.
 
-#### Next: [Read Depths](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Depths)
+#### Next: [Read_Depths](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Depths)
