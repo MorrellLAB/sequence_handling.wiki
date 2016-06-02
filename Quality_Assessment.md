@@ -1,26 +1,26 @@
 ### Basic Usage
 
-The `Assess_Quality.sh` script runs [_FastQC_](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) on a list of samples. To run `Assess_Quality.sh`, all variables must be defined within the file itself. This is accomplished by opening `Assess_Quality.sh` in your favorite text editor and following instructions in the usage information section. Once the variables have been defined, `Asses_Quality.sh` needs to be submitted to a job scheduler. The script is set up for [PBS](http://www.pbsworks.com/) and submitting `Assess_Quality.sh` is done with the following command:
+The Assess Quality handler runs [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) on a list of samples. To run Assess_Quality, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Assess Quality can be submitted to a job scheduler with the following command:
 
 ```shell
-qsub Assess_Quality.sh
+sequence_handling Assess_Quality Config
 ```
 
-After the job has run, a list of _FastQC_ Zip files will be generated for use with [`Read_Depths.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Depths.sh), please view the output file from the job submission to obtain the path to the list.
+Where `Config` is the full file path to the configuration file.
 
-### Variables
+After the job has run, a list of FastQC Zip files will be generated for use with the [Read Depths Handler](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Depths). Please view the output file from the job submission to obtain the full file path to this list.
 
-The following are a list of variables that need to be defined within `Assess_Quality.sh`, read the output file generated from the job submission to get the path to the list.
+### Handler-Specific Variables
 
-| Variable | Line | Function |
-| -------- | ---- | -------- |
-| Email | 5 | Sets an email address for notifications of job status |
-| SAMPLE_INFO | 42 | A list of samples to run _FastQC_ on |
-| OUT | 46 | A directory to place the output files from _FastQC_ |
+The following are a list of variables that need to be defined within [`Config`](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). In addition to the handler-specific variables, all common variables need to be defined as well.
+
+| Variable | Function |
+| -------- | -------- |
+| QA_QSUB | QSub settings for batch submission. Recommended settings are "mem=4000mb,nodes=1:ppn=4,walltime=6:00:00". |
 
 ### Output
 
-`Assess_Quality.sh` will output a series of HTML and Zip files from _FastQC_. To view the HTML files, open them using your favorite web browser. The Zip files are used for `Read_Depths.sh`; for [MSI](http://www.msi.umn.edu) users, using Fasterqc will combine all FastQC reports into a single image. To do this, change into the output directory and run the following commands while logged in to the Lab node:
+Assess Quality will output a series of HTML and Zip files from _FastQC_. To view the HTML files, open them using your favorite web browser. The Zip files are used for the Read Depths handler. For [MSI](http://www.msi.umn.edu) users, using Fasterqc will combine all FastQC reports into a single image. To do this, change into the output directory and run the following commands while logged in to the Lab node:
 
 ```shell
 module load riss_util
@@ -29,6 +29,6 @@ fasterqc.pl
 
 ### Dependencies
 
-`Assess_Quality.sh` depends on [_FastQC_](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/), [PBS](http://www.pbsworks.com/), and [_GNU Parallel_](http://www.gnu.org/software/parallel/) to run. All of these are available through MSI; for those not on MSI, please download and install these separately or modify the script to work with your tools.
+The Assess Quality handler depends on [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/), [PBS](http://www.pbsworks.com/), and [GNU Parallel](http://www.gnu.org/software/parallel/) to run. All of these are available through MSI; for those not on MSI, please download and install these separately or modify the script to work with your tools.
 
-#### Next: [`Read_Depths.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Depths.sh)
+#### Next: [Read Depths](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Depths)
