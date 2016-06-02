@@ -1,16 +1,17 @@
 ### Basic Usage
 
-The `read_mapping_start.sh` script's main function is to start a series of QSub job submissions to the [_Portable Batch System_](http://www.pbsworks.com/) job scheduler for read mapping using the [_Burrows Wheeler Aligner_](http://bio-bwa.sourceforge.net/) (BWA). Despite being classified as a [*shell script*](https://github.com/MorrellLab/sequence_handling/wiki/Shell-Scripts), `read_mapping_start.sh` requires a list of samples to run. It can also index a Fasta file using BWA. To run `read_mapping_start.sh`, you would type:
+Read_Mapping starts a task array of QSub job submissions to the [Portable Batch System](http://www.pbsworks.com/) job scheduler for read mapping using the [Burrows Wheeler Aligner](http://bio-bwa.sourceforge.net/) (BWA). It can also index a Fasta file using BWA. To run Read_Mapping, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Read_Mapping can be submitted to a job scheduler with the following command:
+
 
 ```shell
-./read_mapping_start.sh
+sequence_handling Read_Mapping Config
 ```
 
-This will display a usage message describing the arguments for `read_mapping_start.sh`
+Where `Config` is the full file path to the configuration file.
 
-### Arguments
+### Handler-Specific Variables
 
-There are two subroutines for `read_mapping_start.sh`: `map` and `index`. As such, the argument lists have been broke up into these two subroutines.
+The following are a list of variables that need to be defined within [`Config`](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). In addition to the handler-specific variables, all common variables must be defined.
 
 | Mapping Argument | Function |
 | -------- | -------- |
@@ -22,37 +23,22 @@ There are two subroutines for `read_mapping_start.sh`: `map` and `index`. As suc
 | `Platform` | The platform used for sequencing, used for the Read Group header |
 | `Email` | An email address for the QSub scheduler to notify you of starts, ends, and abortions for each read mapping |
 
-
 | Indexing Argument | Function |
 | ----------------- | -------- |
 | `index` | Start the indexing process using BWA |
 | `Reference Genome` | The genome to be indexed, must be in Fasta format |
 | `Email` | An email address for the QSub scheduler to notify you of starts, ends, and abortions for indexing |
 
-All arguments must be passed in the correct order (top to bottom for each list) for `read_mapping_start.sh` to work. For example, say this script is in the directory `~/sequence_handling`; to index a genome called 'reference_genome.fasta' in the directory `~/genomes` and have the QSub scheduler notify `user@github.com`, we would type:
-
-```shell
-./read_mapping_start.sh index ~/genomes/reference_genome.fasta user@github.com
-```
-
-To map a list of Illumina-sequenced samples in the file 'trimmed_samples.txt' for our 'Genetics' project, stored in the directory `~/trimmed_samples`, have the SAM files go to the directory `~/mapped_SAM`, use the reference genome 'reference_genome.fasta' stored in the directory `~/genomes`, and email `user@github.com` any notifications for the QSub scheduler, we would type:
-
-```shell
-./read_mapping_start.sh map ~/mapped_SAM ~/genome/refernce_genome.fasta ~/trimmed_samples/trimmed_samples.txt Genetics Illumina user@github.com
-```
-
-> **Please note: the script is set up to read forward reads as having the extension '\_R1\_trimmed.fq.gz' an reverse reads as having the extension '\_R2\_trimmed.fq.gz', if your files do NOT have this extension, please edit the script on lines 82 and 83 for forward and reverse naming extensions using your favorite text editor**
-
 ### Output
 
-The `index` subroutine for `read_mapping_start.sh` generates an index file for a reference genome in the same directory as the reference genome. Please make sure you have write permissions for said directory.
+If your reference genome is not indexed, Read_Mapping generates an index file for the reference genome in the same directory as the reference genome. Please make sure you have write permissions for said directory.
 
-The `map` subroutine generates aligned SAM files for each sample. These SAM files have the '@SQ', '@RG', and '@PG' headers included in them. The '@HD' header is **not** generated from this process.
+Read_Mapping also generates aligned SAM files for each sample. These SAM files have the '@SQ', '@RG', and '@PG' headers included in them. The '@HD' header is **not** generated from this process.
 
-A list of files is **not** generated from `read_mapping_start.sh`. To do create one, please use [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). A list of SAM files is required for the [SAM_Processing](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing) scripts
+A list of files is **not** generated from Read_Mapping. To do create one, please use [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). However, [SAM_Processing](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing) does not require a sample list, only a directory containing all the samples to be processed.
 
 ### Dependencies
 
-`read_mapping_start.sh` depends on BWA and the _Portable Batch System_ to run. If you want to use a differnt job scheduler or read mapper, you will need to modify this script extensively.
+Read_Mapping depends on BWA and the Portable Batch System to run. If you want to use a different job scheduler or read mapper, you will need to modify this script extensively.
 
 #### Next: [SAM_Processing](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing)
