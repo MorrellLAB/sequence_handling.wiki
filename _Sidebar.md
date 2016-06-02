@@ -7,7 +7,7 @@
  - [Configuration](https://github.com/MorrellLAB/sequence_handling/wiki/config)
 
 ## Handlers
- - [Quality Assessment](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Assesment)
+ - [Quality Assessment](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Assessment)
  - [Read Depths](https://github.com/MorrellLab/sequence_handling/wiki/Read_Depths)
  - [Adapter Trimming](https://github.com/MorrellLab/sequence_handling/wiki/Adapter_Trimming)
  - [Quality Trimming](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Trimming)
