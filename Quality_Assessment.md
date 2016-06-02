@@ -1,6 +1,6 @@
 ### Basic Usage
 
-The Quality_Assessment handler runs [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) on a list of samples. To run Assess_Quality, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Quality_Assessment can be submitted to a job scheduler with the following command:
+The Quality_Assessment handler runs [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) on a list of samples. To run Quality_Assessment, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Quality_Assessment can be submitted to a job scheduler with the following command:
 
 ```shell
 sequence_handling Quality_Assessment Config
