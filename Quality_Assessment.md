@@ -12,7 +12,7 @@ After the job has run, a list of FastQC Zip files will be generated for use with
 
 ### Handler-Specific Variables
 
-The following are a list of variables that need to be defined within [`Config`](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). In addition to the handler-specific variables, all common variables need to be defined as well.
+The following are a list of variables that need to be defined within [`Config`](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). In addition to the handler-specific variables, all common variables must be defined.
 
 | Variable | Function |
 | -------- | -------- |
