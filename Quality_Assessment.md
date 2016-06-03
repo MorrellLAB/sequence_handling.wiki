@@ -18,7 +18,7 @@ The following are a list of variables that need to be defined within [`Config`](
 
 ### Output
 
-Quality_Assessment will output a series of HTML and zip files from _FastQC_. To view the HTML files, open them using your favorite web browser. The zip files are used for the Read_Depths handler. For [MSI](http://www.msi.umn.edu) users, using Fasterqc will combine all FastQC reports into a single image. To do this, change into the output directory and run the following commands while logged in to the lab node:
+Quality_Assessment will output a series of HTML and zip files from _FastQC_. To view the HTML files, open them using your favorite web browser. The zip files are used for the Read_Depths handler. For [MSI](http://www.msi.umn.edu) users using Fasterqc will combine all FastQC reports into a single image, `fasterqc.png`. To do this, change into the output directory and run the following commands while logged in to the lab node:
 
 ```shell
 module load riss_util
