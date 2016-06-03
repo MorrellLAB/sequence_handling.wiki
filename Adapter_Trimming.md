@@ -22,7 +22,7 @@ The following are a list of variables that need to be defined within [`Config`](
 
 ### Output
 
-Adapter_Trimming creates trimmed FastQ files for each sample. In addition, a list of all trimmed files will be output for use with other scripts. The full file path to this list will be
+Adapter_Trimming creates trimmed FastQ files for each sample. In addition, a list of all trimmed files will be output for use with other handlers. The full file path to this list will be
 
 ```shell
 ${OUT_DIR}/Adapter_Trimming/${PROJECT}_things.txt
@@ -31,6 +31,7 @@ ${OUT_DIR}/Adapter_Trimming/${PROJECT}_things.txt
 where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration).
 
 After running Adapter_Trimming, there are three options for further processing.
+
 1. [Quality_Assessment](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Assessment) can be used for more complete quality assurance. 
 2. [Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming) can be used to trim low quality bases.
 3. [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Mapping) can be used to map reads to a reference genome.
