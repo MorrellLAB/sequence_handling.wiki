@@ -3,9 +3,9 @@ All of the handlers in sequence handling rely on the information stored in the c
 
 ### Common Variables
 
-| Variable | Meaning | Handlers |
+| Variable | Function | Handlers |
 | -------------- | ------- | ---------- |
-| RAW_SAMPLES | The list of raw samples to be processed. This should be a plain text file with one file path per line. | Adapter Trimming |
+| RAW_SAMPLES | The list of raw samples to be processed. This should be a plain text file with one file path per line. | Quality_Assessment |
 | OUT_DIR | The output directory for all results and intermediate files. Final directory structure will look like ${OUT_DIR}/Handler. | All |
 | PROJECT | A name for the current project. This is used to name the batch submissions. | All |
 | EMAIL | An email to receive notifications when a batch submission begins execution, finishes, or is cancelled. | All |
@@ -14,3 +14,11 @@ All of the handlers in sequence handling rely on the information stored in the c
 | BAM_SAMPLES | Like RAW_SAMPLES, but for BAM files. | Coverage Mapping, Indel Realignment |
 
 These are parameters that are used by multiple handlers.
+
+### Quality_Assessment
+
+| Variable | Function |
+| -------- | -------- |
+| QA_QSUB | QSub settings for batch submission. Recommended settings are "mem=4000mb,nodes=1:ppn=4,walltime=6:00:00". |
+
+### Read_Depths
