@@ -21,6 +21,8 @@ The following are a list of variables that need to be defined within [`Config`](
 | SINGLES_ADAPTED | Suffix for single reads. If your files are named sample1.fastq and sample2.fastq, `FORWARD_NAMING`=.fastq |
 | THRESHOLD | The threshold for quality trimming in Sickle. For normal trimming, use 20. |
 
+Note: if running single-end samples (not paired-end), leave `FORWARD_ADAPTED` and `REVERSE_ADAPTED` blank.
+
 ### Output
 
 Quality_Trimming creates trimmed FastQ files for each sample. In addition, a list of all trimmed files will be output for use with other handlers. The full file path to this list will be
