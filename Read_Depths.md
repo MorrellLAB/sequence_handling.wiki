@@ -26,6 +26,8 @@ Read_Depths will output a text file containing the read depths for all samples. 
 ${OUT_DIR}/Read_Depths/${PROJECT}_depths.txt
 ```
 
+where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration).
+
 ### Dependencies
 
 Read_Depths has no external dependencies.
