@@ -15,12 +15,12 @@ The following are a list of variables that need to be defined within [`Config`](
 
 | Variable | Function | Default Value |
 | -------- | -------- | ------------- |
-| RM_QSUB |  | |
-| TRIMMED_LIST |  | |
-| FORWARD_TRIMMED |  | |
-| REVERSE_TRIMMED |  | |
-| SINGLES_TRIMMED |  | |
-| THREADS | How many threads we're using. | 1 |
+| RM_QSUB | QSub settings for batch submission. Recommended settings are "mem=8gb,nodes=1:ppn=8,walltime=16:00:00". | |
+| TRIMMED_LIST | A list of adapter-trimmed or quality-trimmed samples to read map. This will be `${OUT_DIR}/Adapter_Trimming/${PROJECT}_trimmed_adapters.txt` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `${OUT_DIR}/Quality_Trimming/${PROJECT}_trimmed_quality.txt` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). |  |
+| FORWARD_TRIMMED | Suffix for forward reads. This will be `_Forward_ScytheTrimmed.fastq.gz` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `_R1_trimmed.fastq.gz` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). | |
+| REVERSE_TRIMMED | Suffix for reverse reads. This will be `_Reverse_ScytheTrimmed.fastq.gz` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `_R2_trimmed.fastq.gz` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). | |
+| SINGLES_TRIMMED | Suffix for single reads. This will be `_Single_ScytheTrimmed.fastq.gz` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `_single_trimmed.fastq.gz` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). | |
+| THREADS | How many threads to use. | 1 |
 | SEED | Minimum seed length. | 19 |
 | WIDTH | Band width. | 100 |
 | DROPOFF | Off-diagonal x-dropoff (Z-dropoff). | 100 |
@@ -40,11 +40,19 @@ The following are a list of variables that need to be defined within [`Config`](
 | SPLIT | Mark split hits as secondary. | true |
 | VERBOSITY | Verbosity level. Choose from 'disabled', 'errors', 'warnings', 'all', or 'debug'. | 'all' |
 
+Note: if running single-end samples, leave `FORWARD_TRIMMED` and `REVERSE_TRIMMED` blank.
+If running paired-end samples, leave `SINGLES_TRIMMED` blank.
+
 ### Output
 
 If your reference genome is not indexed, Read_Mapping generates an index file for the reference genome in the same directory as the reference genome. Please make sure you have write permissions for said directory.
 
-Read_Mapping also generates aligned SAM files for each sample. These SAM files have the '@SQ', '@RG', and '@PG' headers included in them. The '@HD' header is **not** generated from this process.
+Read_Mapping also generates aligned SAM files for each sample, located under
+
+```shell
+${OUT_DIR}/Read_Mapping/${SAMPLE}/things
+```
+where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). These SAM files have the '@SQ', '@RG', and '@PG' headers included in them. The '@HD' header is **not** generated from this process.
 
 A list of files is **not** generated from Read_Mapping. However, [SAM_Processing](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing) does not require a sample list, only a directory containing all the samples to be processed.
 
