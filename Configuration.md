@@ -7,13 +7,13 @@ These are parameters that are used by multiple handlers.
 
 | Variable | Function | Handlers |
 | -------------- | ------- | ---------- |
-| RAW_SAMPLES | The list of raw samples to be processed, which can be generated using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). This should be a plain text file with one file path per line. | Quality_Assessment |
+| RAW_SAMPLES | The list of raw samples to be processed, which can be generated using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). This should be a plain text file with one file path per line. | Quality_Assessment, Adapter_Trimming |
 | OUT_DIR | The output directory for all results and intermediate files. Final directory structure will look like ${OUT_DIR}/Handler. | All |
 | PROJECT | A name for the current project. This is used to name the batch submissions. | All |
 | EMAIL | An email to receive notifications when a batch submission begins execution, finishes, or is cancelled. | All |
-| PLATFORM | The sequencing platform from the FASTQ files. Choose from `sanger`, `illumina`, `solexa`, or `phred`. | Adapter Trimming |
+| PLATFORM | The sequencing platform from the FASTQ files. Choose from `sanger`, `illumina`, `solexa`, or `phred`. | Adapter_Trimming |
 | REF_GEN | The reference genome for your samples. All samples to be processed must use the same reference genome. | Read Mapping |
-| BAM_SAMPLES | Like RAW_SAMPLES, but for BAM files. | Coverage Mapping, Indel Realignment |
+| BAM_SAMPLES | Like RAW_SAMPLES, but for BAM files. | Coverage_Mapping, Indel_Realignment |
 
 ### [Quality_Assessment](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Assessment)
 
@@ -30,3 +30,13 @@ These are parameters that are used by multiple handlers.
 | TARGET | The target size of the genome/region that was sequenced. |
 
 ### [Adapter_Trimming](https://github.com/MorrellLab/sequence_handling/wiki/Adapter_Trimming)
+
+| Variable | Function |
+| -------- | -------- |
+| AT_QSUB | QSub settings for batch submission. Recommended settings are "mem=1gb,nodes=1:ppn=8,walltime=10:00:00". |
+| FORWARD_NAMING | Naming convention for forward reads. If your files are named sample1_R1.fastq and sample2_R1.fastq, `FORWARD_NAMING`=_R1.fastq |
+| REVERSE_NAMING | Naming convention for reverse reads. If your files are named sample1_R2.fastq and sample2_R2.fastq, `FORWARD_NAMING`=_R2.fastq |
+| ADAPTERS | A plain text or FastA file with the adapter sequences. |
+| PRIOR | A prior value for [Scythe](https://github.com/vsbuffalo/scythe). The recommended value is 0.05. |
+
+### [Quality_Trimming](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Trimming)
