@@ -27,7 +27,7 @@ Note: if running single-end samples (not paired-end), leave `FORWARD_NAMING` and
 Adapter_Trimming creates trimmed FastQ files for each sample. In addition, a list of all trimmed files will be output for use with other handlers. The full file path to this list will be
 
 ```shell
-${OUT_DIR}/Adapter_Trimming/${PROJECT}_things.txt
+${OUT_DIR}/Adapter_Trimming/${PROJECT}_trimmed_adapters.txt
 ```
 
 where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration).
