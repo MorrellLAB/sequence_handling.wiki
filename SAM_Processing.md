@@ -29,6 +29,6 @@ SAM_Processing creates sorted, deduplicated BAM files that have read groups mark
 
 ### Dependencies
 
-SAM_Processing depends on [Picard](http://broadinstitute.github.io/picard/) for all processing needs as well as [_SAMTools_](http://www.htslib.org/) for generating the alignment statistics. In addition, [PBS](http://www.pbsworks.com/) and [_GNU Parallel_](http://www.gnu.org/software/parallel/) are required for basic running.
+SAM_Processing depends on [Picard](http://broadinstitute.github.io/picard/) and [Java 1.8](https://www.java.com/en/) for all processing needs as well as [SAMTools 1.3.1](http://www.htslib.org/) for generating the alignment statistics. In addition, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for basic running.
 
 #### Next: [Coverage_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping)
