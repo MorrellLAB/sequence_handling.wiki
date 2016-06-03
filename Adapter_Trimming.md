@@ -40,6 +40,6 @@ After running Adapter_Trimming, there are three options for further processing.
 
 ### Dependencies
 
-Adapter_Trimming depends on [Scythe](https://github.com/vsbuffalo/scythe) to perform the trimming. This is not installed on MSI and must be installed separately. Furthermore, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for basic running.
+Adapter_Trimming depends on [Scythe](https://github.com/vsbuffalo/scythe) to perform the trimming. This is not installed on MSI and must be installed separately. Furthermore, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for operation.
 
 #### Next: [Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming) or [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping)
