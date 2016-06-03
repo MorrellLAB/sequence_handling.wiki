@@ -20,6 +20,8 @@ The following are a list of variables that need to be defined within [`Config`](
 | ADAPTERS | A plain text or FastA file with the adapter sequences. |
 | PRIOR | A prior value for [Scythe](https://github.com/vsbuffalo/scythe). The recommended value is 0.05. |
 
+Note: if running single-end samples (not paired-end), leave `FORWARD_NAMING` and `REVERSE_NAMING` blank.
+
 ### Output
 
 Adapter_Trimming creates trimmed FastQ files for each sample. In addition, a list of all trimmed files will be output for use with other handlers. The full file path to this list will be
