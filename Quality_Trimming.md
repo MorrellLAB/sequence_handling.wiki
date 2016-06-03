@@ -21,7 +21,8 @@ The following are a list of variables that need to be defined within [`Config`](
 | SINGLES_ADAPTED | Suffix for single reads. If you used [Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming), leave as `_Single_ScytheTrimmed.fastq.gz`. |
 | THRESHOLD | The threshold for quality trimming in Sickle. For normal trimming, use 20. |
 
-Note: if running single-end samples (not paired-end), leave `FORWARD_ADAPTED` and `REVERSE_ADAPTED` blank.
+Note: if running single-end samples, leave `FORWARD_ADAPTED` and `REVERSE_ADAPTED` blank.
+If running paired-end samples, leave `SINGLES_ADAPTED` blank.
 
 ### Output
 
