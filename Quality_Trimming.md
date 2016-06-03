@@ -25,18 +25,18 @@ Note: if running single-end samples (not paired-end), leave `FORWARD_ADAPTED` an
 
 ### Output
 
-Quality_Trimming creates trimmed FastQ files for each sample. In addition, a list of all trimmed files will be output for use with other handlers. The full file path to this list will be
+Quality_Trimming creates trimmed FastQ files for each sample. For paired-end samples, Quality_Trimming generates forward, reverse, and singles files. In addition, a list of all trimmed files will be output for use with other handlers. The full file path to this list will be
 
 ```shell
-${OUT_DIR}/Quality_Trimming/${PROJECT}_trimmed_adapters.txt
+${OUT_DIR}/Quality_Trimming/${PROJECT}_trimmed_quality.txt
 ```
 
 where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration).
 
-Before and after trimming statistics will be generated for each sample at
+Before and after trimming plots will be generated for each sample at
 
 ```shell
-${OUT_DIR}/Quality_Trimming/${PROJECT}_trimmed_adapters.txt
+${OUT_DIR}/Quality_Trimming/${SAMPLE}/stats/plots/${SAMPLE}_SeqqsPlots.pdf
 ```
 
 After running Quality_Trimming, there are two options for further processing.
