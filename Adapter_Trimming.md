@@ -8,7 +8,7 @@ sequence_handling Adapter_Trimming Config
 
 Where `Config` is the full file path to the configuration file.
 
-### Variables
+### Handler-Specific Variables
 
 The following are a list of variables that need to be defined within [`Config`](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). In addition to the handler-specific variables, all common variables must be defined.
 
