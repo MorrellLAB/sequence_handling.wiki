@@ -1,16 +1,16 @@
 ### Basic Usage
 
-The `Quality_Trimming.sh` script trims samples based on quality to remove low-quality regions. This script utilizes [_Sickle_](https://github.com/najoshi/sickle.git), [_Scythe_](https://github.com/vsbuffalo/scythe), and [_Seqqs_](https://github.com/morrelllab.seqqs) to perform the trimming. Currently, it only works on paired-end data. To run `Quality_Trimming.sh`, all variables must be defined within the file itself. This is accomplished by opening `Quality_Trimming.sh` in your favorite text editor and following instructions in the usage information section. Once the variables have been defined, `Quality_Trimming.sh` needs to be submitted to a job scheduler. The script is set up for [PBS](http://www.pbsworks.com/) and submitting `Quality_Trimming.sh` is done with the following command:
+The Adapter_Trimming handler trims adapters off samples. This script utilizes [Scythe](https://github.com/vsbuffalo/scythe) on paired-end or single-end data. To run Adapter_Trimming, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Adapter_Trimming can be submitted to a job scheduler with the following command:
 
 ```shell
-qsub Quality_Trimming.sh
+sequence_handling Adapter_Trimming Config
 ```
 
-After the job has run, a list of trimmed FastQ files will be generated for use with [`read_mapping_start.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping_start.sh), please view the output file from the job submission to obtain the path to the list.
+Where `Config` is the full file path to the configuration file.
 
 ### Variables
 
-The following are a list of variables that need to be defined within `Quality_Trimming.sh`, read the output file generated from the job submission to get the path to the list.
+The following are a list of variables that need to be defined within [`Config`](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). In addition to the handler-specific variables, all common variables must be defined.
 
 | Variable | Line | Function |
 | -------- | ---- | -------- |
@@ -31,12 +31,10 @@ The following are a list of variables that need to be defined within `Quality_Tr
 
 `Quality_Trimming.sh` creates trimmed FastQ files for each sample. It also generates trimming statistics to help assess quality both before and after trimming. It is still recommended that [`Assess_Quality.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/Assess_Quality.sh) be used for more complete quality assurance. In addition, a list of all trimmed files will be output for use with other scripts.
 
+After the job has run, a list of trimmed FastQ files will be generated for use with [`read_mapping_start.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping_start.sh), please view the output file from the job submission to obtain the path to the list.
+
 ### Dependencies
 
-`Quality_Trimming.sh` depends on [_Sickle_](https://github.com/najoshi/sickle.git), [_Scythe_](https://github.com/vsbuffalo/scythe), and [_Seqqs_](https://github.com/morrelllab.seqqs) to perform the trimming. These are not installed on MSI and must be installed separately. The [`installer.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/installer.sh) script has the ability to download and install these three programs from GitHub by passing the `install` argument. Furthermore, [PBS](http://www.pbsworks.com/) and [_GNU Parallel_](http://www.gnu.org/software/parallel/) are required for basic running. Finally, [R](http://cran.r-project.org/) is required for plotting trimming statistcs.
+Adapter_Trimming depends on [Scythe](https://github.com/vsbuffalo/scythe) to perform the trimming. This is not installed on MSI and must be installed separately. Furthermore, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for basic running.
 
-### Helper Scripts: `fix_quality.sh` and `plot_seqqs.R`
-
-`Quality_Trimming.sh` uses two helper scripts in the trimming process. `fix_quality.sh` adjusts the quality scores given by sequencing centers to a more realistic value using `Awk`. `plot_seqqs.R` creates quality comparison plots for each sample. These plots are stored in PDF documents.
-
-#### Next: [`read_mapping_start.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping_start.sh)
+#### Next: [Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming) or [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping)
