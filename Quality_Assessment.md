@@ -29,7 +29,7 @@ After the job has run, a list of FastQC zip files will be generated for use with
 ```shell
 ${OUT_DIR}/Quality_Assessment/${PROJECT}_FastQC_ZipFiles.txt
 ```
-where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration) file.
+where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration).
 
 ### Dependencies
 
