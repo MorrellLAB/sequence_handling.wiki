@@ -39,6 +39,8 @@ These are parameters that are used by multiple handlers.
 | ADAPTERS | A plain text or FastA file with the adapter sequences. |
 | PRIOR | A prior value for [Scythe](https://github.com/vsbuffalo/scythe). The recommended value is 0.05. |
 
+Note: if running single-end samples (not paired-end), leave `FORWARD_NAMING` and `REVERSE_NAMING` blank.
+
 ### [Quality_Trimming](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Trimming)
 
 | Variable | Function |
@@ -49,5 +51,7 @@ These are parameters that are used by multiple handlers.
 | REVERSE_ADAPTED | Suffix for reverse reads. If your files are named sample1_R2.fastq and sample2_R2.fastq, `FORWARD_NAMING`=_R2.fastq |
 | SINGLES_ADAPTED | Suffix for single reads. If your files are named sample1.fastq and sample2.fastq, `FORWARD_NAMING`=.fastq |
 | THRESHOLD | The threshold for quality trimming in Sickle. For normal trimming, use 20. |
+
+Note: if running single-end samples (not paired-end), leave `FORWARD_ADAPTED` and `REVERSE_ADAPTED` blank.
 
 ### [Read_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Read_Mapping)
