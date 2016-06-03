@@ -25,7 +25,11 @@ module load riss_util
 fasterqc.pl
 ```
 
-After the job has run, a list of FastQC zip files will be generated for use with the [Read_Depths](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Depths) handler. The full file path to this list will be `${OUT_DIR}/Quality_Assessment/${PROJECT}_FastQC_ZipFiles.txt` where ${OUT_DIR} and ${PROJECT} are specified in the [configuration](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration) file.
+After the job has run, a list of FastQC zip files will be generated for use with the [Read_Depths](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Depths) handler. The full file path to this list will be 
+```shell
+${OUT_DIR}/Quality_Assessment/${PROJECT}_FastQC_ZipFiles.txt
+```
+where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration) file.
 
 ### Dependencies
 
