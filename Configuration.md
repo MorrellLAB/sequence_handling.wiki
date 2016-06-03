@@ -1,5 +1,5 @@
 ### The Configuration File
-All of the handlers in sequence handling rely on the information stored in the config file. To edit the config file, open it in your favorite text editor such as [vim](http://www.vim.org/) or [Sublime Text](https://www.sublimetext.com/). Follow the instructions in the config file to insert all the relevant information. 
+All of the handlers in sequence handling rely on the information stored in the config file. To edit the config file, open it in your favorite text editor such as [vim](http://www.vim.org/) or [Sublime Text](https://www.sublimetext.com/). Follow the instructions in the config file to insert all the relevant information. Ideally, one shouldn't have to modify the config file between handlers. Each handler is self-contained.
 
 ### Common Variables
 
@@ -11,7 +11,7 @@ These are parameters that are used by multiple handlers.
 | OUT_DIR | The output directory for all results and intermediate files. Final directory structure will look like ${OUT_DIR}/Handler. | All |
 | PROJECT | A name for the current project. This is used to name the batch submissions. | All |
 | EMAIL | An email to receive notifications when a batch submission begins execution, finishes, or is cancelled. | All |
-| PLATFORM | The sequencing platform from the FASTQ files. Choose from `sanger`, `illumina`, `solexa`, or `phred`. | Adapter_Trimming, Quality_Trimming |
+| PLATFORM | The sequencing platform from the FASTQ files. Choose from `sanger`, `illumina`, `solexa`, or `phred`. | Adapter_Trimming, Quality_Trimming, Read_Mapping |
 | REF_GEN | The reference genome for your samples. All samples to be processed must use the same reference genome. | Read Mapping |
 | BAM_SAMPLES | Like RAW_SAMPLES, but for BAM files. | Coverage_Mapping, Indel_Realignment |
 
@@ -39,7 +39,7 @@ These are parameters that are used by multiple handlers.
 | ADAPTERS | A plain text or FastA file with the adapter sequences. |
 | PRIOR | A prior value for [Scythe](https://github.com/vsbuffalo/scythe). The recommended value is 0.05. |
 
-Note: if running single-end samples (not paired-end), leave `FORWARD_NAMING` and `REVERSE_NAMING` blank.
+Note: if running single-end samples, leave `FORWARD_NAMING` and `REVERSE_NAMING` blank.
 
 ### [Quality_Trimming](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Trimming)
 
@@ -52,6 +52,37 @@ Note: if running single-end samples (not paired-end), leave `FORWARD_NAMING` and
 | SINGLES_ADAPTED | Suffix for single reads. If you used [Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming), leave as `_Single_ScytheTrimmed.fastq.gz`. |
 | THRESHOLD | The threshold for quality trimming in Sickle. For normal trimming, use 20. |
 
-Note: if running single-end samples (not paired-end), leave `FORWARD_ADAPTED` and `REVERSE_ADAPTED` blank.
+Note: if running single-end samples, leave `FORWARD_ADAPTED` and `REVERSE_ADAPTED` blank. If running paired-end samples, leave `SINGLES_ADAPTED` blank.
 
 ### [Read_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Read_Mapping)
+
+| Variable | Function | Default Value |
+| -------- | -------- | ------------- |
+| RM_QSUB | QSub settings for batch submission. Recommended settings are "mem=8gb,nodes=1:ppn=8,walltime=16:00:00". | |
+| TRIMMED_LIST | A list of adapter-trimmed or quality-trimmed samples to read map. This will be `${OUT_DIR}/Adapter_Trimming/${PROJECT}_trimmed_adapters.txt` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `${OUT_DIR}/Quality_Trimming/${PROJECT}_trimmed_quality.txt` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). |  |
+| FORWARD_TRIMMED | Suffix for forward reads. This will be `_Forward_ScytheTrimmed.fastq.gz` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `_R1_trimmed.fastq.gz` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). | |
+| REVERSE_TRIMMED | Suffix for reverse reads. This will be `_Reverse_ScytheTrimmed.fastq.gz` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `_R2_trimmed.fastq.gz` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). | |
+| SINGLES_TRIMMED | Suffix for single reads. This will be `_Single_ScytheTrimmed.fastq.gz` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `_single_trimmed.fastq.gz` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). | |
+| THREADS | How many threads to use. | 1 |
+| SEED | Minimum seed length. | 19 |
+| WIDTH | Band width. | 100 |
+| DROPOFF | Off-diagonal x-dropoff (Z-dropoff). | 100 |
+| RE_SEED | Re-seed value. | 1.5 |
+| CUTOFF | Cutoff value. | 10000 |
+| MATCH | Matching score. | 1 |
+| MISMATCH | Mismatch penalty. | 4 |
+| GAP | Gap penalty. | 6 |
+| EXTENSION | Gap extension penalty. | 1 |
+| CLIP | Clipping penalty. | 6 |
+| UNPAIRED | Unpaired read penalty. | 9 |
+| INTERLEAVED | Is the first input query interleaved? | false |
+| THRESHOLD | Minimum threshold. | 30 |
+| SECONDARY | Output all alignments and mark as secondary. | false |
+| APPEND | Append FastA/Q comments to SAM files. | false |
+| HARD | Use hard clipping. | false |
+| SPLIT | Mark split hits as secondary. | true |
+| VERBOSITY | Verbosity level. Choose from 'disabled', 'errors', 'warnings', 'all', or 'debug'. | 'all' |
+
+Note: if running single-end samples, leave `FORWARD_TRIMMED` and `REVERSE_TRIMMED` blank. If running paired-end samples, leave `SINGLES_TRIMMED` blank.
+
+### [SAM_Processing](https://github.com/MorrellLab/sequence_handling/wiki/SAM_Processing)
