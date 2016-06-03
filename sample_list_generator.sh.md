@@ -10,8 +10,6 @@ Simply typing `./sample_list_generator.sh` will display a usage message describi
 
 ### Arguments
 
-The following are the arguments and functions of each argument for `sample_list_generator.sh`:
-
 | Argument | Function |
 | -------- | -------- |
 | `file_ext` | The file extension to be looking for (ex. .fastq.gz, .txt.gz) |
