@@ -12,26 +12,28 @@ Where `Config` is the full file path to the configuration file.
 
 The following are a list of variables that need to be defined within [`Config`](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). In addition to the handler-specific variables, all common variables must be defined.
 
-| Variable | Line | Function |
-| -------- | ---- | -------- |
-| Email | 5 | Sets an email address for notifications of job status |
-| SEQUENCE_HANLDING | 66 | The full path to the directory in which `sequence_handling` is stored |
-| SAMPLE_INFO | 69 | A list of samples to trim |
-| FORWARD_NAMING | 75 | Extension for forward files |
-| REVERSE_NAMING | 76 | Extension for reverse files |
-| PROJECT | 79 | A name that describes the project you are working on |
-| SCRATCH | 82 | A directory that will hold results |
-| ADAPTERS | 85 | A plain text or fasta file with the adapter sequences |
-| PRIOR | 89 | A prior value for _Scythe_ |
-| THRESHOLD | 94 | The threshold for quality trimming in _Sickle_ |
-| PLATFORM | 97 | The platform used for sequencing. This can be found in the output files from [`Assess_Quality.sh`](https://github.com/MorrellLab/sequence_handling/wiki/Assess_Quality.sh) |
-| R Definition | 100-102 | Define the path to an R installation or load it from a cluster |
+| Variable | Function |
+| -------- | -------- |
+| AT_QSUB | QSub settings for batch submission. Recommended settings are "mem=1gb,nodes=1:ppn=8,walltime=10:00:00". |
+| FORWARD_NAMING | Naming convention for forward reads. If your files are named sample1_R1.fastq and sample2_R1.fastq, `FORWARD_NAMING`=_R1.fastq |
+| REVERSE_NAMING | Naming convention for reverse reads. If your files are named sample1_R2.fastq and sample2_R2.fastq, `FORWARD_NAMING`=_R2.fastq |
+| ADAPTERS | A plain text or FastA file with the adapter sequences. |
+| PRIOR | A prior value for [Scythe](https://github.com/vsbuffalo/scythe). The recommended value is 0.05. |
 
 ### Output
 
-`Quality_Trimming.sh` creates trimmed FastQ files for each sample. It also generates trimming statistics to help assess quality both before and after trimming. It is still recommended that [`Assess_Quality.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/Assess_Quality.sh) be used for more complete quality assurance. In addition, a list of all trimmed files will be output for use with other scripts.
+Adapter_Trimming creates trimmed FastQ files for each sample. In addition, a list of all trimmed files will be output for use with other scripts. The full file path to this list will be
 
-After the job has run, a list of trimmed FastQ files will be generated for use with [`read_mapping_start.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping_start.sh), please view the output file from the job submission to obtain the path to the list.
+```shell
+${OUT_DIR}/Adapter_Trimming/${PROJECT}_things.txt
+```
+
+where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration).
+
+After running Adapter_Trimming, there are three options for further processing.
+1. [Quality_Assessment](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Assessment) can be used for more complete quality assurance. 
+2. [Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming) can be used to trim low quality bases.
+3. [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Mapping) can be used to map reads to a reference genome.
 
 ### Dependencies
 
