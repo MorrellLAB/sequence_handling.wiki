@@ -24,6 +24,8 @@ The following are a list of variables that need to be defined within [`Config`](
 | MAX_FILES | The maximum number of file handles that can be used. For UNIX systems, the per-process maximum number of files that can be open may be found with `ulimit -n`. Set slightly under this value. | Picard |
 | TMP | An optional variable that tells Picard where to store temporary files. Only use if you've had issues running out of temp space. Otherwise, leave blank. | Picard |
 
+Note: if you're using SAMtools to process the SAM files (`METHOD`=`samtools`), then the last four variables may be left blank since they are only used for processing with Picard.
+
 ### Output
 
 SAM_Processing creates sorted, deduplicated BAM files that have read groups marked. In addition, it also generates a merged BAM file for other tasks such as variant calling, alignment statistics for all input SAM files, and the finished  unmerged BAM files. Finally, a list of all finished unmerged BAM files is generated.
