@@ -19,7 +19,11 @@ The following are a list of variables that need to be defined within [`Config`](
 
 ### Output
 
-Coverage_Mapping generates coverage maps for each BAM file specified.
+Coverage_Mapping generates coverage maps for each BAM file specified. The plots will be generated in pdf format and located at
+
+```shell
+${OUT_DIR}/Coverage_Mapping/CoveragePlots/${SAMPLE}_plot.pdf
+```
 
 ### Dependencies
 
