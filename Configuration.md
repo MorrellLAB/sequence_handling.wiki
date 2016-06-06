@@ -107,3 +107,21 @@ Note: if you're using SAMtools to process the SAM files (`METHOD`=`samtools`), t
 | REF_ANN | A reference annotation, either BED or GFF format, used in the mapping process. |
 
 ### [Indel_Realignment](https://github.com/MorrellLab/sequence_handling/wiki/Indel_Realignment)
+
+| Variable | Function |
+| -------- | -------- |
+| IR_QSUB | QSub settings for batch submission. Recommended settings are "mem=15gb,nodes=1:ppn=4,walltime=48:00:00". |
+| GATK_JAR | The full file path to the GATK jar file. |
+| MAX_MEMORY | The most amount of memory that GATK can use. |
+| MODEL | The model to be used for indel realignment. Choose from `'KNOWNS_ONLY'`, `'USE_READS'`, or `'USE_SW'`. |
+| LOG_ODDS | The log odds score that should be used. Default is 0.4. |
+| KNOWN_INDELS | The full file path to the VCF file describing known indels. |
+| TARGET_INTERVALS | The target intervals to be used. If you don't already have this file, Indel_Realignment can generate one for you. You may need to increase the walltime in IR_QSUB. |
+
+### [Dependencies](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies)
+
+* If you are able to use a module system for dependencies, then uncomment the lines starting with `module load`.
+* If you need to install a dependency from source, then uncomment the lines for the dependency and the `export PATH=`, and write the full path to the executable for the program.
+* If you have a system-wide installation for a program, you can leave all lines commented out since sequence_handling will find system-wide installed programs automatically.
+
+For full information on dependencies, see the [Dependencies](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) page.
