@@ -30,8 +30,12 @@ Note: if you're using SAMtools to process the SAM files (`METHOD`=`samtools`), t
 
 SAM_Processing creates sorted, deduplicated BAM files that have read groups marked. In addition, it also generates a merged BAM file for other tasks such as variant calling, alignment statistics for all input SAM files, and the finished  unmerged BAM files. Finally, a list of all finished unmerged BAM files is generated.
 
+After running SAM_Processing, there are two options for further processing.
+1. [Coverage_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping) can be used to generate a coverage map for each BAM file.
+2. [Indel_Realignment](https://github.com/MorrellLab/sequence_handling/wiki/Indel_Realignment) can be used to realign indels.
+
 ### Dependencies
 
 SAM_Processing depends on [Picard](http://broadinstitute.github.io/picard/) (which depends on [Java 1.8](https://www.java.com/en/)) or [SAMTools](http://www.htslib.org/) for all processing needs as well as [SAMTools 1.3.1](http://www.htslib.org/) for generating the alignment statistics. In addition, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for basic operation.
 
-#### Next: [Coverage_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping)
+#### Next: [Coverage_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping) or [Indel_Realignment](https://github.com/MorrellLab/sequence_handling/wiki/Indel_Realignment)
