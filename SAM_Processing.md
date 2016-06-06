@@ -1,6 +1,6 @@
 ### Basic Usage
 
-The SAM_Processing handler sorts, de-duplicates, adds read groups to, and merges the SAM files produced from [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping.sh) into one finished BAM file. This script utilizes [Picard](http://broadinstitute.github.io/picard/) to carry out all processing of the SAM files. In addition, it creates before and after statistics using the `flagstat` function of [SAMTools](http://www.htslib.org/). To run SAM_Processing, all common variables and handler-specific variables must be defined within the [config](https://github.com/MorrellLAB/sequence_handling/wiki/config) file. Once the variables have been defined, SAM_Processing can be run with the following command:
+The SAM_Processing handler sorts, de-duplicates, and adds read groups to the SAM files produced from [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping.sh) into finished BAM files. This script utilizes [Picard](http://broadinstitute.github.io/picard/) or [SAMTools](http://www.htslib.org/) (user choice) to carry out the processing of the SAM files. In addition, it creates before and after statistics using the `flagstat` function of [SAMTools](http://www.htslib.org/). To run SAM_Processing, all common variables and handler-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/config). Once the variables have been defined, SAM_Processing can be submitted to a job scheduler with the following command:
 
 ```shell
 sequence_handling SAM_Processing Config
@@ -8,7 +8,7 @@ sequence_handling SAM_Processing Config
 Where Config is the full file path to the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/configuration).
 
 Future features:
-After the job has run, a list of sorted, deduplicated, and read grouped BAM files will be generated in addition to the merged BAM file.
+After the job has run, a list of sorted, deduplicated, and read-grouped BAM files will be generated in addition to the finished BAM files.
 
 ### Handler-Specific Variables
 
@@ -30,6 +30,6 @@ SAM_Processing creates sorted, deduplicated BAM files that have read groups mark
 
 ### Dependencies
 
-SAM_Processing depends on [Picard](http://broadinstitute.github.io/picard/) and [Java 1.8](https://www.java.com/en/) for all processing needs as well as [SAMTools 1.3.1](http://www.htslib.org/) for generating the alignment statistics. In addition, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for basic running.
+SAM_Processing depends on [Picard](http://broadinstitute.github.io/picard/) (which depends on [Java 1.8](https://www.java.com/en/)) or [SAMTools](http://www.htslib.org/) for all processing needs as well as [SAMTools 1.3.1](http://www.htslib.org/) for generating the alignment statistics. In addition, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for basic operation.
 
 #### Next: [Coverage_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping)
