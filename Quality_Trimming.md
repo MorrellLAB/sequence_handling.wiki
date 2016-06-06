@@ -1,6 +1,6 @@
 ### Basic Usage
 
-The Quality_Trimming handler trims samples based on quality to remove low-quality regions. This is an optional step between [Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/adapter_trimming) and [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping).This script utilizes [Sickle](https://github.com/najoshi/sickle.git) to perform the trimming and [Seqqs](https://github.com/morrelllab.seqqs) to generate trimming statistics to help assess quality both before and after trimming. It works on both paired-end and single-end data. To run Quality_Trimming, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Quality_Trimming can be submitted to a job scheduler with the following command:
+The Quality_Trimming handler trims samples based on quality to remove low-quality regions. This is an optional step between [Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/adapter_trimming) and [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping).This script utilizes [Sickle](https://github.com/najoshi/sickle.git) to perform the trimming and [Seqqs](https://github.com/vsbuffalo/seqqs) to generate trimming statistics to help assess quality both before and after trimming. It works on both paired-end and single-end data. To run Quality_Trimming, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Quality_Trimming can be submitted to a job scheduler with the following command:
 
 ```shell
 sequence_handling Quality_Trimming Config
@@ -46,7 +46,7 @@ After running Quality_Trimming, there are two options for further processing.
 
 ### Dependencies
 
-Quality_Trimming depends on [Sickle](https://github.com/najoshi/sickle.git) and [Seqqs](https://github.com/morrelllab.seqqs). These are not installed on MSI and must be installed separately. Furthermore, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for operation. Finally, [R](http://cran.r-project.org/) is required for plotting trimming statistics.
+Quality_Trimming depends on [Sickle](https://github.com/najoshi/sickle.git) and [Seqqs](https://github.com/vsbuffalo/seqqs). These are not installed on MSI and must be installed separately. Furthermore, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for operation. Finally, [R](http://cran.r-project.org/) is required for plotting trimming statistics.
 
 ### Helper Scripts: `fix_quality.sh` and `plot_seqqs.R`
 
