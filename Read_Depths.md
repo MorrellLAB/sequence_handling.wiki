@@ -30,6 +30,6 @@ where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration file](ht
 
 ### Dependencies
 
-Read_Depths has no external dependencies.
+[PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for operation.
 
 #### Next: [Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)
