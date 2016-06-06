@@ -1,6 +1,6 @@
 ### Basic Usage
 
-To run Indel_Realignment, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Indel_Realignment can be submitted to a job scheduler with the following command:
+Indel_Realignment uses [GATK](https://www.broadinstitute.org/gatk/) to realign reads near regions of insertions or deletions (indels). To run Indel_Realignment, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Indel_Realignment can be submitted to a job scheduler with the following command:
 
 
 ```shell
@@ -25,13 +25,13 @@ The following are a list of variables that need to be defined within [`Config`](
 
 ### Output
 
-Indel_Realignment generates 
+Indel_Realignment generates aligned BAM files
 
 ```shell
-${OUT_DIR}/Indel_Realignment/thing
+${OUT_DIR}/Indel_Realignment/${SAMPLE}.bam
 ```
 where `${OUT_DIR}` is specified in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). 
 
 ### Dependencies
 
-Indel_Realignment depends on [GATK](https://www.broadinstitute.org/gatk/) (which depends on [Java](https://www.java.com/en/))and the [Portable Batch System](http://www.pbsworks.com/) to run. If you want to use a different job scheduler, you will need to modify this script extensively.
+Indel_Realignment depends on [GATK](https://www.broadinstitute.org/gatk/) (which depends on [Java](https://www.java.com/en/)) and the [Portable Batch System](http://www.pbsworks.com/) to run. If you want to use a different job scheduler, you will need to modify this script extensively.
