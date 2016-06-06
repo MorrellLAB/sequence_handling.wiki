@@ -100,3 +100,10 @@ Note: if running single-end samples, leave `FORWARD_TRIMMED` and `REVERSE_TRIMME
 Note: if you're using SAMtools to process the SAM files (`METHOD`=`samtools`), then the last four variables may be left blank since they are only used for processing with Picard.
 
 ### [Coverage_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping)
+
+| Variable | Function |
+| -------- | -------- |
+| CM_QSUB | QSub settings for batch submission. Recommended settings are "mem=12gb,nodes=1:ppn=8,walltime=24:00:00". |
+| REF_ANN | A reference annotation, either BED or GFF format, used in the mapping process. |
+
+### [Indel_Realignment](https://github.com/MorrellLab/sequence_handling/wiki/Indel_Realignment)
