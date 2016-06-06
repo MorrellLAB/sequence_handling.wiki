@@ -1,5 +1,3 @@
-### Dependencies
-
 | Dependency | Version | Handlers |
 | ---------- | ------- | -------- |
 | [Bioawk](https://github.com/lh3/bioawk) | 1 | No idea |
@@ -9,9 +7,9 @@
 | [SAMTools](http://www.htslib.org/) | | |
 | [R](http://cran.r-project.org/) | | |
 | [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) | | |
-| [Portable Batch System](http://www.pbsworks.com/) (PBS) | | |
+| [Portable Batch System (PBS)](http://www.pbsworks.com/) | | |
 | [GNU Parallel](http://www.gnu.org/software/parallel/) | | |
-| [Burrows-Wheeler Aligner](http://bio-bwa.sourceforge.net/) | | |
+| [Burrows-Wheeler Aligner (BWA)](http://bio-bwa.sourceforge.net/) | | |
 | [Picard](http://broadinstitute.github.io/picard/) | | |
 | [Java](https://www.java.com/en/) | | |
 | [Bedtools](http://bedtools.readthedocs.io/en/latest/) | | |
