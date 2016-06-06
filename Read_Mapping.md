@@ -44,7 +44,7 @@ Note: if running single-end samples, leave `FORWARD_TRIMMED` and `REVERSE_TRIMME
 
 ### Output
 
-If your reference genome is not indexed, Read_Mapping generates an index file for the reference genome in the same directory as the reference genome. Please make sure you have write permissions for said directory.
+If your reference genome is not indexed, Read_Mapping generates an index file for the reference genome in the same directory as the reference genome. Please make sure you have write permissions for said directory. After indexing Read_Mapping will exit, so you will need to run Read_Mapping again to map reads.
 
 Read_Mapping also generates aligned SAM files for each sample, located under
 
