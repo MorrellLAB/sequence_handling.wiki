@@ -49,9 +49,9 @@ If your reference genome is not indexed, Read_Mapping generates an index file fo
 Read_Mapping also generates aligned SAM files for each sample, located under
 
 ```shell
-${OUT_DIR}/Read_Mapping/${SAMPLE}/things
+${OUT_DIR}/Read_Mapping/${SAMPLE}.sam
 ```
-where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). These SAM files have the '@SQ', '@RG', and '@PG' headers included in them. The '@HD' header is **not** generated from this process.
+where `${OUT_DIR}` is specified in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). These SAM files have the '@SQ', '@RG', and '@PG' headers included in them. The '@HD' header is **not** generated from this process.
 
 A list of files is **not** generated from Read_Mapping. However, [SAM_Processing](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing) does not require a sample list, only a directory containing all the samples to be processed.
 
