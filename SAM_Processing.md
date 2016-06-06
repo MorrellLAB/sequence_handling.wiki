@@ -7,9 +7,6 @@ sequence_handling SAM_Processing Config
 ```
 Where Config is the full file path to the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/configuration).
 
-Future features:
-After the job has run, a list of sorted, deduplicated, and read-grouped BAM files will be generated in addition to the finished BAM files.
-
 ### Handler-Specific Variables
 
 The following are a list of variables that need to be defined within [`Config`](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). In addition to the handler-specific variables, all common variables must be defined.
@@ -28,14 +25,20 @@ Note: if you're using SAMtools to process the SAM files (`METHOD`=`samtools`), t
 
 ### Output
 
-SAM_Processing creates sorted, deduplicated BAM files that have read groups marked. In addition, it also generates a merged BAM file for other tasks such as variant calling, alignment statistics for all input SAM files, and the finished  unmerged BAM files. Finally, a list of all finished unmerged BAM files is generated.
+SAM_Processing creates sorted, deduplicated BAM files that have read groups marked. After the job has run, a list of sorted, deduplicated, and read-grouped BAM files will be generated at
+
+```shell
+${OUT_DIR}/SAM_Processing/${PROJECT}_Processed_BAM.txt
+```
+
+where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration).
 
 For processing with SAMtools (not Picard), a reference genome is necessary. If your reference genome is not indexed, SAM_Processing generates an index file for the reference genome in the same directory as the reference genome. Please make sure you have write permissions for said directory. After indexing SAM_Processing will exit, so you will need to run SAM_Processing again to process SAM files.
 
 After running SAM_Processing, there are two options for further processing.
 
 1. [Coverage_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping) can be used to generate a coverage map for each BAM file.
-2. [Indel_Realignment](https://github.com/MorrellLab/sequence_handling/wiki/Indel_Realignment) can be used to realign indels.
+2. [Indel_Realignment](https://github.com/MorrellLab/sequence_handling/wiki/Indel_Realignment) can be used to realign reads near insertions and deletions.
 
 ### Dependencies
 
