@@ -26,10 +26,10 @@ The following are a list of variables that need to be defined within [`Config`](
 
 ### Output
 
-Indel_Realignment generates aligned BAM files
+Indel_Realignment generates aligned BAM files and indexed .bai files under
 
 ```shell
-${OUT_DIR}/Indel_Realignment/${SAMPLE}.bam
+${OUT_DIR}/Indel_Realignment/${SAMPLE}.realigned.bam
 ```
 where `${OUT_DIR}` is specified in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). 
 
