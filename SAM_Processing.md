@@ -31,13 +31,7 @@ SAM_Processing creates sorted, deduplicated BAM files that have read groups mark
 ${OUT_DIR}/SAM_Processing/finished_BAM/${SAMPLE}_finished.bam
 ```
 
-Additionally, a list of sorted, deduplicated, and read-grouped BAM files to be used for [Coverage_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/Coverage_Mapping) and [Indel_Realignment](https://github.com/MorrellLAB/sequence_handling/wiki/Indel_Realignment) will be generated at
-
-```shell
-${OUT_DIR}/SAM_Processing/${PROJECT}_Processed_BAM.txt
-```
-
-where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Metrics about the input SAM files, output BAM files, and deduplication step can be found under the SAM_Processing directory.
+where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Metrics about the input SAM files, output BAM files, and deduplication step can be found under the SAM_Processing directory. Note that a list of finished BAM files is **not** generated from SAM_Processing. However, [Coverage_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/Coverage_Mapping) and [Indel_Realignment](https://github.com/MorrellLAB/sequence_handling/wiki/Indel_Realignment) do not require a list of samples, but rather the file path to the directory containing the finished BAM samples.
 
 For processing with SAMtools (not Picard), a reference genome is necessary. If your reference genome is not indexed, SAM_Processing generates an index file for the reference genome in the same directory as the reference genome. Please make sure you have write permissions for said directory. After indexing SAM_Processing will exit, so you will need to run SAM_Processing again to process SAM files.
 
