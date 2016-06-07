@@ -1,5 +1,7 @@
 ### Basic Usage
 
+**CURRENTLY BROKEN**
+
 The Coverage_Mapping handler generates text-based histograms, or maps, from [BEDTools](http://bedtools.readthedocs.org/en/latest/)' `coverage` tool. This script accepts a list of BAM files as its input and will generate a coverage map for each BAM file specified. To run Coverage_Mapping, all common variables and handler-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/config). Once the variables have been defined, Coverage_Mapping can be submitted to a job scheduler with the following command:
 
 ```shell
