@@ -14,3 +14,5 @@
 | [Java](https://www.java.com/en/) | 1.8 | SAM_Processing (Picard), Indel_Realignment |
 | [Bedtools](http://bedtools.readthedocs.io/en/latest/) | 2.25.0 | Coverage_Mapping |
 | [GATK](https://www.broadinstitute.org/gatk/) | 3.3.0 | Indel_Realignment  |
+
+Note: later versions of SAMtools (1.3 was tested) will **not** work with sequence handling.
