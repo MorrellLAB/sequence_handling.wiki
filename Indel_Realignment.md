@@ -4,7 +4,7 @@ Indel_Realignment uses [GATK](https://www.broadinstitute.org/gatk/) to realign r
 
 
 ```shell
-sequence_handling Indel_Realignment Config
+./sequence_handling Indel_Realignment Config
 ```
 
 Where `Config` is the full file path to the configuration file.
@@ -15,14 +15,14 @@ The following are a list of variables that need to be defined within [`Config`](
 
 | Variable | Function |
 | -------- | -------- |
-| IR_QSUB | QSub settings for batch submission. Recommended settings are "mem=15gb,nodes=1:ppn=4,walltime=48:00:00". |
-| BAM_DIRECTORY | The directory with processed BAM files. If using [SAM_Processing](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing), leave as `BAM_DIRECTORY`=`"${OUT_DIR}/SAM_Processing/finished_BAM"`. |
-| GATK_JAR | The full file path to the GATK jar file. |
-| MAX_MEMORY | The most amount of memory that GATK can use. |
-| MODEL | The model to be used for indel realignment. Choose from `'KNOWNS_ONLY'`, `'USE_READS'`, or `'USE_SW'`. |
-| LOG_ODDS | The log odds score that should be used. Default is 0.4. |
-| KNOWN_INDELS | The full file path to the VCF file describing known indels. |
-| TARGET_INTERVALS | The target intervals to be used. If you don't already have this file, Indel_Realignment can generate one for you. You may need to increase the walltime in IR_QSUB. |
+| `IR_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=15gb,nodes=1:ppn=4,walltime=48:00:00"`. |
+| `BAM_DIRECTORY` | The directory with processed BAM files. If using [SAM_Processing](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing), leave as `BAM_DIRECTORY="${OUT_DIR}/SAM_Processing/finished_BAM"`. |
+| `GATK_JAR` | The full file path to the GATK jar file. |
+| `MAX_MEMORY` | The most amount of memory that GATK can use. |
+| `MODEL` | The model to be used for indel realignment. Choose from `'KNOWNS_ONLY'`, `'USE_READS'`, or `'USE_SW'`. |
+| `LOG_ODDS` | The log odds score that should be used. Default is 0.4. |
+| `KNOWN_INDELS` | The full file path to the VCF file describing known indels. |
+| `TARGET_INTERVALS` | The target intervals to be used. If you don't already have this file, Indel_Realignment can generate one for you. You may need to increase the walltime in `IR_QSUB`. |
 
 ### Output
 
