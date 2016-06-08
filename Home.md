@@ -1,4 +1,4 @@
-# Introduction to `sequence_handling`
+# Introduction to sequence_handling
 
 This repository contains scripts, or handlers, that automate the process of taking raw FastQ files through trimming, read mapping, and deduplication steps to create finished BAM files.
 
