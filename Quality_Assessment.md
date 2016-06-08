@@ -14,11 +14,12 @@ The following are a list of variables that need to be defined within [`Config`](
 
 | Variable | Function |
 | -------- | -------- |
-| QA_QSUB | QSub settings for batch submission. Recommended settings are "mem=4000mb,nodes=1:ppn=4,walltime=6:00:00". |
+| `QA_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=4000mb,nodes=1:ppn=4,walltime=6:00:00"`. |
+| `ALTERNATE_SAMPLES` | Provide an alternate list of FastQ, SAM, or BAM files to be used, rather than `RAW_SAMPLES`. This is only used if you're running Quality_Assessment after another handler call and don't want to run Quality_Assessment on your raw samples. If running Quality_Assessment on raw samples, leave `ALTERNATE_SAMPLES` blank. |
 
 ### Output
 
-Quality_Assessment will output a series of HTML and zip files from [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/). To view the HTML files, open them using your favorite web browser. The zip files are used for the Read_Depths handler. For [MSI](http://www.msi.umn.edu) users using Fasterqc will combine all FastQC reports into a single image, `fasterqc.png`. To do this, change into the output directory and run the following commands while logged in to the lab node:
+Quality_Assessment will output a series of HTML and zip files from [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/). To view the HTML files, open them using your favorite web browser. The zip files are used for the [Read_Depths](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Depths) handler. For [MSI](http://www.msi.umn.edu) users using Fasterqc will combine all FastQC reports into a single image, `fasterqc.png`. To do this, change into the output directory and run the following commands while logged in to the lab node:
 
 ```shell
 module load riss_util
