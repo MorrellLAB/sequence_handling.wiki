@@ -1,6 +1,6 @@
 ### Basic Usage
 
-Read_Mapping starts a task array of QSub job submissions to the [Portable Batch System](http://www.pbsworks.com/) job scheduler for read mapping using the [Burrows Wheeler Aligner](http://bio-bwa.sourceforge.net/) (BWA). It can also index a Fasta file using BWA. To run Read_Mapping, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Read_Mapping can be submitted to a job scheduler with the following command:
+Read_Mapping starts a task array of QSub job submissions to the [Portable Batch System](http://www.pbsworks.com/) job scheduler for read mapping using the [Burrows-Wheeler Aligner](http://bio-bwa.sourceforge.net/) (BWA). It can also index a Fasta file using BWA. To run Read_Mapping, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Read_Mapping can be submitted to a job scheduler with the following command:
 
 
 ```shell
@@ -57,6 +57,6 @@ A list of files is **not** generated from Read_Mapping. However, [SAM_Processing
 
 ### Dependencies
 
-Read_Mapping depends on the [Burrows Wheeler Aligner](http://bio-bwa.sourceforge.net/) and the [Portable Batch System](http://www.pbsworks.com/) to run. If you want to use a different job scheduler or read mapper, you will need to modify this script extensively.
+Read_Mapping depends on the [Burrows-Wheeler Aligner](http://bio-bwa.sourceforge.net/) and the [Portable Batch System](http://www.pbsworks.com/) to run. If you want to use a different job scheduler or read mapper, you will need to modify this script extensively.
 
 #### Next: [SAM_Processing](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing)
