@@ -5,7 +5,7 @@
 The Coverage_Mapping handler generates text-based histograms, or maps, from [BEDTools](http://bedtools.readthedocs.org/en/latest/)' `coverage` tool. This script accepts a list of BAM files as its input and will generate a coverage map for each BAM file specified. To run Coverage_Mapping, all common variables and handler-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/config). Once the variables have been defined, Coverage_Mapping can be submitted to a job scheduler with the following command:
 
 ```shell
-sequence_handling Coverage_Mapping Config
+./sequence_handling Coverage_Mapping Config
 ```
 
 Where Config is the full file path to the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/configuration).
@@ -16,8 +16,8 @@ The following are a list of variables that need to be defined within [`Config`](
 
 | Variable | Function |
 | -------- | -------- |
-| CM_QSUB | QSub settings for batch submission. Recommended settings are "mem=12gb,nodes=1:ppn=8,walltime=24:00:00". |
-| REF_ANN | A reference annotation, either BED or GFF format, used in the mapping process. |
+| `CM_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=12gb,nodes=1:ppn=8,walltime=24:00:00"`. |
+| `REF_ANN` | A reference annotation, either BED or GFF format, used in the mapping process. |
 
 ### Output
 
