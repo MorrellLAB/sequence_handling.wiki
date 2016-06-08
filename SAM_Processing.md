@@ -3,7 +3,7 @@
 The SAM_Processing handler sorts, de-duplicates, and adds read groups to the SAM files produced from [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping.sh) into finished BAM files. This script utilizes [Picard](http://broadinstitute.github.io/picard/) or [SAMTools](http://www.htslib.org/) (user choice) to carry out the processing of the SAM files. In addition, it creates before and after statistics using the `flagstat` function of [SAMTools](http://www.htslib.org/). To run SAM_Processing, all common variables and handler-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/config). Once the variables have been defined, SAM_Processing can be submitted to a job scheduler with the following command:
 
 ```shell
-sequence_handling SAM_Processing Config
+./sequence_handling SAM_Processing Config
 ```
 Where Config is the full file path to the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/configuration).
 
@@ -13,15 +13,15 @@ The following are a list of variables that need to be defined within [`Config`](
 
 | Variable | Function | Method |
 | -------- | -------- | ------ |
-| METHOD | Which program should be used to process the SAM files. Choose from `'picard'` (recommended) or `'samtools'`. | Picard and SAMtools |
-| SP_QSUB | QSub settings for batch submission. Recommended settings are "mem=12gb,nodes=1:ppn=8,walltime=24:00:00". | Picard and SAMtools |
-| MAPPED_DIRECTORY | The full file path to the directory containing the read-mapped samples. If using [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Mapping) then leave as `"${OUT_DIR}/Read_Mapping"`. | Picard and SAMtools |
-| PICARD_JAR | The full file path for the Picard jar file. | Picard |
-| MAX_MEM | The most amount of memory that can be used, formatted like 15g. | Picard |
-| MAX_FILES | The maximum number of file handles that can be used. For UNIX systems, the per-process maximum number of files that can be open may be found with `ulimit -n`. Set slightly under this value. | Picard |
-| TMP | An optional variable that tells Picard where to store temporary files. Only use if you've had issues running out of temp space. Otherwise, leave blank. | Picard |
+| `METHOD` | Which program should be used to process the SAM files. Choose from `'picard'` (recommended, but longer) or `'samtools'` (quicker). | Picard and SAMtools |
+| `SP_QSUB` | QSub settings for batch submission. Recommended settings are "mem=12gb,nodes=1:ppn=8,walltime=24:00:00". | Picard and SAMtools |
+| `MAPPED_DIRECTORY` | The full file path to the directory containing the read-mapped samples. If using [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Mapping) then leave as `"${OUT_DIR}/Read_Mapping"`. | Picard and SAMtools |
+| `PICARD_JAR` | The full file path for the Picard jar file. | Picard |
+| `MAX_MEM` | The most amount of memory that can be used, formatted like `15g`. | Picard |
+| `MAX_FILES` | The maximum number of file handles that can be used. For UNIX systems, the per-process maximum number of files that can be open may be found with `ulimit -n`. Set slightly under this value. | Picard |
+| `TMP` | An optional variable that tells Picard where to store temporary files. Only use if you've had issues running out of temp space. Otherwise, leave blank. | Picard |
 
-Note: if you're using SAMtools to process the SAM files (`METHOD`=`samtools`), then the last four variables may be left blank since they are only used for processing with Picard.
+Note: if you're using SAMtools to process the SAM files (`METHOD=samtools`), then the last four variables may be left blank since they are only used for processing with Picard.
 
 ### Output
 
@@ -35,10 +35,11 @@ where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration file](ht
 
 For processing with SAMtools (not Picard), a reference genome is necessary. If your reference genome is not indexed, SAM_Processing generates an index file for the reference genome in the same directory as the reference genome. Please make sure you have write permissions for said directory. After indexing SAM_Processing will exit, so you will need to run SAM_Processing again to process SAM files.
 
-After running SAM_Processing, there are two options for further processing.
+After running SAM_Processing, there are three options for further processing.
 
-1. [Coverage_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping) can be used to generate a coverage map for each BAM file.
-2. [Indel_Realignment](https://github.com/MorrellLab/sequence_handling/wiki/Indel_Realignment) can be used to realign reads near insertions and deletions.
+1. [Quality_Assessment](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Assessment) can be used for more complete quality assurance. 
+2. [Coverage_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping) can be used to generate a coverage map for each BAM file.
+3. [Indel_Realignment](https://github.com/MorrellLab/sequence_handling/wiki/Indel_Realignment) can be used to realign reads near insertions and deletions.
 
 ### Dependencies
 
