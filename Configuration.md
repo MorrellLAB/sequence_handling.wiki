@@ -89,11 +89,11 @@ Note: if running single-end samples, leave `FORWARD_TRIMMED` and `REVERSE_TRIMME
 
 | Variable | Function | Method |
 | -------- | -------- | ------ |
-| `METHOD` | Which program should be used to process the SAM files. Choose from `'picard'` (recommended) or `'samtools'`. | Picard and SAMtools |
+| `METHOD` | Which program should be used to process the SAM files. Choose from `'picard'` (recommended, but longer) or `'samtools'` (quicker). | Picard and SAMtools |
 | `SP_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=12gb,nodes=1:ppn=8,walltime=24:00:00"`. | Picard and SAMtools |
 | `MAPPED_DIRECTORY` | The full file path to the directory containing the read-mapped samples. If using [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Mapping) then leave as `"${OUT_DIR}/Read_Mapping"`. | Picard and SAMtools |
 | `PICARD_JAR` | The full file path for the Picard jar file. | Picard |
-| `MAX_MEM` | The most amount of memory that can be used, formatted like 15g. | Picard |
+| `MAX_MEM` | The most amount of memory that can be used, formatted like `15g`. | Picard |
 | `MAX_FILES` | The maximum number of file handles that can be used. For UNIX systems, the per-process maximum number of files that can be open may be found with `ulimit -n`. Set slightly under this value. | Picard |
 | `TMP` | An optional variable that tells Picard where to store temporary files. Only use if you've had issues running out of temp space. Otherwise, leave blank. | Picard |
 
