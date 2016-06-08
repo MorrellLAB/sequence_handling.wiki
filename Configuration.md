@@ -7,18 +7,19 @@ These are parameters that are used by multiple handlers.
 
 | Variable | Function | Handlers |
 | -------------- | ------- | ---------- |
-| RAW_SAMPLES | The list of raw samples to be processed, which can be generated using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). This should be a plain text file with one file path per line. | Quality_Assessment, Adapter_Trimming |
-| OUT_DIR | The output directory for all results and intermediate files. Final directory structure will look like ${OUT_DIR}/Handler. | All |
-| PROJECT | A name for the current project. This is used to name the batch submissions. | All |
-| EMAIL | An email to receive notifications when a batch submission begins execution, finishes, or is cancelled. | All |
-| PLATFORM | The sequencing platform from the FASTQ files. Choose from `sanger`, `illumina`, `solexa`, or `phred`. | Adapter_Trimming, Quality_Trimming, Read_Mapping, SAM_Processing (Picard) |
-| REF_GEN | The reference genome for your samples. All samples to be processed must use the same reference genome. | Read Mapping, SAM_Processing (SAMtools) |
+| `RAW_SAMPLES` | The list of raw samples to be processed, which can be generated using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). This should be a plain text file with one file path per line. | Quality_Assessment, Adapter_Trimming |
+| `OUT_DIR` | The output directory for all results and intermediate files. Final directory structure will look like `${OUT_DIR}/Handler`. | All |
+| `PROJECT` | A name for the current project. This is used to name the batch submissions. | All |
+| `EMAIL` | An email to receive notifications when a batch submission begins execution, finishes, or is cancelled. | All |
+| `PLATFORM` | The sequencing platform from the FASTQ files. Choose from `sanger`, `illumina`, `solexa`, or `phred`. | Adapter_Trimming, Quality_Trimming, Read_Mapping, SAM_Processing (Picard) |
+| `REF_GEN` | The reference genome for your samples. All samples to be processed must use the same reference genome. | Read Mapping, SAM_Processing (SAMtools) |
 
 ### [Quality_Assessment](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Assessment)
 
 | Variable | Function |
 | -------- | -------- |
-| QA_QSUB | QSub settings for batch submission. Recommended settings are "mem=4000mb,nodes=1:ppn=4,walltime=6:00:00". |
+| `QA_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=4000mb,nodes=1:ppn=4,walltime=6:00:00"`. |
+| `ALTERNATE_SAMPLES` | Provide an alternate list of FastQ, SAM, or BAM files to be used, rather than `RAW_SAMPLES`. This is only used if you're running Quality_Assessment after another handler call and don't want to run Quality_Assessment on your raw samples. If running Quality_Assessment on raw samples, leave `ALTERNATE_SAMPLES` blank. |
 
 ### [Read_Depths](https://github.com/MorrellLab/sequence_handling/wiki/Read_Depths)
 
