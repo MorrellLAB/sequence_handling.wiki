@@ -58,7 +58,7 @@ Note: if running single-end samples, leave `FORWARD_ADAPTED` and `REVERSE_ADAPTE
 
 | Variable | Function | Default Value |
 | -------- | -------- | ------------- |
-| `RM_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=8gb,nodes=1:ppn=8,walltime=16:00:00"`. | |
+| `RM_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=8gb,nodes=1:ppn=8,walltime=36:00:00"`. | |
 | `TRIMMED_LIST` | A list of adapter-trimmed or quality-trimmed samples to read map. This will be `${OUT_DIR}/Adapter_Trimming/${PROJECT}_trimmed_adapters.txt` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `${OUT_DIR}/Quality_Trimming/${PROJECT}_trimmed_quality.txt` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). |  |
 | `FORWARD_TRIMMED` | Suffix for forward reads. This will be `_Forward_ScytheTrimmed.fastq.gz` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `_R1_trimmed.fastq.gz` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). | |
 | `REVERSE_TRIMMED` | Suffix for reverse reads. This will be `_Reverse_ScytheTrimmed.fastq.gz` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `_R2_trimmed.fastq.gz` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). | |
