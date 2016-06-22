@@ -16,7 +16,7 @@ The following are a list of variables that need to be defined within [`Config`](
 | Variable | Function |
 | -------- | -------- |
 | `IR_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=15gb,nodes=1:ppn=4,walltime=48:00:00"`. |
-| `BAM_DIRECTORY` | The directory with processed BAM files. If using [SAM_Processing](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing), leave as `BAM_DIRECTORY="${OUT_DIR}/SAM_Processing/finished_BAM"`. |
+| `BAM_LIST_NAME` | The list of processed BAM files. You can use [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh) to make one. |
 | `GATK_JAR` | The full file path to the GATK jar file. |
 | `MAX_MEMORY` | The most amount of memory that GATK can use. |
 | `MODEL` | The model to be used for indel realignment. Choose from `'KNOWNS_ONLY'`, `'USE_READS'`, or `'USE_SW'`. |
@@ -26,7 +26,7 @@ The following are a list of variables that need to be defined within [`Config`](
 
 ### Output
 
-Indel_Realignment generates aligned BAM files and indexed .bai files under
+Indel_realignment generates an intervals file if you don't already have one. It will be located, along with aligned BAM files and indexed .bai files, under
 
 ```shell
 ${OUT_DIR}/Indel_Realignment/${SAMPLE}.realigned.bam

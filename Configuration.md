@@ -58,7 +58,7 @@ Note: if running single-end samples, leave `FORWARD_ADAPTED` and `REVERSE_ADAPTE
 
 | Variable | Function | Default Value |
 | -------- | -------- | ------------- |
-| `RM_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=8gb,nodes=1:ppn=8,walltime=16:00:00"`. | |
+| `RM_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=8gb,nodes=1:ppn=8,walltime=36:00:00"`. | |
 | `TRIMMED_LIST` | A list of adapter-trimmed or quality-trimmed samples to read map. This will be `${OUT_DIR}/Adapter_Trimming/${PROJECT}_trimmed_adapters.txt` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `${OUT_DIR}/Quality_Trimming/${PROJECT}_trimmed_quality.txt` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). |  |
 | `FORWARD_TRIMMED` | Suffix for forward reads. This will be `_Forward_ScytheTrimmed.fastq.gz` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `_R1_trimmed.fastq.gz` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). | |
 | `REVERSE_TRIMMED` | Suffix for reverse reads. This will be `_Reverse_ScytheTrimmed.fastq.gz` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `_R2_trimmed.fastq.gz` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). | |
@@ -111,7 +111,7 @@ Note: if you're using SAMtools to process the SAM files (`METHOD=samtools`), the
 | Variable | Function |
 | -------- | -------- |
 | `IR_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=15gb,nodes=1:ppn=4,walltime=48:00:00"`. |
-| `BAM_DIRECTORY` | The directory with processed BAM files. If using [SAM_Processing](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing), leave as `BAM_DIRECTORY="${OUT_DIR}/SAM_Processing/finished_BAM"`. |
+| `BAM_LIST_NAME` | The list of processed BAM files. You can use [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh) to make one. |
 | `GATK_JAR` | The full file path to the GATK jar file. |
 | `MAX_MEMORY` | The most amount of memory that GATK can use. |
 | `MODEL` | The model to be used for indel realignment. Choose from `'KNOWNS_ONLY'`, `'USE_READS'`, or `'USE_SW'`. |
