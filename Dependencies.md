@@ -12,7 +12,7 @@
 | [Burrows-Wheeler Aligner (BWA)](http://bio-bwa.sourceforge.net/) | 0.7.12 | Read_Mapping|
 | [Picard](http://broadinstitute.github.io/picard/) | 2.1.1 | SAM_Processing (Picard)|
 | [Java](https://www.java.com/en/) | 1.8 | SAM_Processing (Picard), Indel_Realignment |
-| [Bedtools](http://bedtools.readthedocs.io/en/latest/) | 2.25.0 | Coverage_Mapping |
+| [Bedtools](https://github.com/arq5x/bedtools2/releases/tag/v2.23.0) | 2.23.0 | Coverage_Mapping |
 | [GATK](https://www.broadinstitute.org/gatk/) | 3.3.0 | Indel_Realignment  |
 
 Note: later versions of SAMtools (1.3 was tested) will **not** work with sequence handling.
