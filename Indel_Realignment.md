@@ -15,10 +15,10 @@ The following are a list of variables that need to be defined within [`Config`](
 
 | Variable | Function |
 | -------- | -------- |
-| `IR_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=15gb,nodes=1:ppn=4,walltime=48:00:00"`. |
+| `IR_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=4,walltime=48:00:00"`. |
 | `BAM_LIST_NAME` | The list of processed BAM files. You can use [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh) to make one. |
 | `GATK_JAR` | The full file path to the GATK jar file. |
-| `MAX_MEMORY` | The most amount of memory that GATK can use. |
+| `MAX_MEMORY` | The most amount of memory that GATK can use. 22g is the maximum allowed. |
 | `MODEL` | The model to be used for indel realignment. Choose from `'KNOWNS_ONLY'`, `'USE_READS'`, or `'USE_SW'`. |
 | `LOG_ODDS` | The log odds score that should be used. Default is 0.4. |
 | `KNOWN_INDELS` | The full file path to the VCF file describing known indels. |
