@@ -39,7 +39,7 @@ These are parameters that are used by multiple handlers.
 | `ADAPTERS` | A plain text or FastA file with the adapter sequences. |
 | `PRIOR` | A prior contaminate estimate for [Scythe](https://github.com/vsbuffalo/scythe). |
 
-Note: if running single-end samples, leave `FORWARD_NAMING` and `REVERSE_NAMING` blank.
+Note: If you have single-end samples, leave `FORWARD_NAMING` and `REVERSE_NAMING` filled with values that do NOT match your samples.
 
 ### [Quality_Trimming](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Trimming)
 
@@ -52,7 +52,7 @@ Note: if running single-end samples, leave `FORWARD_NAMING` and `REVERSE_NAMING`
 | `SINGLES_ADAPTED` | Suffix for single reads. If you used [Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming), leave as `_Single_ScytheTrimmed.fastq.gz`. |
 | `THRESHOLD` | The threshold for quality trimming in Sickle. For normal trimming, use 20. |
 
-Note: if running single-end samples, leave `FORWARD_ADAPTED` and `REVERSE_ADAPTED` as the default. If running paired-end samples, leave `SINGLES_ADAPTED` as the default.
+Note: If you have single-end samples, leave `FORWARD_ADAPTED` and `REVERSE_ADAPTED` filled with values that do NOT match your samples. If you have paired-end samples, leave `SINGLES_ADAPTED` filled with values that do NOT match your samples.
 
 ### [Read_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Read_Mapping)
 
