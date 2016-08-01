@@ -20,7 +20,7 @@ The following are a list of variables that need to be defined within [`Config`](
 | `ADAPTERS` | A plain text or FastA file with the adapter sequences. |
 | `PRIOR` | A prior contaminate estimate for [Scythe](https://github.com/vsbuffalo/scythe). |
 
-Note: if running single-end samples, leave `FORWARD_NAMING` and `REVERSE_NAMING` blank.
+Note: If you have single-end samples, leave `FORWARD_NAMING` and `REVERSE_NAMING` filled with values that do NOT match your samples.
 
 ### Output
 
