@@ -24,7 +24,7 @@ Note: if running single-end samples, leave `FORWARD_NAMING` and `REVERSE_NAMING`
 
 ### Output
 
-Adapter_Trimming creates a trimmed FastQ file for each sample. In addition, a list of all trimmed files will be output for use with other handlers. The full file path to this list will be
+Adapter_Trimming creates a trimmed gzipped FastQ file for each sample. In addition, a list of all trimmed files will be output for use with other handlers. The full file path to this list will be
 
 ```shell
 ${OUT_DIR}/Adapter_Trimming/${PROJECT}_trimmed_adapters.txt
