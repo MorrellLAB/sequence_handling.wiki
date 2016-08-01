@@ -8,7 +8,7 @@ To set up `sequence_handling`, open a terminal and type:
 git clone https://github.com/MorrellLab/sequence_handling.git
 ```
 
-or go to [the repository on GitHub](https://github.com/MorrellLab/sequence_handling) and select `Download ZIP` on the right-hand side. No GitHub account is required for downloading through either method.
+If you don't have Git installed, you can go to [the repository on GitHub](https://github.com/MorrellLab/sequence_handling) and select `Download ZIP` on the right-hand side. No GitHub account is required for downloading through either method.
 
 To see usage information about `sequence_handling`, go into the sequence handling directory 
 
