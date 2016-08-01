@@ -22,7 +22,7 @@ The following are a list of variables that need to be defined within [`Config`](
 
 ### Output
 
-Read_Depths will output a text file containing the estimated average read depth. The full file path to this list will be
+Read_Depths will output a text file containing the estimated average read depth for each sample. The full file path to this list will be
 
 ```shell
 ${OUT_DIR}/Read_Depths/${PROJECT}_depths.txt
