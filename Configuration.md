@@ -8,11 +8,11 @@ These are parameters that are used by multiple handlers.
 | Variable | Function | Handlers |
 | -------------- | ------- | ---------- |
 | `RAW_SAMPLES` | The list of raw samples to be processed, which can be generated using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). This should be a plain text file with one file path per line. | Quality_Assessment, Adapter_Trimming |
-| `OUT_DIR` | The output directory for all results and intermediate files. Final directory structure will look like `${OUT_DIR}/Handler`. | All |
+| `OUT_DIR` | The output directory for all results and intermediate files. Final directory structure will look like `${OUT_DIR}/Name_of_Handler`. | All |
 | `PROJECT` | A name for the current project. This is used to name the batch submissions. | All |
 | `EMAIL` | An email to receive notifications when a batch submission begins execution, finishes, or is cancelled. | All |
-| `PLATFORM` | The sequencing platform from the FASTQ files. Choose from `sanger`, `illumina`, `solexa`, or `phred`. | Adapter_Trimming, Quality_Trimming, Read_Mapping, SAM_Processing (Picard) |
-| `REF_GEN` | The reference genome for your samples. All samples to be processed must use the same reference genome. | Read Mapping, SAM_Processing (SAMtools), Indel_Realignment |
+| `PLATFORM` | The encoding type that is used for quality values. This can be found by looking at the output FastQC html files from [Quality_Assessment](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Assessment). Choose from `sanger`, `illumina`, `solexa`, or `phred`. | Adapter_Trimming, Quality_Trimming, Read_Mapping, SAM_Processing (Picard) |
+| `REF_GEN` | The full file path to the reference genome for your samples. All samples to be processed must use the same reference genome. | Read Mapping, SAM_Processing (SAMtools), Indel_Realignment |
 
 ### [Quality_Assessment](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Assessment)
 
