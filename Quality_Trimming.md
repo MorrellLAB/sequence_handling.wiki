@@ -1,8 +1,6 @@
 ### Basic Usage
 
-**BROKEN FOR SINGLE END CURRENTLY**
-
-The Quality_Trimming handler trims samples based on quality to remove low-quality regions. This is an optional step between [Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/adapter_trimming) and [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping). This script utilizes [Sickle](https://github.com/najoshi/sickle.git) to perform the trimming and [Seqqs](https://github.com/vsbuffalo/seqqs) to generate trimming statistics to help assess quality both before and after trimming. It works on both paired-end and single-end data. Quality_Trimming takes FastQ or gzipped FastQ files as input and returns gzipped FastQ files. To run Quality_Trimming, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Quality_Trimming can be submitted to a job scheduler with the following command:
+The Quality_Trimming handler trims samples based on quality to remove low-quality regions. This is an optional step between [Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/adapter_trimming) and [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping). This script utilizes [Sickle](https://github.com/najoshi/sickle.git) to perform the trimming and [Seqqs](https://github.com/vsbuffalo/seqqs) to generate trimming statistics to help assess quality both before and after trimming. It works on both paired-end and single-end data. Quality_Trimming takes FastQ or gzipped FastQ files as input and returns gzipped FastQ files. To run Quality_Trimming, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Quality_Trimming can be submitted to a job scheduler with the following command (assuming that you are in the directory containing `sequence_handling`):
 
 ```shell
 ./sequence_handling Quality_Trimming Config
@@ -21,7 +19,7 @@ The following are a list of variables that need to be defined within [`Config`](
 | `FORWARD_ADAPTED` | Suffix for forward reads. If you used [Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming), leave as `_Forward_ScytheTrimmed.fastq.gz`. |
 | `REVERSE_ADAPTED` | Suffix for reverse reads. If you used [Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming), leave as `_Reverse_ScytheTrimmed.fastq.gz`. |
 | `SINGLES_ADAPTED` | Suffix for single reads. If you used [Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming), leave as `_Single_ScytheTrimmed.fastq.gz`. |
-| `THRESHOLD` | The threshold for quality trimming in Sickle. For normal trimming, use 20. |
+| `QT_THRESHOLD` | The threshold for quality trimming in Sickle. For normal trimming, use 20. |
 
 Note: If you have single-end samples, leave `FORWARD_ADAPTED` and `REVERSE_ADAPTED` filled with values that do NOT match your samples. If you have paired-end samples, leave `SINGLES_ADAPTED` filled with values that do NOT match your samples.
 
@@ -52,6 +50,6 @@ Quality_Trimming depends on [Sickle](https://github.com/najoshi/sickle.git) and 
 
 ### Helper Scripts: `fix_quality.sh` and `plot_seqqs.R`
 
-Quality_Trimming uses two helper scripts in the trimming process. `fix_quality.sh` adjusts the quality scores given by sequencing centers to a more realistic value using `Awk`. `plot_seqqs.R` creates quality comparison plots for each sample. These plots are stored in PDF documents.
+Quality_Trimming uses two helper scripts in the trimming process. `fix_quality.sh` adjusts the quality scores given by sequencing centers to more accurate values using `Awk`. `plot_seqqs.R` creates quality comparison plots for each sample. These plots are stored in PDF documents.
 
 #### Next: [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping)
