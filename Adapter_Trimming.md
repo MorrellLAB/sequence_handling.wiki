@@ -18,7 +18,7 @@ The following are a list of variables that need to be defined within [`Config`](
 | `FORWARD_NAMING` | Shared suffix for forward reads. If your files are named `sample1_R1.fastq` and `sample2_R1.fastq`, then `FORWARD_NAMING=_R1.fastq` |
 | `REVERSE_NAMING` | Shared suffix for reverse reads. If your files are named `sample1_R2.fastq` and `sample2_R2.fastq`, then `FORWARD_NAMING=_R2.fastq` |
 | `ADAPTERS` | A plain text or FastA file with the adapter sequences. |
-| `PRIOR` | A prior contaminate estimate for [Scythe](https://github.com/vsbuffalo/scythe). |
+| `PRIOR` | A prior contaminate estimate for [Scythe](https://github.com/vsbuffalo/scythe). Scythe's documentation suggests starting at 0.05 and then experimenting as needed. |
 
 Note: If you have single-end samples, leave `FORWARD_NAMING` and `REVERSE_NAMING` filled with values that do NOT match your samples. If none of your samples match the forward or reverse naming suffixes, Adapter_Trimming will automatically assume that the samples are single-end.
 
