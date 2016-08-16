@@ -1,6 +1,6 @@
 ### Basic Usage
 
-The Adapter_Trimming handler trims junk adapter sequences off of actual sample sequences. This script utilizes [Scythe](https://github.com/vsbuffalo/scythe), which can be run on paired-end or single-end data. Adapter_Trimming takes FastQ, FastA, or gzipped FastQ/FastA files as input and returns gzipped FastQ or FastA files. [Scythe](https://github.com/vsbuffalo/scythe) uses a Bayesian model with a prior contaminant estimate instead of a fixed number of mismatches. For more information, please read the [Scythe documentation](https://github.com/vsbuffalo/scythe). To run Adapter_Trimming, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Adapter_Trimming can be submitted to a job scheduler with the following command:
+The Adapter_Trimming handler trims junk adapter sequences off of sample reads. This script utilizes [Scythe](https://github.com/vsbuffalo/scythe), which can be run on paired-end or single-end data. Adapter_Trimming takes FastQ, FastA, or gzipped FastQ/FastA files as input and returns gzipped FastQ or FastA files. [Scythe](https://github.com/vsbuffalo/scythe) uses a Bayesian model with a prior contaminant estimate instead of a fixed number of mismatches. For more information, please read the [Scythe documentation](https://github.com/vsbuffalo/scythe). To run Adapter_Trimming, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Adapter_Trimming can be submitted to a job scheduler with the following command (assuming that you are in the directory containing `sequence_handling`):
 
 ```shell
 ./sequence_handling Adapter_Trimming Config
@@ -15,12 +15,12 @@ The following are a list of variables that need to be defined within [`Config`](
 | Variable | Function |
 | -------- | -------- |
 | `AT_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=1gb,nodes=1:ppn=8,walltime=10:00:00"`. |
-| `FORWARD_NAMING` | Suffix for forward reads. If your files are named `sample1_R1.fastq` and `sample2_R1.fastq`, then `FORWARD_NAMING=_R1.fastq` |
-| `REVERSE_NAMING` | Suffix for reverse reads. If your files are named `sample1_R2.fastq` and `sample2_R2.fastq`, then `FORWARD_NAMING=_R2.fastq` |
+| `FORWARD_NAMING` | Shared suffix for forward reads. If your files are named `sample1_R1.fastq` and `sample2_R1.fastq`, then `FORWARD_NAMING=_R1.fastq` |
+| `REVERSE_NAMING` | Shared suffix for reverse reads. If your files are named `sample1_R2.fastq` and `sample2_R2.fastq`, then `FORWARD_NAMING=_R2.fastq` |
 | `ADAPTERS` | A plain text or FastA file with the adapter sequences. |
 | `PRIOR` | A prior contaminate estimate for [Scythe](https://github.com/vsbuffalo/scythe). |
 
-Note: If you have single-end samples, leave `FORWARD_NAMING` and `REVERSE_NAMING` filled with values that do NOT match your samples.
+Note: If you have single-end samples, leave `FORWARD_NAMING` and `REVERSE_NAMING` filled with values that do NOT match your samples. If none of your samples match the forward or reverse naming suffixes, Adapter_Trimming will automatically assume that the samples are single-end.
 
 ### Output
 
@@ -35,8 +35,8 @@ where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration file](ht
 After running Adapter_Trimming, there are three options for further processing.
 
 1. [Quality_Assessment](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Assessment) can be used for more complete quality assurance. 
-2. [Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming) can be used to trim low quality bases. 
-3. [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Mapping) can be used to map reads to a reference genome. Read mapping with [BWA-MEM](http://bio-bwa.sourceforge.net/) generally does not require low quality bases to be removed.
+2. [Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming) can be used to trim low quality bases. This is generally not necessary when Read_Mapping with [BWA-MEM](http://bio-bwa.sourceforge.net/). Future implementations of Read_Mapping using [Bowtie 2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) may require Quality_Trimming.
+3. [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Mapping) can be used to map paired-end or GBS reads to a reference genome.
 
 ### Dependencies
 
