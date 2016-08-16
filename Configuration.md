@@ -104,20 +104,21 @@ Note: If using SAMtools to process the SAM files (`METHOD=samtools`), then the l
 | Variable | Function |
 | -------- | -------- |
 | `CM_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=12gb,nodes=1:ppn=8,walltime=24:00:00"`. |
-| `REF_ANN` | A reference annotation, either BED or GFF format, used in the mapping process. |
+| `BAM_LIST` | A list of full file paths to the finished BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
+| `REF_ANN` | A reference annotation, in either BED or GFF format, specific to the reference genome that was used in [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Mapping). |
 
 ### [Indel_Realignment](https://github.com/MorrellLab/sequence_handling/wiki/Indel_Realignment)
 
 | Variable | Function |
 | -------- | -------- |
 | `IR_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=4,walltime=48:00:00"`. |
-| `BAM_LIST_NAME` | The list of processed BAM files. You can use [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh) to make one. |
+| `BAM_LIST_NAME` | The list of full file paths to the finished BAM files. You can use [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh) to make one. |
+| `GATK_JAR` | The full file path to the GATK jar file. |
 | `MAX_MEMORY` | The most amount of memory that GATK can use. 22g is the maximum allowed. |
-| `MAX_MEMORY` | The most amount of memory that GATK can use. |
-| `MODEL` | The model to be used for indel realignment. Choose from `'KNOWNS_ONLY'`, `'USE_READS'`, or `'USE_SW'`. |
+| `MODEL` | The model to be used. Choose from `'KNOWNS_ONLY'`, `'USE_READS'`, or `'USE_SW'`. |
 | `LOG_ODDS` | The log odds score that should be used. Default is 0.4. |
 | `KNOWN_INDELS` | The full file path to the VCF file describing known indels. |
-| `TARGET_INTERVALS` | The target intervals to be used. If you don't already have this file, Indel_Realignment can generate one for you. You may need to increase the walltime in `IR_QSUB`. |
+| `TARGET_INTERVALS` | The target intervals to be used. If you don't already have this file, Indel_Realignment can generate one for you. |
 
 ### [Dependencies](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies)
 
