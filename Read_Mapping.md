@@ -33,7 +33,7 @@ The following are a list of variables that need to be defined within [`Config`](
 | `CLIP` | Clipping penalty. | 6 |
 | `UNPAIRED` | Unpaired read penalty. | 9 |
 | `INTERLEAVED` | Is the first input query interleaved? | false |
-| `THRESHOLD` | Minimum threshold. | 30 |
+| `RM_THRESHOLD` | Minimum threshold. | 30 |
 | `SECONDARY` | Output all alignments and mark as secondary. | false |
 | `APPEND` | Append FastA/Q comments to SAM files. | false |
 | `HARD` | Use hard clipping. | false |
