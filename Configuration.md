@@ -127,3 +127,6 @@ Note: If using SAMtools to process the SAM files (`METHOD=samtools`), then the l
 * If you have a system-wide installation for a program, you can leave all lines commented out since sequence_handling will find system-wide installed programs automatically.
 
 For full information on dependencies, see the [Dependencies](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) page.
+
+#### Next: [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh)
+#### Or if you want to jump straight to running the program, step one is [Quality_Assessment](https://github.com/MorrellLAB/sequence_handling/wiki/quality_assessment).
