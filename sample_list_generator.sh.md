@@ -31,4 +31,5 @@ All arguments must be passed in this order for `sample_list_generator.sh` to wor
 
 `sample_list_generator` has no external dependencies. This script relies on the `find` and `sort` commands built into Unix-like operating systems.
 
-#### Next: [Quality_Assessment](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Assessment)
+#### Next: [Dependencies](https://github.com/MorrellLAB/sequence_handling/wiki/dependencies)
+#### Or if you want to jump straight to running the program, step one is [Quality_Assessment](https://github.com/MorrellLAB/sequence_handling/wiki/quality_assessment).
