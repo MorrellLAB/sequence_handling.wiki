@@ -37,3 +37,6 @@ This repository has a heavy dependency on [GNU Parallel](http://www.gnu.org/soft
 MSI's resources make extensive use of a module system, in which software is installed and maintained by MSI and users can call upon modules as needed. These handlers are designed to call upon modules whenever possible, however some dependencies are not available through MSI. Please check the [dependencies page](https://github.com/MorrellLAB/sequence_handling/wiki/Dependencies) to see which programs are necessary for which handlers.
 
 If you are running these handlers on a system other than an MSI cluster, check your system for the presence of the above dependencies.
+
+#### Next: [Recommended Workflow](https://github.com/MorrellLAB/sequence_handling/wiki/recommended_workflow)
+#### Or if you want to jump straight to running the program, step one is [Quality_Assessment](https://github.com/MorrellLAB/sequence_handling/wiki/quality_assessment).
