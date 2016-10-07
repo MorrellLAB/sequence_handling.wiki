@@ -16,3 +16,6 @@
 | [GATK](https://www.broadinstitute.org/gatk/) | 3.3.0 | Indel_Realignment  |
 
 Note: later versions of SAMtools (1.3 was tested) will **not** work with sequence handling.
+
+#### Next: [FAQ and Troubleshooting](https://github.com/MorrellLAB/sequence_handling/wiki/FAQ)
+#### Or if you want to jump straight to running the program, step one is [Quality_Assessment](https://github.com/MorrellLAB/sequence_handling/wiki/quality_assessment).
