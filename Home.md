@@ -23,3 +23,5 @@ and run:
 ```
 
 #### Next: [Useful Information](https://github.com/MorrellLAB/sequence_handling/wiki/Useful-Information)
+
+#### Or if you want to jump straight to running the program, step one is [Quality_Assessment](https://github.com/MorrellLAB/sequence_handling/wiki/quality_assessment).
