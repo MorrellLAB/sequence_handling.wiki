@@ -19,3 +19,5 @@ Failed to read header for "/home/filepath/SAM_Processing/finished/sample2_dedupe
 ```
 
 The issue here is the version of SAMtools that's being used. Please consult the [dependencies page](https://github.com/MorrellLAB/sequence_handling/wiki/dependencies) about which version to use.
+
+#### Next: [Quality_Assessment](https://github.com/MorrellLAB/sequence_handling/wiki/quality_assessment).
