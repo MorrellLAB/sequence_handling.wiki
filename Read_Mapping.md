@@ -32,6 +32,7 @@ The following are a list of variables that need to be defined within [`Config`](
 | `EXTENSION` | Gap extension penalty. | 1 |
 | `CLIP` | Clipping penalty. | 6 |
 | `UNPAIRED` | Unpaired read penalty. | 9 |
+| `RESCUE` | Attempt to rescue missing hits in paired-end mode? Note: this means that reads may not be matched | false |
 | `INTERLEAVED` | Is the first input query interleaved? | false |
 | `RM_THRESHOLD` | Minimum threshold. | 30 |
 | `SECONDARY` | Output all alignments and mark as secondary. | false |
