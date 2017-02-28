@@ -16,12 +16,17 @@ The following are a list of variables that need to be defined within [`Config`](
 | `METHOD` | Which program should be used to process the SAM files. Choose from `'picard'` (recommended) or `'samtools'`. | Picard and SAMtools |
 | `SP_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=8,walltime=24:00:00"`. | Picard and SAMtools |
 | `MAPPED_LIST` | A list of full file paths to the read-mapped samples. This is not created by Read_Mapping, but can be generated using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). | Picard and SAMtools |
+| `INDEX_TYPE` | Choose between BAI and CSI indecies to be generated [details]()| Picard and SAMtools |
 | `PICARD_JAR` | The full file path for the Picard jar file. | Picard |
 | `MAX_MEM` | The most amount of memory that can be used, formatted like `22g`. Default is 22g. | Picard |
 | `MAX_FILES` | The maximum number of file handles that can be used. For UNIX systems, the per-process maximum number of files that can be open may be found with `ulimit -n`. Set slightly under this value. Default is 1000. | Picard |
 | `TMP` | An optional variable that tells Picard where to store temporary files. Only use if you've had issues running out of temp space. Otherwise, leave blank. | Picard |
 
 Note: If using SAMtools to process the SAM files (`METHOD=samtools`), then the last four variables may be left blank since they are only used for processing with Picard.
+
+### SAM_Processing Indecies
+
+BAM files must be indexed for downstream analyses, There are two types of indecies: BAI and CSI. BAI indecies are recognized by every program, but have a limit of ~536 mbp per chromosome; CSI indecies do not have this limitation but are only recognized by some programs written in C or C++. This excludes the Genome Analysis Toolkit (GATK)
 
 ### Output
 
@@ -37,7 +42,7 @@ For processing with SAMtools (not Picard), a reference genome is necessary. If y
 
 After running SAM_Processing, there are three options for further processing.
 
-1. [Quality_Assessment](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Assessment) can be used for more complete quality assurance. 
+1. [Quality_Assessment](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Assessment) can be used for more complete quality assurance.
 2. [Coverage_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping) can be used to generate a coverage map for each BAM file.
 3. [Indel_Realignment](https://github.com/MorrellLab/sequence_handling/wiki/Indel_Realignment) can be used to realign reads near insertions and deletions. This is useful if you intend to call SNPs later in your pipeline.
 
