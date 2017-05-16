@@ -1,6 +1,6 @@
 ### Basic Usage
 
-Read_Mapping starts a task array of QSub job submissions to the [Portable Batch System](http://www.pbsworks.com/) job scheduler for lab-long to read map using the [Burrows-Wheeler Aligner](http://bio-bwa.sourceforge.net/) (BWA-MEM). It can also index a FastA file using BWA if the provided reference is not already indexed. To run Read_Mapping, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Read_Mapping can be submitted to a job scheduler with the following command (assuming that you are in the directory containing `sequence_handling`):
+Read_Mapping starts a task array of QSub job submissions to the [Portable Batch System](http://www.pbsworks.com/) job scheduler to read map using the [Burrows-Wheeler Aligner](http://bio-bwa.sourceforge.net/) (BWA-MEM). It can also index a FastA file using BWA if the provided reference is not already indexed. To run Read_Mapping, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Read_Mapping can be submitted to a job scheduler with the following command (assuming that you are in the directory containing `sequence_handling`):
 
 
 ```shell
@@ -11,11 +11,11 @@ Where `Config` is the full file path to the configuration file.
 
 ### Handler-Specific Variables
 
-The following are a list of variables that need to be defined within [`Config`](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). In addition to the handler-specific variables, all common variables must be defined. The default parameters can be found on the [BWA manual page](http://bio-bwa.sourceforge.net/bwa.shtml) and are designed for human genomes. Parameters may need to be adjusted on a per-species basis.
+The following are a list of variables that need to be defined within [`Config`](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). In addition to the handler-specific variables, all common variables must be defined. The default parameters can be found on the [BWA manual page](http://bio-bwa.sourceforge.net/bwa.shtml) and are designed for human genomes. Parameters will need to be adjusted on a per-species basis.
 
 | Variable | Function | Default Value |
 | -------- | -------- | ------------- |
-| `RM_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=8gb,nodes=1:ppn=8,walltime=48:00:00"`. | |
+| `RM_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=16gb,nodes=1:ppn=8,walltime=36:00:00"`. Most samples will require more than the 24 hours allowed by `lab`, so the use of `mesabi` is necessary. For more information, see the [FAQ](https://github.com/MorrellLAB/sequence_handling/wiki/FAQ). | |
 | `TRIMMED_LIST` | A list of adapter-trimmed or quality-trimmed samples to read map. This will be `${OUT_DIR}/Adapter_Trimming/${PROJECT}_trimmed_adapters.txt` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `${OUT_DIR}/Quality_Trimming/${PROJECT}_trimmed_quality.txt` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). |  |
 | `FORWARD_TRIMMED` | Shared suffix for forward reads. This will be `_Forward_ScytheTrimmed.fastq.gz` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `_R1_trimmed.fastq.gz` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). | |
 | `REVERSE_TRIMMED` | Shared suffix for reverse reads. This will be `_Reverse_ScytheTrimmed.fastq.gz` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `_R2_trimmed.fastq.gz` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). | |
