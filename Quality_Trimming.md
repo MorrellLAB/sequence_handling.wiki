@@ -50,6 +50,6 @@ Quality_Trimming depends on [Sickle](https://github.com/najoshi/sickle.git) and 
 
 ### Helper Scripts: `fix_quality.sh` and `plot_seqqs.R`
 
-Quality_Trimming uses two helper scripts in the trimming process. `fix_quality.sh` adjusts the quality scores given by sequencing centers to more accurate values using `Awk`. `plot_seqqs.R` creates quality comparison plots for each sample. These plots are stored in PDF documents.
+Quality_Trimming uses two helper scripts in the trimming process. `fix_quality.sh` adjusts the quality scores given by sequencing centers to more accurate values using `Awk`. `plot_seqqs.R` creates quality comparison plots for each sample. These plots are stored in PDF documents. It is not necessary to use the helper scripts manually since Quality_Trimming calls them automatically. Both scripts are automatically downloaded and put in the proper directory upon cloning this repository.
 
 #### Next: [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping)
