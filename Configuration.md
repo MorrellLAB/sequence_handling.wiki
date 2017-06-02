@@ -104,9 +104,9 @@ Note: If using SAMtools to process the SAM files (`METHOD=samtools`), then the l
 
 | Variable | Function |
 | -------- | -------- |
-| `CM_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=12gb,nodes=1:ppn=8,walltime=24:00:00"`. |
+| `CM_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=16,walltime=24:00:00"`. |
 | `BAM_LIST` | A list of full file paths to the finished BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
-| `REF_ANN` | A reference annotation, in either BED or GFF format, specific to the reference genome that was used in [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Mapping). |
+| `REGIONS_FILE` | A list of regions over which coverage should be calculated, in BED format, specific to the reference genome that was used in [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Mapping). This is primarily used for exome capture data. For whole-genome sequencing, leave this variable blank. |
 
 ### [Indel_Realignment](https://github.com/MorrellLab/sequence_handling/wiki/Indel_Realignment)
 
