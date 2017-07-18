@@ -16,7 +16,6 @@ The following are a list of variables that need to be defined within [`Config`](
 | `METHOD` | Which program should be used to process the SAM files. Choose from `'picard'` (recommended) or `'samtools'`. | Picard and SAMtools |
 | `SP_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=8,walltime=24:00:00"`. | Picard and SAMtools |
 | `MAPPED_LIST` | A list of full file paths to the read-mapped samples. This is not created by Read_Mapping, but can be generated using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). | Picard and SAMtools |
-| `INDEX_TYPE` | Choose between BAI and CSI indecies to be generated [details](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing#sam_processing-indecies)| Picard and SAMtools |
 | `PICARD_JAR` | The full file path for the Picard jar file. | Picard |
 | `MAX_MEM` | The most amount of memory that can be used, formatted like `22g`. Default is 22g. | Picard |
 | `MAX_FILES` | The maximum number of file handles that can be used. For UNIX systems, the per-process maximum number of files that can be open may be found with `ulimit -n`. Set slightly under this value. Default is 1000. | Picard |
@@ -24,13 +23,9 @@ The following are a list of variables that need to be defined within [`Config`](
 
 Note: If using SAMtools to process the SAM files (`METHOD=samtools`), then the last four variables may be left blank since they are only used for processing with Picard.
 
-### SAM_Processing Indecies
-
-BAM files must be indexed for downstream analyses, There are two types of indecies: BAI and CSI. BAI indecies are recognized by every program, but have a limit of ~536 mbp per chromosome; CSI indecies do not have this limitation but are only recognized by some programs written in C or C++. This excludes the Genome Analysis Toolkit (GATK)
-
 ### Output
 
-SAM_Processing creates sorted, deduplicated BAM files that have read groups marked. The finished .bam files and indexed .bai files will be generated at
+SAM_Processing creates sorted, deduplicated BAM files that have read groups marked. The finished .bam files and index .bai files will be generated at
 
 ```shell
 ${OUT_DIR}/SAM_Processing/${METHOD}/Finished/${SAMPLE}_finished.bam
