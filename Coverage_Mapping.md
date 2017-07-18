@@ -23,11 +23,8 @@ The following are a list of variables that need to be defined within [`Config`](
 Coverage_Mapping generates summary statistics for each BAM file specified. The statistics can be found at
 
 ```shell
-${OUT_DIR}/Coverage_Mapping/${PROJECT}_coverage_by_window_summary_stats.txt
-${OUT_DIR}/Coverage_Mapping/${PROJECT}_coverage_by_bp_summary_stats.txt
+${OUT_DIR}/Coverage_Mapping/${PROJECT}_coverage_summary.txt
 ```
-
-There are two different methods of calculating the statistics for exome capture data. Coverage by window statistics summarize the distributions of coverages in each exome capture region, without regard to how many base pairs are at that coverage. Coverage by bp (base pair) statistics summarize the distribution of coverage based on how many base pairs are at each coverage. **Coverage by base pair statistics are recommended as more accurate.**
 
 The original BEDTools histograms can be found in the `Histograms` directory. Visual diagrams of these histograms are planned for a future version of Coverage_Mapping and will be found under `Plots`.
 
