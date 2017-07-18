@@ -15,26 +15,26 @@ The following are a list of variables that need to be defined within [`Config`](
 
 | Variable | Function | Default Value |
 | -------- | -------- | ------------- |
-| `RM_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=16gb,nodes=1:ppn=8,walltime=36:00:00"`. Most samples will require more than the 24 hours allowed by `lab`, so the use of `mesabi` is necessary. For more information, see the [FAQ](https://github.com/MorrellLAB/sequence_handling/wiki/FAQ). | |
+| `RM_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=8,walltime=24:00:00"`. Some samples will require more than the 24 hours allowed by `lab`, so the use of `mesabi` is necessary. For more information, see the [FAQ](https://github.com/MorrellLAB/sequence_handling/wiki/FAQ). | |
 | `TRIMMED_LIST` | A list of adapter-trimmed or quality-trimmed samples to read map. This will be `${OUT_DIR}/Adapter_Trimming/${PROJECT}_trimmed_adapters.txt` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `${OUT_DIR}/Quality_Trimming/${PROJECT}_trimmed_quality.txt` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). |  |
 | `FORWARD_TRIMMED` | Shared suffix for forward reads. This will be `_Forward_ScytheTrimmed.fastq.gz` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `_R1_trimmed.fastq.gz` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). | |
 | `REVERSE_TRIMMED` | Shared suffix for reverse reads. This will be `_Reverse_ScytheTrimmed.fastq.gz` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `_R2_trimmed.fastq.gz` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). | |
 | `SINGLES_TRIMMED` | Shared suffix for single reads. This will be `_Single_ScytheTrimmed.fastq.gz` ([Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)) or `_single_trimmed.fastq.gz` ([Quality_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Trimming)). | |
-| `THREADS` | How many threads to use. | 1 |
-| `SEED` | Minimum seed length. | 19 |
+| `THREADS` | How many threads to use. | 8 |
+| `SEED` | Minimum seed length. | 8 |
 | `WIDTH` | Band width. | 100 |
 | `DROPOFF` | Off-diagonal x-dropoff (Z-dropoff). | 100 |
-| `RE_SEED` | Re-seed value. | 1.5 |
+| `RE_SEED` | Re-seed value. | 1.0 |
 | `CUTOFF` | Cutoff value. | 10000 |
 | `MATCH` | Matching score. | 1 |
 | `MISMATCH` | Mismatch penalty. | 4 |
-| `GAP` | Gap penalty. | 6 |
+| `GAP` | Gap penalty. | 8 |
 | `EXTENSION` | Gap extension penalty. | 1 |
 | `CLIP` | Clipping penalty. | 6 |
 | `UNPAIRED` | Unpaired read penalty. | 9 |
 | `RESCUE` | Attempt to rescue missing hits in paired-end mode? Note: this means that reads may not be matched | false |
 | `INTERLEAVED` | Is the first input query interleaved? | false |
-| `RM_THRESHOLD` | Minimum threshold. | 30 |
+| `RM_THRESHOLD` | Minimum threshold. | 85 |
 | `SECONDARY` | Output all alignments and mark as secondary. | false |
 | `APPEND` | Append FastA/Q comments to SAM files. | false |
 | `HARD` | Use hard clipping. | false |
