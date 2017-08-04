@@ -48,6 +48,6 @@ After running Quality_Trimming, there are two options for further processing.
 
 ### Dependencies
 
-Quality_Trimming depends on [Sickle](https://github.com/najoshi/sickle.git) and [Seqqs](https://github.com/vsbuffalo/seqqs). Furthermore, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for operation. Finally, [R](http://cran.r-project.org/) is required for plotting trimming statistics.
+Quality_Trimming depends on [Sickle](https://github.com/najoshi/sickle.git) and [Seqqs](https://github.com/vsbuffalo/seqqs). Furthermore, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for operation. Finally, [R](http://cran.r-project.org/) is required for plotting trimming statistics. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
 
 #### Next: [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping)
