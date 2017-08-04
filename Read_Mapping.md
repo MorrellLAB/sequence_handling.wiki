@@ -60,6 +60,6 @@ A list of files is **not** generated from Read_Mapping. However, you can generat
 
 ### Dependencies
 
-Read_Mapping depends on the [Burrows-Wheeler Aligner](http://bio-bwa.sourceforge.net/) and the [Portable Batch System](http://www.pbsworks.com/) to run. If you want to use a different job scheduler or read mapper, you will need to modify this script extensively. Future implementations of Read_Mapping using [Bowtie 2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) are under consideration.
+Read_Mapping depends on the [Burrows-Wheeler Aligner](http://bio-bwa.sourceforge.net/) and the [Portable Batch System](http://www.pbsworks.com/) to run. If you want to use a different job scheduler or read mapper, you will need to modify this script extensively. Future implementations of Read_Mapping using [Bowtie 2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) are under consideration. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
 
 #### Next: [SAM_Processing](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing)
