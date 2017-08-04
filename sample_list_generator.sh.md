@@ -26,7 +26,7 @@ The lists are simple text files that meet the following specifications:
  - Forward and reverse reads should be named in a similar manner
  - The list should consist of a single column
 
-The [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh) script will generate a compatible list for all samples with a given extension within a directory. Also, most handlers included here will output a list of finished samples to be used for the next handler in the pipeline.
+The `sample_list_generator.sh` script will generate a compatible list for all samples with a given extension within a directory. Also, most handlers included here will output a list of finished samples to be used for the next handler in the pipeline.
 
 ### Basic Usage
 
