@@ -4,9 +4,9 @@
 | [Burrows-Wheeler Aligner (BWA)](http://bio-bwa.sourceforge.net/) | 0.7.15 | Read_Mapping|
 | [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) | 0.11.5 | Quality_Assessment |
 | [Fastx Toolkit](http://hannonlab.cshl.edu/fastx_toolkit/) | 0.0.14 | GBS Demultiplexing |
-| [GATK](https://www.broadinstitute.org/gatk/) | 3.3.0 | Indel_Realignment  |
-| [GNU Parallel](http://www.gnu.org/software/parallel/) | 20160822 | Quality_Assessment, Read_Depths, Adapter_Trimming, Quality_Trimming, SAM_Processing (SAMtools), Coverage_Mapping |
-| [Java](https://www.java.com/en/) | 1.8 | SAM_Processing (Picard), Indel_Realignment |
+| [GATK](https://www.broadinstitute.org/gatk/) | 3.3.0 | None yet |
+| [GNU Parallel](http://www.gnu.org/software/parallel/) | 20160822 | Quality_Assessment, Adapter_Trimming, Quality_Trimming, SAM_Processing (SAMtools), Coverage_Mapping |
+| [Java](https://www.java.com/en/) | 1.8 | SAM_Processing (Picard) |
 | [Picard](http://broadinstitute.github.io/picard/) | 2.9.0 | SAM_Processing (Picard)|
 | [Portable Batch System (PBS)](http://www.pbsworks.com/) | 4.2.9 | All Handlers|
 | [R](http://cran.r-project.org/) | 3.3.1 | Quality_Trimming, Coverage_Mapping |
