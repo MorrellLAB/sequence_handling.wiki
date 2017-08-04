@@ -18,7 +18,7 @@ The following are a list of variables that need to be defined within [`Config`](
 | `METHOD` | Which program should be used to process the SAM files. Choose from `'picard'` (recommended) or `'samtools'`. | Picard and SAMtools |
 | `SP_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=8,walltime=24:00:00"`. | Picard and SAMtools |
 | `MAPPED_LIST` | A list of full file paths to the read-mapped samples. This is not created by Read_Mapping, but can be generated using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). | Picard and SAMtools |
-| `PICARD_JAR` | The full file path for the Picard 2.9.0 jar file. | Picard |
+| `PICARD_JAR` | The full file path for the Picard jar file. | Picard |
 | `MAX_FILES` | The maximum number of file handles that can be used. For UNIX systems, the per-process maximum number of files that can be open may be found with `ulimit -n`. Set slightly under this value. Default is 1000. | Picard |
 | `TMP` | An optional variable that tells Picard where to store temporary files. Use if you've had issues running out of temp space. Otherwise, leave blank. | Picard |
 
@@ -52,7 +52,7 @@ After running SAM_Processing, there are two options for further processing.
 
 ### Dependencies
 
-SAM_Processing depends on [Picard](http://broadinstitute.github.io/picard/) (which depends on [Java](https://www.java.com/en/)) or [SAMTools](http://www.htslib.org/) for all processing needs. [SAMTools](http://www.htslib.org/) is used for generating the alignment statistics for both methods. In addition, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for basic operation.
+SAM_Processing depends on [Picard](http://broadinstitute.github.io/picard/) (which depends on [Java](https://www.java.com/en/)) or [SAMTools](http://www.htslib.org/) for all processing needs. [SAMTools](http://www.htslib.org/) is used for generating the alignment statistics for both methods. In addition, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for basic operation. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
 
 #### Next: [Coverage_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping)
 
