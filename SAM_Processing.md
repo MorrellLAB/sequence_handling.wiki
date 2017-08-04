@@ -55,3 +55,5 @@ After running SAM_Processing, there are two options for further processing.
 SAM_Processing depends on [Picard](http://broadinstitute.github.io/picard/) (which depends on [Java](https://www.java.com/en/)) or [SAMTools](http://www.htslib.org/) for all processing needs. [SAMTools](http://www.htslib.org/) is used for generating the alignment statistics for both methods. In addition, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for basic operation.
 
 #### Next: [Coverage_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping)
+
+#### To learn more about using your finished BAM files to compute population genetics descriptive statistics without performing SNP calls, visit the [ANGSD-wrapper](https://github.com/mojaveazure/angsd-wrapper) Github repository.
