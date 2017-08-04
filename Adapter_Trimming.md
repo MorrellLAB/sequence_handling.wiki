@@ -44,6 +44,6 @@ After running Adapter_Trimming, there are three options for further processing.
 
 ### Dependencies
 
-Adapter_Trimming depends on [Scythe](https://github.com/vsbuffalo/scythe) to perform the trimming. Furthermore, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for operation.
+Adapter_Trimming depends on [Scythe](https://github.com/vsbuffalo/scythe) to perform the trimming. Furthermore, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for operation. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
 
 #### Next: [Quality_Assessment](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Assessment) or [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping)
