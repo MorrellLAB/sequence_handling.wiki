@@ -37,6 +37,6 @@ where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration file](ht
 
 ### Dependencies
 
-Quality_Assessment depends on [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/), [PBS](http://www.pbsworks.com/), and [GNU Parallel](http://www.gnu.org/software/parallel/) to run. All of these are available through MSI. For those not on MSI, please download and install these separately or modify the script to work with your tools.
+Quality_Assessment depends on [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/), [PBS](http://www.pbsworks.com/), and [GNU Parallel](http://www.gnu.org/software/parallel/) to run. All of these are available through MSI. For those not on MSI, please download and install these separately or modify the script to work with your tools. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
 
 #### Next: [Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/Adapter_Trimming)
