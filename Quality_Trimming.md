@@ -1,6 +1,8 @@
 ### Basic Usage
 
-The Quality_Trimming handler trims samples based on quality to remove low-quality regions. This is an optional step between [Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/adapter_trimming) and [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping). This script utilizes [Sickle](https://github.com/najoshi/sickle.git) to perform the trimming and [Seqqs](https://github.com/vsbuffalo/seqqs) to generate trimming statistics to help assess quality both before and after trimming. It works on both paired-end and single-end data. Quality_Trimming takes FastQ or gzipped FastQ files as input and returns gzipped FastQ files. To run Quality_Trimming, all common and wrapper-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Quality_Trimming can be submitted to a job scheduler with the following command (assuming that you are in the directory containing `sequence_handling`):
+The Quality_Trimming handler trims samples based on quality to remove low-quality regions. This script utilizes [Sickle](https://github.com/najoshi/sickle.git) to perform the trimming and [Seqqs](https://github.com/vsbuffalo/seqqs) to generate trimming statistics to help assess quality both before and after trimming. It works on both paired-end and single-end data. Quality_Trimming takes FastQ or gzipped FastQ files as input and returns gzipped FastQ files. This is an optional step between [Adapter_Trimming](https://github.com/MorrellLAB/sequence_handling/wiki/adapter_trimming) and [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping). It is not part of the recommended workflow since [BWA-MEM](http://bio-bwa.sourceforge.net/) handles low-quality bases well. 
+
+To run Quality_Trimming, all common and handler-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Quality_Trimming can be submitted to a job scheduler with the following command (assuming that you are in the directory containing `sequence_handling`):
 
 ```shell
 ./sequence_handling Quality_Trimming Config
@@ -46,10 +48,6 @@ After running Quality_Trimming, there are two options for further processing.
 
 ### Dependencies
 
-Quality_Trimming depends on [Sickle](https://github.com/najoshi/sickle.git) and [Seqqs](https://github.com/vsbuffalo/seqqs). These are not installed on MSI and must be installed separately. Furthermore, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for operation. Finally, [R](http://cran.r-project.org/) is required for plotting trimming statistics.
-
-### Helper Scripts: `fix_quality.sh` and `plot_seqqs.R`
-
-Quality_Trimming uses two helper scripts in the trimming process. `fix_quality.sh` adjusts the quality scores given by sequencing centers to more accurate values using `Awk`. `plot_seqqs.R` creates quality comparison plots for each sample. These plots are stored in PDF documents. It is not necessary to use the helper scripts manually since Quality_Trimming calls them automatically. Both scripts are automatically downloaded and put in the proper directory upon cloning this repository.
+Quality_Trimming depends on [Sickle](https://github.com/najoshi/sickle.git) and [Seqqs](https://github.com/vsbuffalo/seqqs). Furthermore, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for operation. Finally, [R](http://cran.r-project.org/) is required for plotting trimming statistics.
 
 #### Next: [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping)
