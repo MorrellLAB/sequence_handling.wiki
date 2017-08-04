@@ -22,7 +22,7 @@ The following are a list of variables that need to be defined within [`Config`](
 | `ADAPTERS` | A plain text or FastA file with the adapter sequences. These sequences will depend on the technology and platform used for sequencing, but most common adapters for various platforms can be found online. |
 | `PRIOR` | A prior contaminate estimate for [Scythe](https://github.com/vsbuffalo/scythe). Scythe's documentation suggests starting at 0.05 and then experimenting as needed. |
 
-Note: If you have single-end samples, leave `FORWARD_NAMING` and `REVERSE_NAMING` filled with values that do NOT match your samples. If none of your samples match the forward or reverse naming suffixes, Adapter_Trimming will automatically assume that the samples are single-end.
+Note: If you have single-end samples, leave `FORWARD_NAMING` and `REVERSE_NAMING` filled with values that do**not** match your samples. If none of your samples match the forward or reverse naming suffixes, Adapter_Trimming will automatically assume that the samples are single-end.
 
 ### Output
 
