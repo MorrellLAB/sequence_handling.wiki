@@ -43,7 +43,7 @@ The following are a list of variables that need to be defined within [`Config`](
 | `SPLIT` | Mark split hits as secondary. | true |
 | `VERBOSITY` | Verbosity level. Choose from `'disabled'`, `'errors'`, `'warnings'`, `'all'`, or `'debug'`. | `'all'` |
 
-Note: If running single-end samples, leave `FORWARD_TRIMMED` and `REVERSE_TRIMMED` filled with values that do NOT match your samples. If running paired-end samples, leave `SINGLES_TRIMMED` filled with values that do NOT match your samples.
+Note: If running single-end samples, leave `FORWARD_TRIMMED` and `REVERSE_TRIMMED` filled with values that do **not** match your samples. If running paired-end samples, leave `SINGLES_TRIMMED` filled with values that do **not** match your samples.
 
 ### Output
 
