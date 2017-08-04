@@ -1,10 +1,9 @@
 ## Main Information
- - [Home](https://github.com/MorrellLab/sequence_handling/wiki)
- - [Useful Information](https://github.com/MorrellLAB/sequence_handling/wiki/Useful-Information)
+ - [Getting Started](https://github.com/MorrellLab/sequence_handling/wiki)
  - [Recommended Workflow](https://github.com/MorrellLAB/sequence_handling/wiki/Recommended_Workflow)
  - [Configuration](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration)
- - [sample_list_generator.sh](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh)
  - [Dependencies](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies)
+ - [sample_list_generator.sh](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh)
  - [FAQ and Troubleshooting](https://github.com/MorrellLAB/sequence_handling/wiki/FAQ)
 
 ## Handlers
