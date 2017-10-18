@@ -14,3 +14,8 @@
 | [Scythe](https://github.com/vsbuffalo/scythe) | Commit [`20d3cff`](https://github.com/vsbuffalo/scythe/commit/20d3cff7d7f483bd779aff75f861e93708c0a2b5) | Adapter_Trimming |
 | [Seqqs](https://github.com/vsbuffalo/seqqs) | Commit [`3d05375`](https://github.com/vsbuffalo/seqqs/commit/3d05375004c26c29b15e390c7cd904da8dc3d78c) | Quality_Trimming |
 | [Sickle](https://github.com/najoshi/sickle) | 1.33 | Quality_Trimming |
+
+If running `sequence_handling` on the [Minnesota Supercomputing Institute](http://www.msi.umn.edu/), all dependencies are already installed with the correct version. Make sure that every line that starts with `module load` at the bottom of the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration) is uncommented and that you have access to the Morrell Lab modules. To gain access to the Morrell Lab modules, please run the following command on the login host:
+```shell
+echo export MODULEPATH=/panfs/roc/groups/9/morrellp/public/Modules:'$MODULEPATH' >> ~/.bash
+```
