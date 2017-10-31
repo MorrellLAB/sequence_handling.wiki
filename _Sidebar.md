@@ -6,7 +6,7 @@
  - [sample_list_generator.sh](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh)
  - [Common Problems and Errors](https://github.com/MorrellLAB/sequence_handling/wiki/FAQ)
 
-## Recommended Workflow
+## Recommended Workflow Handlers
  - [1. Quality Assessment](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Assessment)
  - [2. Adapter Trimming](https://github.com/MorrellLab/sequence_handling/wiki/Adapter_Trimming)
  - [3. Read Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Read_Mapping)
