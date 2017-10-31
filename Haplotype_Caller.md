@@ -34,6 +34,6 @@ A list of files is **not** generated from Haplotype_Caller. However, you can gen
 
 ### Dependencies
 
-Coverage_Mapping depends on [GATK](https://software.broadinstitute.org/gatk/) for generating the GVCFs. In addition, [PBS](http://www.pbsworks.com/) is required for basic operation. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
+Haplotype_Caller depends on [GATK](https://software.broadinstitute.org/gatk/) for generating the GVCFs. In addition, [PBS](http://www.pbsworks.com/) is required for basic operation. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
 
 #### Next: [Genotype_GVCFs](https://github.com/MorrellLAB/sequence_handling/wiki/Genotype_GVCFs)
