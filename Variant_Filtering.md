@@ -60,6 +60,6 @@ ${OUT_DIR}/Variant_Filtering/${PROJECT}_final.vcf
 
 ### Dependencies
 
-Variant_Filtering depends on [VCFtools](https://vcftools.github.io/man_latest.html) and [vcflib](https://github.com/vcflib/vcflib) for manipulating the VCF file. Variant_Filtering also calls on helper scripts that require [R](https://www.r-project.org/), [GNU Parallel](http://www.gnu.org/software/parallel/), and [Python3](https://www.python.org/). In addition, [PBS](http://www.pbsworks.com/) is required for basic operation. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
+Variant_Filtering depends on [VCFtools](https://vcftools.github.io/man_latest.html) and [vcflib](https://github.com/vcflib/vcflib) for manipulating the VCF file. Variant_Filtering also calls on helper scripts that require [R](https://www.r-project.org/) and [Python3](https://www.python.org/). In addition, [PBS](http://www.pbsworks.com/) is required for basic operation. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
 
 #### Next: [Variant_Analysis](https://github.com/MorrellLAB/sequence_handling/wiki/Variant_Analysis)
