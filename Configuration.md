@@ -13,7 +13,7 @@ These are parameters that are used by multiple handlers.
 | `EMAIL` | An email address used to receive notifications when a batch submission begins execution, finishes, or is canceled. | All |
 | `QUAL_ENCODING` | The encoding type that is used for quality values. This can be found by looking at the output FastQC HTML files from [Quality_Assessment](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Assessment). Choose from `sanger`, `illumina`, `solexa`, or `phred`. | Adapter\_Trimming, Quality_Trimming |
 | `SEQ_PLATFORM` | The sequencing platform for your samples. Choose from `CAPILLARY`, `LS454`, `ILLUMINA`, `SOLID`, `HELICOS`, `IONTORRENT`, `ONT`, or `PICARD`. | Read\_Mapping, SAM\_Processing (Picard) |
-| `REF_GEN` | The full file path to the reference genome for your samples. All samples to be processed must use the same reference genome. | Read Mapping, SAM_Processing (SAMtools) |
+| `REF_GEN` | The full file path to the reference genome for your samples. All samples to be processed must use the same reference genome. | Read\_Mapping, SAM\_Processing (SAMtools), Genotype\_GVCFs, Haplotype\_Caller |
 
 ### [Quality_Assessment](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Assessment)
 
@@ -100,6 +100,75 @@ Note: If using SAMtools to process the SAM files (`METHOD=samtools`), then the l
 | `CM_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=16,walltime=24:00:00"`. |
 | `BAM_LIST` | A list of full file paths to the finished BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
 | `REGIONS_FILE` | A list of regions over which coverage should be calculated, in BED format, specific to the reference genome that was used in [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Mapping). This is used for exome capture data. For whole-genome sequencing, leave this variable blank. |
+
+### [Haplotype_Caller](https://github.com/MorrellLab/sequence_handling/wiki/Haplotype_Caller)
+
+| Variable | Function |
+| -------- | -------- |
+| `HC_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=250gb,nodes=1:ppn=24,walltime=24:00:00"`. |
+| `HC_QUEUE` | The specific queue where the job will be submitted. Attempting to run sequence_handling while on a different server than the one specified will create an error message. Choose from: `"lab"`, `"mesabi"`, `"ram256g"`, or other queues shown [here](https://www.msi.umn.edu/queues). Recommended queue is `"ram256g"`. |
+| `FINISHED_BAM_LIST` | A list of full file paths to the finished BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
+| `THETA` | The nucleotide diversity per base pair (Watterson's theta). This varies per species. For barley: 0.008 For soybean: 0.001 |
+
+### [Genotype_GVCFs](https://github.com/MorrellLab/sequence_handling/wiki/Genotype_GVCFs)
+
+| Variable | Function |
+| -------- | -------- |
+| `GG_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=16,walltime=24:00:00"`. |
+| `GVCF_LIST` | A list of full file paths to the GVCF files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
+| `THETA` | Genotype_GVCFs uses the `THETA` parameter under Haplotype_Caller. The nucleotide diversity per base pair (Watterson's theta). This varies per species. For barley: 0.008 For soybean: 0.001 |
+| `REF_DICT` | The reference dictionary, which should end in `.dict`. |
+| `NUM_CHR` | The number of chromosomes or chromosome parts the reference has. It is an integer value which varies per species. For barley: 15 (7*2 chromosome parts + chrUn) For soybean: 20 (this excludes scaffolds) |
+| `PLOIDY` | The sample ploidy. Highly inbred samples (most barleys) will have a ploidy of 1. |
+
+### [Create_HC_Subset](https://github.com/MorrellLab/sequence_handling/wiki/Create_HC_Subset)
+
+| Variable | Function |
+| -------- | -------- |
+| `CHS_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=16,walltime=24:00:00"`. |
+| `CHS_VCF_LIST` | A list of full file paths to the chromosome part VCF files from Genotype_GVCFs. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
+| `CAPTURE_REGIONS` | The full file path to the capture regions file in BED format. This should be the same file as the `REGIONS_FILE` in Coverage_Mapping. If not exome capture, put `"NA"`. |
+| `DP_PER_SAMPLE_CUTOFF` | The depth per sample (DP) cutoff. If a sample's DP is below this threshold, it will count as a "bad" sample for that site, meaning that it is more likely that the site will be filtered out. Recommended value: 5|
+| `GQ_CUTOFF` | The genotyping quality (GQ) cutoff. If a sample's GQ is below this threshold, it will count as a "bad" sample for that site, meaning that it is more likely that the site will be filtered out. Recommended value: 10th percentile of the raw GQ percentile table. This may involve a "guess and check" strategy and running Create_HC_Subset multiple times. |
+| `MAX_BAD` | The maximum number of "bad" (low GQ, low DP, or missing genotype data) samples allowed at a site. Sites with more "bad" samples than this threshold will be filtered out. Recommended value: total number of samples * 0.2 (rounded to the nearest whole number) |
+| `MAX_HET` | The maximum number of samples at a site that can be heterozygous. Sites with more heterozygous samples than this threshold will be filtered out. Recommended value: total number of samples * 0.9 (rounded to the nearest whole number) |
+| `QUAL_CUTOFF` | The site quality score (QUAL) cutoff. Sites with a QUAL below this cutoff will be excluded. Recommended value: 40 |
+
+### [Variant_Recalibrator](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Recalibrator)
+
+| Variable | Function |
+| -------- | -------- |
+| `VR_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=250gb,nodes=1:ppn=16,walltime=24:00:00"`. |
+| `VR_QUEUE` | The specific queue where the job will be submitted. Attempting to run sequence_handling while on a different server than the one specified will create an error message. Choose from: `"lab"`, `"mesabi"`, `"ram256g"`, or other queues shown [here](https://www.msi.umn.edu/queues). Recommended queue is `"ram256g"`. |
+| `VR_REF` | The full file path to the reference. For barley, use the full pseudomolecular reference here, not the parts reference. |
+| `VR_VCF_LIST` | A list of full file paths to chromosomal VCF files from Genotype_GVCFs. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). | `HC_SUBSET` | The full file path to the VCF file of high-confidence variants. If you used Create_HC_Subset, leave as the default, `HC_SUBSET=${OUT_DIR}/Create_HC_Subset/${PROJECT}_high_confidence_subset.vcf`.
+| `HC_PRIOR` | The prior for the high-confidence subset. Recommended value: 5 |
+| `RESOURCE_#` | The resource VCF files used to train the model. These should be from the same organism and reference version as your samples. At least one resource and prior pair is required, but up to four are allowed. Put "NA" for missing resource files and priors. |
+| `PRIOR_#` | The prior for each reference VCF file (above). A higher prior indicates a greater degree of confidence that the resource variants are true. At least one resource and prior pair is required, but up to four are allowed. Put "NA" for missing resource files and priors. |
+
+### [Variant_Filtering](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Filtering)
+
+| Variable | Function |
+| -------- | -------- |
+| `CHS_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=16,walltime=24:00:00"`. |
+| `VF_VCF` | The full file path to the recalibrated VCF file from Variant_Recalibrator. If you used Variant_Recalibrator, leave as the default `VF_VCF=${OUT_DIR}/Variant_Recalibrator/${PROJECT}_recalibrated.vcf`. |
+| `VF_REF` | The full file path to the reference. For barley, use the full pseudomolecular reference here, not the parts reference. |
+| `VF_CAPTURE_REGIONS` | The full file path to the capture regions file in BED format. For barley, use the full pseudomolecular BED file here, not the parts BED file. If not exome capture, put "NA". |
+| `MIN_DP` | The minimum number of reads needed to support a genotype. Genotypes under this threshold will be set to missing. Recommended value: 5 |
+| `MAX_DP` | The maximum number of reads needed to support a genotype. Genotypes over this threshold will be set to missing. Recommended value: 95th percentile of the raw DP per sample percentile table. This may involve a "guess and check" strategy and running Variant_Filtering multiple times. |
+| `MAX_DEV` | The maximum percent deviation from 50/50 reference/alternative reads allowed in heterozygotes. For example, `MAX_DEV=0.1` allows 60/40 ref/alt and also 40/60 ref/alt but not 70/30 or 30/70 ref/alt reads. Recommended value: 0.1 |
+| `DP_PER_SAMPLE_CUTOFF` | The depth per sample (DP) cutoff. If a sample's DP is below this threshold, it will count as a "bad" sample for that site, meaning that it is more likely that the site will be filtered out. Recommended value: 5|
+| `GQ_CUTOFF` | The genotyping quality (GQ) cutoff. If a sample's GQ is below this threshold, it will count as a "bad" sample for that site, meaning that it is more likely that the site will be filtered out. Recommended value: 10th percentile of the raw GQ percentile table. This may involve a "guess and check" strategy and running Variant_Filtering multiple times. |
+| `MAX_BAD` | The maximum number of "bad" (low GQ, low DP, or missing genotype data) samples allowed at a site. Sites with more "bad" samples than this threshold will be filtered out. Recommended value: total number of samples * 0.2 (rounded to the nearest whole number) |
+| `MAX_HET` | The maximum number of samples at a site that can be heterozygous. Sites with more heterozygous samples than this threshold will be filtered out. Recommended value: total number of samples * 0.9 (rounded to the nearest whole number) |
+| `QUAL_CUTOFF` | The site quality score (QUAL) cutoff. Sites with a QUAL below this cutoff will be excluded. Recommended value: 40 |
+
+### [Variant_Analysis](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Analysis)
+
+| Variable | Function |
+| -------- | -------- |
+| `VA_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=16,walltime=24:00:00"`. |
+| `VA_VCF` | The full file path to the VCF file to be analyzed. |
 
 ### [Dependencies](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies)
 
