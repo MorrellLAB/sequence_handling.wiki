@@ -33,3 +33,5 @@ The original BEDTools histograms can be found in the `Histograms` directory. Vis
 ### Dependencies
 
 Coverage_Mapping depends on [BEDTools](http://bedtools.readthedocs.org/en/latest/) and [R](https://cran.r-project.org/) for generating the coverage maps. In addition, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for basic operation. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency. **Note that Coverage_Mapping is very sensitive to the version of BEDTools.**
+
+#### Next: [Haplotype_Caller](https://github.com/MorrellLAB/sequence_handling/wiki/Haplotype_Caller)
