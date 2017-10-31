@@ -4,12 +4,20 @@
  - [Configuration](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration)
  - [Dependencies](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies)
  - [sample_list_generator.sh](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh)
- - [FAQ and Troubleshooting](https://github.com/MorrellLAB/sequence_handling/wiki/FAQ)
+ - [Common Problems and Errors](https://github.com/MorrellLAB/sequence_handling/wiki/FAQ)
 
-## Handlers
- - [Quality Assessment](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Assessment)
- - [Adapter Trimming](https://github.com/MorrellLab/sequence_handling/wiki/Adapter_Trimming)
+## Recommended Workflow
+ - [1. Quality Assessment](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Assessment)
+ - [2. Adapter Trimming](https://github.com/MorrellLab/sequence_handling/wiki/Adapter_Trimming)
+ - [3. Read Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Read_Mapping)
+ - [4. SAM Processing](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing)
+ - [5. Coverage Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping)
+ - [6. Haplotype Caller](https://github.com/MorrellLab/sequence_handling/wiki/Haplotype_Caller)
+ - [7. Genotype GVCFs](https://github.com/MorrellLab/sequence_handling/wiki/Genotype_GVCFs)
+ - [8. Create HC Subset](https://github.com/MorrellLab/sequence_handling/wiki/Create_HC_Subset)
+ - [9. Variant Recalibrator](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Recalibrator)
+ - [10. Variant Filtering](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Filtering)
+ - [11. Variant Analysis](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Analysis)
+
+## Other Handlers
  - [Quality Trimming](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Trimming)
- - [Read Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Read_Mapping)
- - [SAM Processing](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing)
- - [Coverage Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping)
