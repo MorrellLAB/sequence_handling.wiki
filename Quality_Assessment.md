@@ -16,7 +16,7 @@ The following are a list of variables that need to be defined within [`Config`](
 
 | Variable | Function |
 | -------- | -------- |
-| `QA_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=1gb,nodes=1:ppn=8,walltime=6:00:00"`. |
+| `QA_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=1gb,nodes=1:ppn=4,walltime=6:00:00"`. |
 | `TARGET` | The size of the region that was sequenced in base pairs. For whole-genome sequencing, this is the genome size. For exome capture, this is the size of the capture region. If you do not have this information, put "NA". |
 | `ALTERNATE_SAMPLES` | Provide an alternate list of FastQ, SAM, or BAM files to be used, rather than `RAW_SAMPLES`. This is only used if you're running Quality_Assessment after another handler call and don't want to run Quality_Assessment on your raw samples. If running Quality_Assessment on raw samples, leave `ALTERNATE_SAMPLES` blank. |
 
