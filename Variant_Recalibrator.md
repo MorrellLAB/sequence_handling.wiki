@@ -29,7 +29,7 @@ The following are a list of variables that need to be defined within [`Config`](
 Variant_Recalibrator generates a recalibrated VCF file. The VCF file can be found at
 
 ```shell
-${OUT_DIR}/Variant_Recalibrator
+${OUT_DIR}/Variant_Recalibrator/${PROJECT}_recalibrated.vcf
 ```
 
 ### Dependencies
