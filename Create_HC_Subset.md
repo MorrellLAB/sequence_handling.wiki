@@ -45,7 +45,7 @@ The following are a list of variables that need to be defined within [`Config`](
 Create_HC_Subset generates a VCF file containing only the high-confidence variants. The VCF file can be found at
 
 ```shell
-${OUT_DIR}/Create_HC_Subset
+${OUT_DIR}/Create_HC_Subset/${PROJECT}_high_confidence_subset.vcf
 ```
 
 ### Dependencies
