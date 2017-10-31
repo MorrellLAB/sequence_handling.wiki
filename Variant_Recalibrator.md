@@ -17,11 +17,12 @@ The following are a list of variables that need to be defined within [`Config`](
 | Variable | Function |
 | -------- | -------- |
 | `VR_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=250gb,nodes=1:ppn=16,walltime=24:00:00"`. |
-| `GVCF_LIST` | A list of full file paths to the GVCF files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
-| `THETA` | Genotype_GVCFs uses the `THETA` parameter under Haplotype_Caller. The nucleotide diversity per base pair (Watterson's theta). This varies per species. For barley: 0.008 For soybean: 0.001 |
-| `REF_DICT` | The reference dictionary, which should end in `.dict`. |
-| `NUM_CHR` | The number of chromosomes or chromosome parts the reference has. It is an integer value which varies per species. For barley: 15 (7*2 chromosome parts + chrUn) For soybean: 20 (this excludes scaffolds) |
-| `PLOIDY` | The sample ploidy. Highly inbred samples (most barleys) will have a ploidy of 1. |
+| `VR_QUEUE` | The specific queue where the job will be submitted. Attempting to run sequence_handling while on a different server than the one specified will create an error message. Choose from: `"lab"`, `"mesabi"`, `"ram256g"`, or other queues shown [here](https://www.msi.umn.edu/queues). Recommended queue is `"ram256g"`. |
+| `VR_REF` | The full file path to the reference. For barley, use the full pseudomolecular reference here, not the parts reference. |
+| `VR_VCF_LIST` | A list of full file paths to chromosomal VCF files from Genotype_GVCFs. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). | `HC_SUBSET` | The full file path to the VCF file of high-confidence variants. If you used Create_HC_Subset, leave as the default, `HC_SUBSET=${OUT_DIR}/Create_HC_Subset/${PROJECT}_high_confidence_subset.vcf`.
+| `HC_PRIOR` | The prior for the high-confidence subset. Recommended value: 5 |
+| `RESOURCE_#` | The resource VCF files used to train the model. These should be from the same organism and reference version as your samples. At least one resource and prior pair is required, but up to four are allowed. Put "NA" for missing resource files and priors. |
+| `PRIOR_#` | The prior for each reference VCF file (above). A higher prior indicates a greater degree of confidence that the resource variants are true. At least one resource and prior pair is required, but up to four are allowed. Put "NA" for missing resource files and priors. |
 
 ### Output
 
