@@ -85,7 +85,7 @@ Note: If running single-end samples, leave `FORWARD_TRIMMED` and `REVERSE_TRIMME
 | Variable | Function | Method |
 | -------- | -------- | ------ |
 | `METHOD` | Which program should be used to process the SAM files. Choose from `'picard'` (recommended) or `'samtools'`. | Picard and SAMtools |
-| `SP_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=8,walltime=24:00:00"`. | Picard and SAMtools |
+| `SP_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=16,walltime=24:00:00"`. | Picard and SAMtools |
 | `MAPPED_LIST` | A list of full file paths to the read-mapped samples. This is not created by Read_Mapping, but can be generated using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). | Picard and SAMtools |
 | `PICARD_JAR` | The full file path for the Picard jar file. | Picard |
 | `MAX_FILES` | The maximum number of file handles that can be used. For UNIX systems, the per-process maximum number of files that can be open may be found with `ulimit -n`. Set slightly under this value. Default is 1000. | Picard |
