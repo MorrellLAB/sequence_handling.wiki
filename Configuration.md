@@ -153,7 +153,6 @@ Note: If using SAMtools to process the SAM files (`METHOD=samtools`), then the l
 | -------- | -------- |
 | `CHS_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=16,walltime=24:00:00"`. |
 | `VF_VCF` | The full file path to the recalibrated VCF file from Variant_Recalibrator. If you used Variant_Recalibrator, leave as the default `VF_VCF=${OUT_DIR}/Variant_Recalibrator/${PROJECT}_recalibrated.vcf`. |
-| `VF_REF` | The full file path to the reference. For barley, use the full pseudomolecular reference here, not the parts reference. |
 | `VF_CAPTURE_REGIONS` | The full file path to the capture regions file in BED format. For barley, use the full pseudomolecular BED file here, not the parts BED file. If not exome capture, put "NA". |
 | `MIN_DP` | The minimum number of reads needed to support a genotype. Genotypes under this threshold will be set to missing. Recommended value: 5 |
 | `MAX_DP` | The maximum number of reads needed to support a genotype. Genotypes over this threshold will be set to missing. Recommended value: 95th percentile of the raw DP per sample percentile table. This may involve a "guess and check" strategy and running Variant_Filtering multiple times. |
