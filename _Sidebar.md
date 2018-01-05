@@ -21,3 +21,5 @@
 
 ## Other Handlers
  - [Quality Trimming](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Trimming)
+ - [Realigner_Target_Creator](https://github.com/MorrellLAB/sequence_handling/wiki/Realigner_Target_Creator)
+ - [Indel_Realigner](https://github.com/MorrellLAB/sequence_handling/wiki/Indel_Realigner)
