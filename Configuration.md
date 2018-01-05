@@ -13,7 +13,7 @@ These are parameters that are used by multiple handlers.
 | `EMAIL` | An email address used to receive notifications when a batch submission begins execution, finishes, or is canceled. | All |
 | `QUAL_ENCODING` | The encoding type that is used for quality values. This can be found by looking at the output FastQC HTML files from [Quality_Assessment](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Assessment). Choose from `sanger`, `illumina`, `solexa`, or `phred`. | Adapter\_Trimming, Quality_Trimming |
 | `SEQ_PLATFORM` | The sequencing platform for your samples. Choose from `CAPILLARY`, `LS454`, `ILLUMINA`, `SOLID`, `HELICOS`, `IONTORRENT`, `ONT`, or `PICARD`. | Read\_Mapping, SAM\_Processing (Picard) |
-| `REF_GEN` | The full file path to the reference genome for your samples. All samples to be processed must use the same reference genome. | Read\_Mapping, SAM\_Processing (SAMtools), Genotype\_GVCFs, Haplotype\_Caller |
+| `REF_GEN` | The full file path to the reference genome for your samples. All samples to be processed must use the same reference genome. | Read\_Mapping, SAM\_Processing (SAMtools), Realigner\_Target\_Creator, Indel\_Realigner, Genotype\_GVCFs, Haplotype\_Caller |
 | `BARLEY` | Is this organism barley? Choose from `"true"` or `"false"`. | Create_HC_Subset, Variant_Recalibrator, Variant_Filtering, Variant_Analysis |
 
 ### [Quality_Assessment](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Assessment)
