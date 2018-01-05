@@ -102,6 +102,21 @@ Note: If using SAMtools to process the SAM files (`METHOD=samtools`), then the l
 | `BAM_LIST` | A list of full file paths to the finished BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
 | `REGIONS_FILE` | A list of regions over which coverage should be calculated, in BED format, specific to the reference genome that was used in [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Mapping). This is used for exome capture data. For whole-genome sequencing, leave this variable blank. |
 
+### [Realigner_Target_Creator](https://github.com/MorrellLab/sequence_handling/wiki/Realigner_Target_Creator)
+
+| Variable | Function |
+| -------- | -------- |
+| `RTC_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=62gb,nodes=1:ppn=24,walltime=48:00:00"`. |
+| `RTC_BAM_LIST` | A list of full file paths to the processed BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
+
+### [Indel_Realigner](https://github.com/MorrellLab/sequence_handling/wiki/Indel_Realigner)
+
+| Variable | Function |
+| -------- | -------- |
+| `IR_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=62gb,nodes=1:ppn=24,walltime=96:00:00"`. |
+| `IR_BAM_LIST` | A list of full file paths to the processed BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
+| `IR_TARGETS` | The full file path to the .intervals file from [Realigner_Target_Creator](https://github.com/MorrellLAB/sequence_handling/wiki/Realigner_Target_Creator). |
+
 ### [Haplotype_Caller](https://github.com/MorrellLab/sequence_handling/wiki/Haplotype_Caller)
 
 | Variable | Function |
