@@ -56,4 +56,4 @@ SAM_Processing depends on [Picard](http://broadinstitute.github.io/picard/) (whi
 
 #### Next: [Coverage_Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping)
 
-#### To learn more about using your finished BAM files to compute population genetics descriptive statistics without performing SNP calls, visit the [ANGSD-wrapper](https://github.com/mojaveazure/angsd-wrapper) Github repository.
+#### Alternatively: Use [Realigner_Target_Creator](https://github.com/MorrellLab/sequence_handling/wiki/Realigner_Target_Creator) to prepare your BAM files for [ANGSD-wrapper](https://github.com/mojaveazure/angsd-wrapper). To learn more about using your finished BAM files to compute population genetics descriptive statistics without performing SNP calls, visit the [ANGSD-wrapper](https://github.com/mojaveazure/angsd-wrapper) Github repository.
