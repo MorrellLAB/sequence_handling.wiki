@@ -20,6 +20,8 @@ The following are a list of variables that need to be defined within [`Config`](
 | `IR_BAM_LIST` | A list of full file paths to the processed BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
 | `IR_TARGETS` | The full file path to the list of .intervals files from [Realigner_Target_Creator](https://github.com/MorrellLAB/sequence_handling/wiki/Realigner_Target_Creator). This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
 
+Note: The list of BAM files and the list of .intervals files must be in the same order to ensure proper realignment. If both lists are generated using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh) then they will be in the same order.
+
 ### Output
 
 Indel_Realigner generates a realigned BAM file for each sample. The finished BAM files can be found at
