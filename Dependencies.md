@@ -10,7 +10,7 @@
 | [GNU Parallel](http://www.gnu.org/software/parallel/) | 20160822 | Quality_Assessment, Adapter_Trimming, Quality_Trimming, SAM_Processing (SAMtools), Coverage_Mapping, Create_HC_Subset, Variant_Recalibrator, Variant_Analysis |
 | [Java](https://www.java.com/en/) | 1.8 | SAM_Processing (Picard), Haplotype_Caller, Genotype_GVCFs, Variant_Recalibrator |
 | [molpopgen](https://github.com/molpopgen/analysis) | Commit [`b5ee78e`](https://github.com/molpopgen/analysis/commit/b5ee78e8c9276273ccaba08e2d931e4b95b39834) | Variant_Analysis |
-| [Picard](http://broadinstitute.github.io/picard/) | 2.9.0 | SAM_Processing (Picard)|
+| [Picard](http://broadinstitute.github.io/picard/) | 2.9.0 | SAM_Processing (Picard), all GATK handlers (only if the reference is missing a dictionary file) |
 | [Portable Batch System (PBS)](http://www.pbsworks.com/) | 4.2.9 | All Handlers|
 | [Python](https://www.python.org/) | 3.6.1 | Create_HC_Subset, Variant_Recalibrator, Variant_Filtering, Variant_Analysis |
 | [R](http://cran.r-project.org/) | 3.3.1 | Quality_Trimming, Coverage_Mapping, Create_HC_Subset, Variant_Filtering |
