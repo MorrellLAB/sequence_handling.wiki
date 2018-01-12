@@ -1,6 +1,6 @@
 ### Basic Usage
 
-The Realigner_Target_Creator handler uses the [Genome Analysis Toolkit (GATK)](https://software.broadinstitute.org/gatk/) to create an intervals file to be used with [Indel_Realigner](https://github.com/MorrellLAB/sequence_handling/wiki/Indel_Realigner).  
+The Realigner_Target_Creator handler uses the [Genome Analysis Toolkit (GATK)](https://software.broadinstitute.org/gatk/) to create .intervals files to be used with [Indel_Realigner](https://github.com/MorrellLAB/sequence_handling/wiki/Indel_Realigner).  
 
 To run Realigner_Target_Creator, all common variables and handler-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/config). Once the variables have been defined, Realigner_Target_Creator can be submitted to a job scheduler with the following command (assuming that you are in the directory containing `sequence_handling`):
 
@@ -21,10 +21,10 @@ The following are a list of variables that need to be defined within [`Config`](
 
 ### Output
 
-Realigner_Target_Creator generates a single .intervals file for the project. The interval file can be found at
+Realigner_Target_Creator generates a single .intervals file for each sample. The .intervals files can be found at
 
 ```shell
-${OUT_DIR}/Realigner_Target_Creator/${PROJECT}.intervals
+${OUT_DIR}/Realigner_Target_Creator
 ```
 
 No changes are made to the input BAM files for this handler.
