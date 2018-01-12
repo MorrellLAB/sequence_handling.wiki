@@ -115,7 +115,9 @@ Note: If using SAMtools to process the SAM files (`METHOD=samtools`), then the l
 | -------- | -------- |
 | `IR_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=62gb,nodes=1:ppn=24,walltime=96:00:00"`. |
 | `IR_BAM_LIST` | A list of full file paths to the processed BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
-| `IR_TARGETS` | The full file path to the .intervals file from [Realigner_Target_Creator](https://github.com/MorrellLAB/sequence_handling/wiki/Realigner_Target_Creator). |
+| `IR_TARGETS` | The full file path to the list of .intervals files from [Realigner_Target_Creator](https://github.com/MorrellLAB/sequence_handling/wiki/Realigner_Target_Creator). This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
+
+Note: The list of BAM files and the list of .intervals files must be in the same order to ensure proper realignment. If both lists are generated using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh) then they will be in the same order.
 
 ### [Haplotype_Caller](https://github.com/MorrellLab/sequence_handling/wiki/Haplotype_Caller)
 
