@@ -1,6 +1,6 @@
 ### Basic Usage
 
-The SAM_Processing handler sorts, de-duplicates, and adds read groups to the SAM files produced from [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping.sh) to create finished BAM files. This script utilizes [Picard](http://broadinstitute.github.io/picard/) or [SAMTools](http://www.htslib.org/) (user choice) to carry out the processing of the SAM files. In addition, it creates before and after statistics using the `flagstat` function of [SAMTools](http://www.htslib.org/). 
+The SAM_Processing handler sorts, de-duplicates, and adds read groups to the SAM files produced from [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping.sh) to create finished BAM files. This script utilizes [Picard](http://broadinstitute.github.io/picard/) or [SAMTools](http://www.htslib.org/) (user choice) to carry out the processing of the SAM files. In addition, it creates mapping statistics using the `flagstat` function of [SAMTools](http://www.htslib.org/). 
 
 To run SAM_Processing, all common variables and handler-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/config). Once the variables have been defined, SAM_Processing can be submitted to a job scheduler with the following command (assuming that you are in the directory containing `sequence_handling`):
 
@@ -34,14 +34,14 @@ ${OUT_DIR}/SAM_Processing/${METHOD}/${SAMPLE}.bam
 
 where `${OUT_DIR}` and `${PROJECT}` are specified in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration) and `${METHOD}` is either SAMtools or Picard. 
 
-Metrics about the input SAM files, output BAM files, and deduplication step can be found under the Statistics directory. Intermediate files should have been deleted to save space, but the empty directory that they were stored in may still exist.
+Metrics about the finished BAM files, including percent mapped and percent paired, can be found under the Statistics directory. Intermediate files should have been deleted to save space, but the empty directory that they were stored in may still exist.
 
 ```shell
-${OUT_DIR}/SAM_Processing/${METHOD}/Statistics
+${OUT_DIR}/SAM_Processing/${METHOD}/Statistics/${PROJECT}_mapping_statistics.txt
 ${OUT_DIR}/SAM_Processing/${METHOD}/Intermediates
 ```
 
-Note that a list of finished BAM files is **not** generated from SAM_Processing. However, [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh) can be used to make one.
+Note that a list of finished BAM files is **not** generated from SAM_Processing with Picard. However, [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh) can be used to make one.
 
 For processing with SAMtools (not Picard), a reference genome is necessary. If your reference genome is not indexed, SAM_Processing generates an index file for the reference genome in the same directory as the reference genome. Please make sure you have write permissions for said directory. After indexing, SAM_Processing will exit, so you will need to run SAM_Processing again to process SAM files.
 
