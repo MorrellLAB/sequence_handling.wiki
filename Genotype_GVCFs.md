@@ -35,6 +35,6 @@ A list of files is **not** generated from Genotype_GVCFs. However, you can gener
 
 ### Dependencies
 
-Genotype_GVCFs depends on [GATK](https://software.broadinstitute.org/gatk/) for generating the VCFs. In addition, [PBS](http://www.pbsworks.com/) is required for basic operation. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
+Genotype_GVCFs depends on [GATK](https://software.broadinstitute.org/gatk/) for generating the VCFs. In addition, [PBS](http://www.pbsworks.com/) is required for basic operation. If the reference dictionary needs to be generated, Genotype_GVCFs also depends on [Picard](http://broadinstitute.github.io/picard/). Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
 
 #### Next: [Create_HC_Subset](https://github.com/MorrellLAB/sequence_handling/wiki/Create_HC_Subset)
