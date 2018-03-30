@@ -7,7 +7,6 @@ These are parameters that are used by multiple handlers.
 
 | Variable | Function | Handlers |
 | -------------- | ------- | ---------- |
-| `RAW_SAMPLES` | The list of raw samples to be processed, which can be generated using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). This should be a plain text file with one file path per line. | Quality_Assessment, Adapter_Trimming |
 | `OUT_DIR` | The output directory for all results and intermediate files. Final directory structure will look like `${OUT_DIR}/Name_of_Handler`. | All |
 | `PROJECT` | A name for the current project. This is used to name the batch submissions. | All |
 | `EMAIL` | An email address used to receive notifications when a batch submission begins execution, finishes, or is canceled. | All |
@@ -21,14 +20,15 @@ These are parameters that are used by multiple handlers.
 | Variable | Function |
 | -------- | -------- |
 | `QA_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=1gb,nodes=1:ppn=4,walltime=6:00:00"`. |
+| `QA_SAMPLES` | The list of FastQ, SAM, or BAM samples to be processed, which can be generated using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). This should be a plain text file with one file path per line. |
 | `TARGET` | The size of the region that was sequenced in base pairs. For whole-genome sequencing, this is the genome size. For exome capture, this is the size of the capture region. If you do not have this information, put "NA". |
-| `ALTERNATE_SAMPLES` | Provide an alternate list of FastQ, SAM, or BAM files to be used, rather than `RAW_SAMPLES`. This is only used if you're running Quality_Assessment after another handler call and don't want to run Quality_Assessment on your raw samples. If running Quality_Assessment on raw samples, leave `ALTERNATE_SAMPLES` blank. |
 
 ### [Adapter_Trimming](https://github.com/MorrellLab/sequence_handling/wiki/Adapter_Trimming)
 
 | Variable | Function |
 | -------- | -------- |
 | `AT_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=1gb,nodes=1:ppn=4,walltime=10:00:00"`. |
+| `RAW_SAMPLES` | The list of raw samples to be processed, which can be generated using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). This should be a plain text file with one file path per line. |
 | `FORWARD_NAMING` | Shared suffix for forward reads. Example: If your files are named `sample1_R1.fastq` and `sample2_R1.fastq`, then `FORWARD_NAMING=_R1.fastq` |
 | `REVERSE_NAMING` | Shared suffix for reverse reads. Example: If your files are named `sample1_R2.fastq` and `sample2_R2.fastq`, then `REVERSE_NAMING=_R2.fastq` |
 | `ADAPTERS` | A plain text or FastA file with the adapter sequences. These sequences will depend on the technology and platform used for sequencing, but most common adapters for various platforms can be found online. |
@@ -106,14 +106,14 @@ Note: If using SAMtools to process the SAM files (`METHOD=samtools`), then the l
 
 | Variable | Function |
 | -------- | -------- |
-| `RTC_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=62gb,nodes=1:ppn=24,walltime=48:00:00"`. |
+| `RTC_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=16,walltime=24:00:00"`. |
 | `RTC_BAM_LIST` | A list of full file paths to the processed BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
 
 ### [Indel_Realigner](https://github.com/MorrellLab/sequence_handling/wiki/Indel_Realigner)
 
 | Variable | Function |
 | -------- | -------- |
-| `IR_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=62gb,nodes=1:ppn=24,walltime=96:00:00"`. |
+| `IR_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=16,walltime=24:00:00"`. |
 | `IR_BAM_LIST` | A list of full file paths to the processed BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
 | `IR_TARGETS` | The full file path to the list of .intervals files from [Realigner_Target_Creator](https://github.com/MorrellLAB/sequence_handling/wiki/Realigner_Target_Creator). This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
 | `LOD_THRESHOLD` | The LOD threshold above which the cleaner will clean. GATK default: 5.0, Barley: 3.0 |
@@ -129,6 +129,7 @@ Note: The list of BAM files and the list of .intervals files must be in the same
 | `HC_QUEUE` | The specific queue where the job will be submitted. Attempting to run sequence_handling while on a different server than the one specified will create an error message. Choose from: `"lab"`, `"mesabi"`, `"ram256g"`, or other queues shown [here](https://www.msi.umn.edu/queues). Recommended queue is `"ram256g"`. |
 | `FINISHED_BAM_LIST` | A list of full file paths to the finished BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
 | `THETA` | The nucleotide diversity per base pair (Watterson's theta). This varies per species. For barley: 0.008 For soybean: 0.001 |
+| `FIX_QUALITY_SCORES` | Do the quality scores need to be adjusted? Default: false. Change to true only if you get errors from GATK like: "<Sample> appears to be using the wrong encoding for quality scores: we encountered an extremely high quality score" |
 
 ### [Genotype_GVCFs](https://github.com/MorrellLab/sequence_handling/wiki/Genotype_GVCFs)
 
