@@ -34,6 +34,6 @@ ${OUT_DIR}/Variant_Recalibrator/${PROJECT}_recalibrated.vcf
 
 ### Dependencies
 
-Variant_Recalibrator depends on [GATK](https://software.broadinstitute.org/gatk/) for recalibrating the VCF and [VCFtools](https://vcftools.github.io/man_latest.html) for combining the chromosomal VCF parts. [Python3](https://www.python.org/), [PBS](http://www.pbsworks.com/), and [GNU Parallel](http://www.gnu.org/software/parallel/) are also required for operation. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
+Variant_Recalibrator depends on [GATK](https://software.broadinstitute.org/gatk/) for recalibrating the VCF and [VCFtools](https://vcftools.github.io/man_latest.html) for combining the chromosomal VCF parts. If the reference dictionary needs to be generated, Variant_Recalibrator also depends on [Picard](http://broadinstitute.github.io/picard/). [Python3](https://www.python.org/), [PBS](http://www.pbsworks.com/), and [GNU Parallel](http://www.gnu.org/software/parallel/) are also required for operation. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
 
 #### Next: [Variant_Filtering](https://github.com/MorrellLAB/sequence_handling/wiki/Variant_Filtering)
