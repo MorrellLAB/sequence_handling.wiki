@@ -16,7 +16,7 @@ The following are a list of variables that need to be defined within [`Config`](
 
 | Variable | Function |
 | -------- | -------- |
-| `IR_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=62gb,nodes=1:ppn=24,walltime=96:00:00"`. |
+| `IR_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=16,walltime=24:00:00"`. |
 | `IR_BAM_LIST` | A list of full file paths to the processed BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
 | `IR_TARGETS` | The full file path to the list of .intervals files from [Realigner_Target_Creator](https://github.com/MorrellLAB/sequence_handling/wiki/Realigner_Target_Creator). This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
 | `LOD_THRESHOLD` | The LOD threshold above which the cleaner will clean. GATK default: 5.0, Barley: 3.0 |
