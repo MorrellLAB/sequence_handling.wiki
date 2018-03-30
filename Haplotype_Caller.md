@@ -21,7 +21,7 @@ The following are a list of variables that need to be defined within [`Config`](
 | `HC_QUEUE` | The specific queue where the job will be submitted. Attempting to run sequence_handling while on a different server than the one specified will create an error message. Choose from: `"lab"`, `"mesabi"`, `"ram256g"`, or other queues shown [here](https://www.msi.umn.edu/queues). Recommended queue is `"ram256g"`. |
 | `FINISHED_BAM_LIST` | A list of full file paths to the finished BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
 | `THETA` | The nucleotide diversity per base pair (Watterson's theta). This varies per species. For barley: 0.008 For soybean: 0.001 |
-| `FIX_QUALITY_SCORES` | Do the quality scores need to be adjusted? Default: false. Change to true only if you get errors from GATK like: "<Sample> appears to be using the wrong encoding for quality scores: we encountered an extremely high quality score" |
+| `FIX_QUALITY_SCORES` | Do the quality scores need to be adjusted? Default: false. Change to true only if you get errors from GATK like: "Sample appears to be using the wrong encoding for quality scores: we encountered an extremely high quality score" |
 
 ### Output
 
