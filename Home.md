@@ -38,6 +38,8 @@ Please check the [dependencies page](https://github.com/MorrellLAB/sequence_hand
 
 ### Next Steps
 
+Before beginning sequence_handling, make sure that your FastQ samples have been merged (if individual samples are split across multiple files) and renamed. It will be much harder to merge and/or rename files later in the pipeline.
+
 Take a look at the [recommended workflow](https://github.com/MorrellLAB/sequence_handling/wiki/Recommended_Workflow) to familiarize yourself with the goals of this repository. To begin running the pipeline, you will need to:
 1. Install or locate the correct version of each of the [dependencies](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies). (MSI users simply need to have access to all of the required modules.)
 2. Create a list of your samples using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh).
