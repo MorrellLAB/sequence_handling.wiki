@@ -1,6 +1,6 @@
 ### Basic Usage
 
-The Create_HC_Subset handler creates a single variant call format (VCF) file that contains only the high-confidence sites for your samples. This filtering is performed in multiple steps using several different user-defined parameters and before-and-after percentile tables are generated. The steps are as follows:
+The Create_HC_Subset handler creates a single variant call format (VCF) file that contains only the high-confidence (HC) sites for your samples. This filtering is performed in multiple steps using several different user-defined parameters and before-and-after percentile tables are generated. The steps are as follows:
 
 1. The genomic part VCF files from Genotype_GVCFs are gzipped, while preserving the original files.
 2. The gzipped files are merged using [VCFtools](https://vcftools.github.io/man_latest.html) into a single VCF file.
