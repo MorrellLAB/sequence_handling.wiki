@@ -14,6 +14,7 @@
 | [Portable Batch System (PBS)](http://www.pbsworks.com/) | 4.2.9 | All Handlers|
 | [Python](https://www.python.org/) | 3.6.1 | Create_HC_Subset, Variant_Recalibrator, Variant_Filtering, Variant_Analysis |
 | [R](http://cran.r-project.org/) | 3.3.1 | Quality_Trimming, Coverage_Mapping, Create_HC_Subset, Variant_Filtering |
+| [Riss-util](http://msi-riss.readthedocs.io/en/latest/software/riss_util.html) | 1.0 | Quality_Assessment |
 | [SAMTools](http://www.htslib.org/) | 1.3.1 | SAM_Processing (SAMtools and Picard) |
 | [Scythe](https://github.com/vsbuffalo/scythe) | Commit [`20d3cff`](https://github.com/vsbuffalo/scythe/commit/20d3cff7d7f483bd779aff75f861e93708c0a2b5) | Adapter_Trimming |
 | [Seqqs](https://github.com/vsbuffalo/seqqs) | Commit [`3d05375`](https://github.com/vsbuffalo/seqqs/commit/3d05375004c26c29b15e390c7cd904da8dc3d78c) | Quality_Trimming |
