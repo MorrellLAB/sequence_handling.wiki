@@ -22,6 +22,7 @@ The following are a list of variables that need to be defined within [`Config`](
 | `REF_DICT` | The reference dictionary, which should end in `.dict`. |
 | `NUM_CHR` | The number of chromosomes or chromosome parts the reference has. It is an integer value which varies per species. For barley: 15 (7*2 chromosome parts + chrUn) For soybean: 20 (this excludes scaffolds) |
 | `PLOIDY` | The sample ploidy. Highly inbred samples (most barleys) will have a ploidy of 1. |
+| `CUSTOM_INTERVALS` | Leave blank if you do not wish to call SNPs on non-chromosomal sequence. The full file path to a list of the names of any and all scaffolds or parts of the reference not covered by the chromosomes above. It should be a file ending in .intervals containing one scaffold name per line. SAMtools style intervals are also acceptable, one per line (ex: chr1:100-200). |
 
 ### Output
 
