@@ -21,6 +21,8 @@ The following are a list of variables that need to be defined within [`Config`](
 | `HC_QUEUE` | The specific queue where the job will be submitted. Attempting to run sequence_handling while on a different server than the one specified will create an error message. Choose from: `"lab"`, `"mesabi"`, `"ram256g"`, or other queues shown [here](https://www.msi.umn.edu/queues). Recommended queue is `"ram256g"`. |
 | `FINISHED_BAM_LIST` | A list of full file paths to the finished BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
 | `THETA` | The nucleotide diversity per base pair (Watterson's theta). This varies per species. For barley: 0.008 For soybean: 0.001 |
+| `DO_NOT_TRIM_ACTIVE_REGIONS` | If true, GATK will not trim down the active region from the full region (active + extension) to just the active interval for genotyping. Helps prevent false negative calls at the cost of more runtime and memory. |
+| `FORCE_ACTIVE` | If true, all bases will be considered active regions. Helps prevent false negative calls at the cost of more runtime and memory. |
 
 ### Output
 
