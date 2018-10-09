@@ -1,6 +1,6 @@
 ### Basic Usage
 
-The Adapter_Trimming handler trims junk adapter sequences off of sample reads. This script utilizes [Scythe](https://github.com/vsbuffalo/scythe), which can be run on paired-end or single-end data. Adapter_Trimming takes FastQ, FastA, or gzipped FastQ/FastA files as input and returns gzipped FastQ or FastA files. [Scythe](https://github.com/vsbuffalo/scythe) uses a Bayesian model with a prior contaminant estimate instead of a fixed number of mismatches. For more information, please read the [Scythe documentation](https://github.com/vsbuffalo/scythe). 
+The Adapter_Trimming handler trims junk adapter sequences off of sample reads. This script utilizes [Scythe](https://github.com/vsbuffalo/scythe), which can be run on paired-end or single-end data. Adapter_Trimming takes FastQ or gzipped FastQ files as input and returns gzipped FastQ files. [Scythe](https://github.com/vsbuffalo/scythe) uses a Bayesian model with a prior contaminant estimate instead of a fixed number of mismatches. For more information, please read the [Scythe documentation](https://github.com/vsbuffalo/scythe). 
 
 To run Adapter_Trimming, all common and handler-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration). Once the variables have been defined, Adapter_Trimming can be submitted to a job scheduler with the following command (assuming that you are in the directory containing `sequence_handling`):
 
@@ -45,6 +45,6 @@ After running Adapter_Trimming, there are three options for further processing.
 
 ### Dependencies
 
-Adapter_Trimming depends on [Scythe](https://github.com/vsbuffalo/scythe) to perform the trimming. Furthermore, [PBS](http://www.pbsworks.com/) and [GNU Parallel](http://www.gnu.org/software/parallel/) are required for operation. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
+Adapter_Trimming depends on [Scythe](https://github.com/vsbuffalo/scythe) to perform the trimming. Furthermore, [PBS](http://www.pbsworks.com/) is required for operation. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
 
 #### Next: [Quality_Assessment](https://github.com/MorrellLAB/sequence_handling/wiki/Quality_Assessment) or [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/read_mapping)
