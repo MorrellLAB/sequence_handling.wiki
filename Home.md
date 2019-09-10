@@ -44,3 +44,5 @@ Take a look at the [recommended workflow](https://github.com/MorrellLAB/sequence
 1. Install or locate the correct version of each of the [dependencies](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies). (MSI users simply need to have access to all of the required modules.)
 2. Create a list of your samples using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh).
 3. Fill out a [configuration](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration) file for your project.
+
+For the latest updates and to chat with our team, please join our [Slack workspace: sequencehandling.slack.com](https://join.slack.com/t/sequencehandling/shared_invite/enQtNzQxNTc3NDE2NDUwLTlhYmFkOTM1NWQ1YjBjOGY5MmFlMmQ5MDVlNmM4NThhZjEzNzdkZjg1YWFlYjA1NTNmMTgwMjQ2YjY1NGE1ZDc).
