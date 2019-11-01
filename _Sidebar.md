@@ -13,11 +13,12 @@
  - [4. SAM Processing](https://github.com/MorrellLAB/sequence_handling/wiki/SAM_Processing)
  - [5. Coverage Mapping](https://github.com/MorrellLab/sequence_handling/wiki/Coverage_Mapping)
  - [6. Haplotype Caller](https://github.com/MorrellLab/sequence_handling/wiki/Haplotype_Caller)
- - [7. Genotype GVCFs](https://github.com/MorrellLab/sequence_handling/wiki/Genotype_GVCFs)
- - [8. Create HC Subset](https://github.com/MorrellLab/sequence_handling/wiki/Create_HC_Subset)
- - [9. Variant Recalibrator](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Recalibrator)
- - [10. Variant Filtering](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Filtering)
- - [11. Variant Analysis](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Analysis)
+ - [7. GenomicsDBImport](https://github.com/MorrellLAB/sequence_handling/wiki/Genomics_DB_Import)
+ - [8. Genotype GVCFs](https://github.com/MorrellLab/sequence_handling/wiki/Genotype_GVCFs)
+ - [9. Create HC Subset](https://github.com/MorrellLab/sequence_handling/wiki/Create_HC_Subset)
+ - [10. Variant Recalibrator](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Recalibrator)
+ - [11. Variant Filtering](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Filtering)
+ - [12. Variant Analysis](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Analysis)
 
 ## Other Handlers
  - [Quality Trimming](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Trimming)
