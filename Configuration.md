@@ -103,25 +103,6 @@ Note: If using SAMtools to process the SAM files (`METHOD=samtools`), then the l
 | `BAM_LIST` | A list of full file paths to the finished BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
 | `REGIONS_FILE` | A list of regions over which coverage should be calculated, in BED format, specific to the reference genome that was used in [Read_Mapping](https://github.com/MorrellLAB/sequence_handling/wiki/Read_Mapping). This is used for exome capture data. For whole-genome sequencing, leave this variable blank. |
 
-### [Realigner_Target_Creator](https://github.com/MorrellLab/sequence_handling/wiki/Realigner_Target_Creator)
-
-| Variable | Function |
-| -------- | -------- |
-| `RTC_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=16,walltime=24:00:00"`. |
-| `RTC_BAM_LIST` | A list of full file paths to the processed BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
-
-### [Indel_Realigner](https://github.com/MorrellLab/sequence_handling/wiki/Indel_Realigner)
-
-| Variable | Function |
-| -------- | -------- |
-| `IR_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=16,walltime=24:00:00"`. |
-| `IR_BAM_LIST` | A list of full file paths to the processed BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
-| `IR_TARGETS` | The full file path to the list of .intervals files from [Realigner_Target_Creator](https://github.com/MorrellLAB/sequence_handling/wiki/Realigner_Target_Creator). This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
-| `LOD_THRESHOLD` | The LOD threshold above which the cleaner will clean. GATK default: 5.0, Barley: 3.0 |
-| `ENTROPY_THRESHOLD` | The percentage of mismatches at a locus to be considered having high entropy (0.0 < entropy <= 1.0). GATK default: 0.15, Barley: 0.10 |
-
-Note: The list of BAM files and the list of .intervals files must be in the same order to ensure proper realignment. If both lists are generated using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh) then they will be in the same order.
-
 ### [Haplotype_Caller](https://github.com/MorrellLab/sequence_handling/wiki/Haplotype_Caller)
 
 | Variable | Function |
@@ -192,6 +173,29 @@ Note: The list of BAM files and the list of .intervals files must be in the same
 | -------- | -------- |
 | `VA_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=16,walltime=24:00:00"`. |
 | `VA_VCF` | The full file path to the VCF file to be analyzed. |
+
+## Indel Realignment Pipeline
+
+Indel realignment steps are in a separate config called [`Config_Indel_Realign`](https://github.com/MorrellLAB/sequence_handling/blob/master/Config_Indel_Realign). The reason is this step is only necessary for other downstream analyses that require BAM files and is not recommended as part of the GATK best practices pipeline for variant calling. In addition, GATK 4 has removed indel realignment functionality completely, meaning indel realignment is only available in GATK v3.8 or earlier. To allow users to perform indel realignment with GATK 3.8 and SNP call with GATK 4, the Realigner_Target_Creator and Indel_Realigner handlers are no separated.
+
+### [Realigner_Target_Creator](https://github.com/MorrellLab/sequence_handling/wiki/Realigner_Target_Creator)
+
+| Variable | Function |
+| -------- | -------- |
+| `RTC_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=16,walltime=24:00:00"`. |
+| `RTC_BAM_LIST` | A list of full file paths to the processed BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
+
+### [Indel_Realigner](https://github.com/MorrellLab/sequence_handling/wiki/Indel_Realigner)
+
+| Variable | Function |
+| -------- | -------- |
+| `IR_QSUB` | QSub settings for batch submission. Recommended settings are `"mem=22gb,nodes=1:ppn=16,walltime=24:00:00"`. |
+| `IR_BAM_LIST` | A list of full file paths to the processed BAM files. This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
+| `IR_TARGETS` | The full file path to the list of .intervals files from [Realigner_Target_Creator](https://github.com/MorrellLAB/sequence_handling/wiki/Realigner_Target_Creator). This can be generated with [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh). |
+| `LOD_THRESHOLD` | The LOD threshold above which the cleaner will clean. GATK default: 5.0, Barley: 3.0 |
+| `ENTROPY_THRESHOLD` | The percentage of mismatches at a locus to be considered having high entropy (0.0 < entropy <= 1.0). GATK default: 0.15, Barley: 0.10 |
+
+Note: The list of BAM files and the list of .intervals files must be in the same order to ensure proper realignment. If both lists are generated using [`sample_list_generator.sh`](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh) then they will be in the same order.
 
 ### [Dependencies](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies)
 
