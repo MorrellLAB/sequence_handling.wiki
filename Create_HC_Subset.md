@@ -3,7 +3,7 @@
 The Create_HC_Subset handler creates a single variant call format (VCF) file that contains only the high-confidence (HC) sites for your samples. This filtering is performed in multiple steps using several different user-defined parameters and before-and-after percentile tables are generated. The steps are as follows:
 
 1. The genomic part VCF files from Genotype_GVCFs are gzipped, while preserving the original files.
-2. The gzipped files are merged using [VCFtools](https://vcftools.github.io/man_latest.html) into a single VCF file.
+2. The gzipped files are concatenated using [bcftools](http://samtools.github.io/bcftools/bcftools.html) into a single VCF file.
 3. If the data is exome capture, the sites outside the exome capture region are filtered out using [vcflib](https://github.com/vcflib/vcflib). If not, then nothing happens.
 4. Insertions and deletions (indels) are filtered out using [VCFtools](https://vcftools.github.io/man_latest.html).
 5. Percentile tables of DP per sample and GQ are generated for the "raw" VCF file.
