@@ -1,21 +1,54 @@
-### Basic Usage
+## Basic Usage
 
-The Create_HC_Subset handler creates a single variant call format (VCF) file that contains only the high-confidence (HC) sites for your samples. This filtering is performed in multiple steps using several different user-defined parameters and before-and-after percentile tables are generated. The steps are as follows:
+The Create_HC_Subset handler creates a single variant call format (VCF) file that contains only the high-confidence (HC) sites for your samples. This filtering is performed in multiple steps using several different user-defined parameters and before-and-after percentile tables are generated. The process below can be run as many times as necessary to identify a set of suitable high confidence variants, just re-run this handler. For each step, if there are differences between handling VCFs called using GATK 3.8 vs. GATK 4, those will be noted accordingly. The steps are as follows:
 
-1. The genomic part VCF files from Genotype_GVCFs are gzipped, while preserving the original files.
-2. The gzipped files are concatenated using [bcftools](http://samtools.github.io/bcftools/bcftools.html) into a single VCF file.
-3. If the data is exome capture, the sites outside the exome capture region are filtered out using [vcflib](https://github.com/vcflib/vcflib). If not, then nothing happens.
-4. Insertions and deletions (indels) are filtered out using [VCFtools](https://vcftools.github.io/man_latest.html).
-5. Percentile tables of DP per sample and GQ are generated for the "raw" VCF file.
-6. A custom python3 script is run to filter out low-confidence sites based on the user parameters defined in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/configuration).
-7. Percentile tables of DP per sample and GQ are generated for the filtered VCF file.
-8. If the organism is barley, the parts positions are converted into pseudomolecular positions using a custom python3 script. If not, then nothing happens.
+### Step 1: File preparation
 
-In step six, the filtering script does the following, based on the user parameters defined in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/configuration):
+GATK 4: VCF files output from Genotype_GVCFs will likely be split into multiple parts (regions). First, concatenate these split VCFs into a single raw vcf file using [bcftools](http://samtools.github.io/bcftools/bcftools.html). Since this step only needs to be run once and is time-consuming for large datasets, the handler checks if this file already exists and proceeds to the next step if it does exist.
+
+GATK 3: 
+
+- The genomic part VCF files from Genotype_GVCFs are gzipped, while preserving the original files.
+- The gzipped files are concatenated using [bcftools](http://samtools.github.io/bcftools/bcftools.html) into a single VCF file.
+- If the data is exome capture, the sites outside the exome capture region are filtered out using [vcflib](https://github.com/vcflib/vcflib). If not, then nothing happens.
+
+### Step 2: Filter indels
+
+Insertions and deletions (indels) are filtered out using [VCFtools](https://vcftools.github.io/man_latest.html).
+
+### Step 3: Percentile tables for raw VCF file
+
+Percentile tables of DP per sample and GQ are generated for the "raw" VCF file. Again, this only needs to be run once and the handler checks if the file exists already.
+
+### Step 4: Filter low-confidence sites
+
+A custom python3 script is run to filter out low-confidence sites based on the user parameters defined in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/configuration).
+
+The filtering script does the following, based on the user parameters defined in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/configuration):
  * Filters out indels and sites with more than two alleles
  * If the quality score is missing or the site quality score is too low, filters out the site
  * If too many samples are heterozygous, filters out the site 
  * If too many samples are "bad" (missing, low quality, or low depth), filters out the site
+
+### Step 5: Percentile tables for filtered VCF file.
+
+Percentile tables of DP per sample and GQ are generated for the filtered VCF file.
+
+### Step 6: Barley specific parts to pseudomolecular positions conversion
+
+If the organism is barley, the parts positions are converted into pseudomolecular positions using a custom python3 script. If not, then nothing happens.
+
+### Step 7: Remove sites that aren't polymorphic
+
+Use vcftools to remove sites that aren't polymorphic (minor allele count of 0).
+
+## Additional VCF exploration tools (optional)
+
+If you would like to explore your VCF files to help decide which filtering criteria to use, we have a Jupyter Notebook template that can be modified for this purpose. It is located in the `HelperScripts` subdirectory and is called [`VCF_Exploration_and_Filtering_Notebook.ipynb`](https://github.com/MorrellLAB/sequence_handling/blob/master/HelperScripts/VCF_Exploration_and_Filtering_Notebook.ipynb). If you decide it is appropriate for your application, you can also use the notebook to filter your VCF in place of Create_HC_Subset.
+
+The [`VCF_Exploration_and_Filtering_Notebook.ipynb`](https://github.com/MorrellLAB/sequence_handling/blob/master/HelperScripts/VCF_Exploration_and_Filtering_Notebook.ipynb) requires your VCF file be in hdf5 format. In `HelperScripts` there is a set of scripts you can use to do this VCF to hdf5 format conversion. If you have a small VCF file, you can directly run the [`vcf_to_h5.py`](https://github.com/MorrellLAB/sequence_handling/blob/master/HelperScripts/vcf_to_h5.py) script interactively. If you need longer runtimes, the [`run_vcf_to_h5.sh`](https://github.com/MorrellLAB/sequence_handling/blob/master/HelperScripts/run_vcf_to_h5.sh) script calls on the `vcf_to_h5.py` script and can be submitted as a job to run on MSI.
+
+## Run Handler
 
 To run Create_HC_Subset, all common variables and handler-specific variables must be defined within the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/config). Once the variables have been defined, Create_HC_Subset can be submitted to a job scheduler with the following command (assuming that you are in the directory containing `sequence_handling`):
 
