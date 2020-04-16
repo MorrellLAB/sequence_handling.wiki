@@ -2,7 +2,7 @@
 
 The Create_HC_Subset handler creates a single variant call format (VCF) file that contains only the high-confidence (HC) sites for your samples. This filtering is performed in multiple steps using several different user-defined parameters and before-and-after percentile tables are generated. The process below can be run as many times as necessary to identify a set of suitable high confidence variants, just re-run this handler. For each step, if there are differences between handling VCFs called using GATK 3.8 vs. GATK 4, those will be noted accordingly. The steps are as follows:
 
-### Step 1: File preparation
+#### Step 1: File preparation
 
 GATK 4: VCF files output from Genotype_GVCFs will likely be split into multiple parts (regions). First, concatenate these split VCFs into a single raw vcf file using [bcftools](http://samtools.github.io/bcftools/bcftools.html). Since this step only needs to be run once and is time-consuming for large datasets, the handler checks if this file already exists and proceeds to the next step if it does exist.
 
@@ -12,15 +12,15 @@ GATK 3:
 - The gzipped files are concatenated using [bcftools](http://samtools.github.io/bcftools/bcftools.html) into a single VCF file.
 - If the data is exome capture, the sites outside the exome capture region are filtered out using [vcflib](https://github.com/vcflib/vcflib). If not, then nothing happens.
 
-### Step 2: Filter indels
+#### Step 2: Filter indels
 
 Insertions and deletions (indels) are filtered out using [VCFtools](https://vcftools.github.io/man_latest.html).
 
-### Step 3: Percentile tables for raw VCF file
+#### Step 3: Percentile tables for raw VCF file
 
 Percentile tables of DP per sample and GQ are generated for the "raw" VCF file. Again, this only needs to be run once and the handler checks if the file exists already.
 
-### Step 4: Filter low-confidence sites
+#### Step 4: Filter low-confidence sites
 
 A custom python3 script is run to filter out low-confidence sites based on the user parameters defined in the [configuration file](https://github.com/MorrellLAB/sequence_handling/wiki/configuration).
 
@@ -30,15 +30,15 @@ The filtering script does the following, based on the user parameters defined in
  * If too many samples are heterozygous, filters out the site 
  * If too many samples are "bad" (missing, low quality, or low depth), filters out the site
 
-### Step 5: Percentile tables for filtered VCF file.
+#### Step 5: Percentile tables for filtered VCF file.
 
 Percentile tables of DP per sample and GQ are generated for the filtered VCF file.
 
-### Step 6: Barley specific parts to pseudomolecular positions conversion
+#### Step 6: Barley specific parts to pseudomolecular positions conversion
 
 If the organism is barley, the parts positions are converted into pseudomolecular positions using a custom python3 script. If not, then nothing happens.
 
-### Step 7: Remove sites that aren't polymorphic
+#### Step 7: Remove sites that aren't polymorphic
 
 Use vcftools to remove sites that aren't polymorphic (minor allele count of 0).
 
