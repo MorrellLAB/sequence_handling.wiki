@@ -4,7 +4,7 @@ The Create_HC_Subset handler creates a single variant call format (VCF) file tha
 
 #### Step 1: File preparation
 
-GATK 4: VCF files output from Genotype_GVCFs will likely be split into multiple parts (regions). First, concatenate these split VCFs into a single raw vcf file using [bcftools](http://samtools.github.io/bcftools/bcftools.html). Since this step only needs to be run once and is time-consuming for large datasets, the handler checks if this file already exists and proceeds to the next step if it does exist. Note: the handler only checks if the filename exists, so if you have a truncated file please delete it before re-running the handler.
+GATK 4: VCF files output from Genotype_GVCFs will likely be split into multiple parts (regions). First, concatenate these split VCFs into a single raw vcf file using [bcftools](http://samtools.github.io/bcftools/bcftools.html). Since this step only needs to be run once and is time-consuming for large datasets, the handler checks if this file already exists and proceeds to the next step if it does exist. **Note:** the handler only checks if the filename exists, so if you have a truncated file please delete it before re-running the handler.
 
 GATK 3: 
 
