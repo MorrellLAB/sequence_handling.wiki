@@ -14,7 +14,7 @@ GATK 3:
 
 #### Step 2: Filter indels
 
-Insertions and deletions (indels) are filtered out using [VCFtools](https://vcftools.github.io/man_latest.html). This step also only needs to be run once and is time-consuming for large datasets. The handler will check if this file already exists and proceed to the next step if it exists.
+Insertions and deletions (indels) are filtered out using [VCFtools](https://vcftools.github.io/man_latest.html). This step also only needs to be run once and is time-consuming for large datasets. The handler checks if the concatenated VCF file output from step 1 is larger than 200GB. If the concatenated VCF file is <200GB, the handler uses the concatenated raw VCF file output from step 1. If the concatenated VCF is >200GB, the handler works with the list of split vcf files specified in the config and runs the indel filtering in parallel. Afterward, the handler checks that all split vcf files have been processed and concatenates the `*_no_indels.recode.vcf` files into one file. Upon re-running the handler, the handler will check if this file already exists and proceed to the next step if it exists. If the file does not exist, the handler will generate this file.
 
 #### Step 3: Percentile tables for raw VCF file
 
