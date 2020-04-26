@@ -83,6 +83,16 @@ ${OUT_DIR}/Create_HC_Subset/${PROJECT}_high_confidence_subset.vcf
 
 ### Dependencies
 
-Create_HC_Subset depends on [VCFtools](https://vcftools.github.io/man_latest.html) and [vcflib](https://github.com/vcflib/vcflib) for manipulating the VCF file. Create_HC_Subset also calls on helper scripts that require [R](https://www.r-project.org/), [GNU Parallel](http://www.gnu.org/software/parallel/), and [Python3](https://www.python.org/). In addition, [PBS](http://www.pbsworks.com/) is required for basic operation. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
+Create_HC_Subset depends on the tools listed below. This handler also calls on helper scripts that require some additional dependencies below:
+
+| Dependency | Version | Use |
+| ---------- | ------- | --- |
+| [VCFtools](https://vcftools.github.io/man_latest.html) | 0.1.14 | Manipulating the VCF file |
+| [vcflib](https://github.com/vcflib/vcflib) | 1.0.0_rc2 | Manipulating the VCF file |
+| [R](https://www.r-project.org/) and package [bigmemory](https://cran.r-project.org/web/packages/bigmemory/) | 3.6.3 | Helper script `percentiles.R` |
+| [GNU Parallel](http://www.gnu.org/software/parallel/) | 20190122 | Parallel processing of parts of handler |
+| [Python3](https://www.python.org/) | 3.7.1 | Manipulating intermediate files |
+
+In addition, [PBS](http://www.pbsworks.com/) is required for basic operation. Please check the [dependencies page](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies) to ensure that you are using the required version of each dependency.
 
 #### Next: [Variant_Recalibrator](https://github.com/MorrellLAB/sequence_handling/wiki/Variant_Recalibrator)
