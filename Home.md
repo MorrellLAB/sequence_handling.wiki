@@ -1,5 +1,12 @@
 # Getting Started
 
+Navigating the sections
+- [Installation](#installation)
+- [Computational Requirements](#computational-requirements)
+- [Dependency Requirements](#dependency-requirements)
+- [Next Steps](#next-steps)
+- [Additional Resources](#additional-resources)
+
 ### Installation
 
 This repository contains scripts, called handlers, that automate the process of converting raw FASTQ sequences into BAM files, and finally to a finished VCF file.
@@ -46,3 +53,7 @@ Take a look at the [recommended workflow](https://github.com/MorrellLAB/sequence
 3. Fill out a [configuration](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration) file for your project.
 
 For the latest updates and to chat with our team, please join our [Slack workspace: sequencehandling.slack.com](https://join.slack.com/t/sequencehandling/shared_invite/enQtNzQxNTc3NDE2NDUwLTlhYmFkOTM1NWQ1YjBjOGY5MmFlMmQ5MDVlNmM4NThhZjEzNzdkZjg1YWFlYjA1NTNmMTgwMjQ2YjY1NGE1ZDc).
+
+### Additional Resources
+
+For slides from a Does[0]Compute? discussion on validating files at each step in a sequencing pipeline and some of the commands/tools you may want to use, go [here](https://github.com/MorrellLAB/DoesNaughtCompute/blob/master/Past_sessions/DNC_Validating_Files.pdf).
