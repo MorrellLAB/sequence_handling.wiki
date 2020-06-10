@@ -34,11 +34,13 @@ The filtering script does the following, based on the user parameters defined in
 
 Percentile tables of DP per sample and GQ are generated for the filtered VCF file.
 
-#### Step 6: Barley specific parts to pseudomolecular positions conversion
+#### GATK 3 specific step: Barley specific parts to pseudomolecular positions conversion
 
 If the organism is barley, the parts positions are converted into pseudomolecular positions using a custom python3 script. If not, then nothing happens.
 
-#### Step 7: Remove sites that aren't polymorphic
+Note: This step is not part of the GATK 4 Create_HC_Subset because it is not necessary.
+
+#### Step 6: Remove sites that aren't polymorphic
 
 Use vcftools to remove sites that aren't polymorphic (minor allele count of 0).
 
