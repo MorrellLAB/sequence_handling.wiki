@@ -12,7 +12,7 @@ GATK 3:
 - The gzipped files are concatenated using [bcftools](http://samtools.github.io/bcftools/bcftools.html) into a single VCF file.
 - If the data is exome capture, the sites outside the exome capture region are filtered out using [vcflib](https://github.com/vcflib/vcflib). If not, then nothing happens.
 
-#### Step 2: Filter indels
+#### Step 2: Filter indels (only applies to GATK 3, in GATK 4 user will decide if they want to filter indels in the Variant_Recalibrator handler)
 
 Insertions and deletions (indels) are filtered out using [VCFtools](https://vcftools.github.io/man_latest.html). This step also only needs to be run once and is time-consuming for large datasets. The handler checks if the concatenated VCF file output from step 1 is larger than 200GB. If the concatenated VCF file is <200GB, the handler uses the concatenated raw VCF file output from step 1. If the concatenated VCF is >200GB, the handler works with the list of split vcf files specified in the config and runs the indel filtering in parallel. Afterward, the handler checks that all split vcf files have been processed and concatenates the `*_no_indels.recode.vcf` files into one file. Upon re-running the handler, the handler will check if this file already exists and proceed to the next step if it exists. If the file does not exist, the handler will generate this file.
 
