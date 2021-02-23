@@ -1,6 +1,6 @@
 ### Basic Usage
 
-The `Pre_Variant_Filtering` handler is intended to do a pre-variant filtering analysis to help users decide on cutoffs to use when filtering the VCF file. This handler graphs annotations in the VCF file (e.g., QUAL, DP, SOR, MQRankSum, etc.) and shows distributions of these VCF annotations. This handler also generates percentile tables for GQ and DP per sample. This handler is intended to be run prior to Variant_Filtering, especially if users ran the Variant_Recalibrator handler (sites that didn't pass the model are removed in this handler leaving only PASS sites).
+The `Pre_Variant_Filtering` handler is intended to do a pre-variant filtering analysis to help users decide on cutoffs to use when filtering the VCF file in the `Variant_Filtering` handler. This handler graphs annotations in the VCF file (e.g., QUAL, DP, SOR, MQRankSum, etc.) and shows distributions of these VCF annotations. This handler also generates percentile tables for GQ and DP per sample. This handler is intended to be run prior to Variant_Filtering, especially if users ran the Variant_Recalibrator handler (sites that didn't pass the model are removed in this handler leaving only PASS sites).
 
 ```shell
 ./sequence_handling Pre_Variant_Filtering /path/to/Config
