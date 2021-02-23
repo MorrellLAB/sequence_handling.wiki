@@ -17,8 +17,9 @@
  - [8. Genotype GVCFs](https://github.com/MorrellLab/sequence_handling/wiki/Genotype_GVCFs)
  - [9. Create HC Subset](https://github.com/MorrellLab/sequence_handling/wiki/Create_HC_Subset)
  - [10. Variant Recalibrator](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Recalibrator)
- - [11. Variant Filtering](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Filtering)
- - [12. Variant Analysis](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Analysis)
+ - [11. Pre-Variant Filtering](https://github.com/MorrellLab/sequence_handling/wiki/Pre_Variant_Filtering)
+ - [12. Variant Filtering](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Filtering)
+ - [13. Variant Analysis](https://github.com/MorrellLab/sequence_handling/wiki/Variant_Analysis)
 
 ## Other Handlers
  - [Quality Trimming](https://github.com/MorrellLab/sequence_handling/wiki/Quality_Trimming)
