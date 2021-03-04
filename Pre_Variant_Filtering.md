@@ -30,6 +30,11 @@ ${OUT_DIR}/Pre_Variant_Filtering
 ${OUT_DIR}/Pre_Variant_Filtering/Percentile_Tables
 ```
 
+The plots generated include:
+1. Distributions of common GATK variant annotations (i.e., Quality by Depth, Strands Odds Ratio, Mapping Quality Rank Sum Test, Depth, Fisher Strand, Mapping Quality, Read Position Rank Sum Test, and Quality Score)
+2. Per-site and individual missingness present
+3. Heterozygosity, Excess Heterozygosity, and Inbreeding Coefficients
+
 ### Dependencies
 
 Pre_Variant_Filtering depends on the following software:
