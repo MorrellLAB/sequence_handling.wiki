@@ -29,7 +29,15 @@ The following are a list of variables that need to be defined within [`Config`](
 Variant_Recalibrator generates a recalibrated VCF file. The VCF file can be found at
 
 ```shell
-${OUT_DIR}/Variant_Recalibrator/${PROJECT}_recalibrated.vcf
+# Raw output from ApplyVQSR
+${OUT_DIR}/Variant_Recalibrator/${PROJECT}_snps.recalibrated.vcf.gz
+# If INDEL mode was run
+${OUT_DIR}/Variant_Recalibrator/${PROJECT}_indel.recalibrated.vcf.gz
+
+# Selected pass sites only
+${OUT_DIR}/Variant_Recalibrator/${PROJECT}_snps.recalibrated.pass_sites.vcf.gz
+# If INDEL mode was run
+${OUT_DIR}/Variant_Recalibrator/${PROJECT}_indel.recalibrated.pass_sites.vcf.gz
 ```
 
 ### Dependencies
