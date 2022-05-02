@@ -4,6 +4,7 @@
  - [Configuration](https://github.com/MorrellLAB/sequence_handling/wiki/Configuration)
  - [Dependencies](https://github.com/MorrellLab/sequence_handling/wiki/Dependencies)
  - [sample_list_generator.sh](https://github.com/MorrellLAB/sequence_handling/wiki/sample_list_generator.sh)
+ - [Slurm specific options](https://github.com/MorrellLAB/sequence_handling/wiki/Slurm-specific-options)
  - [Common Problems and Errors](https://github.com/MorrellLAB/sequence_handling/wiki/FAQ)
 
 ## Recommended Workflow Handlers
