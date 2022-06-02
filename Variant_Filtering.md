@@ -1,5 +1,9 @@
 The Variant Filtering documentation is split into two main sections: 1) Filtering for GATK 4 calls and 2) Filtering for GATK3 calls. The reason for this is there are many differences between how GATK 3 and GATK 4 calls should be handled.
 
+**Important Caveat:** Variant filtering is specific to each study's goals, so while this handler can do some variant filtering we suggest thinking about filtering criteria that makes sense for your study and using your own scripts to handle this step. Here are some collections of filtering scripts (available upon publication) for inspiration:
+- https://github.com/MorrellLAB/Barley_Inversions/tree/master/00_sequence_processing/Post_GATK_Filtering
+- https://github.com/MorrellLAB/Selective_Sweeps/tree/master/00_sequence_processing/Post_GATK_Filtering
+
 ### Navigation
 
 1. [Variant Filtering GATK 4 calls](#variant-filtering-gatk-4-calls)
